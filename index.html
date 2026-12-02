@@ -25,7 +25,8 @@
     </script>
 
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
 
     <!-- Primary SEO Meta Tags -->
     <title>Sagar Luitel — Full Stack & Frontend Developer, UI/UX Designer in Molde, Norway</title>
@@ -67,8 +68,8 @@
     <link rel="icon" type="image/png" href="/assets/sagar-footer-portrait-circle.png" />
 
     <!-- Fonts, LCP Preload & Styles -->
+    <link rel="preload" href="/web/fonts/Chillax-Medium.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/web/fonts/Chillax-Variable.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/web/fonts/Chillax-Bold.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/hero-full.webp" as="image" type="image/webp" fetchpriority="high" />
     <link rel="stylesheet" href="/web/css/chillax.css" />
 
@@ -160,7 +161,7 @@
       "@type": "ItemList",
       "name": "Web Development Portfolio — Sagar Luitel",
       "description": "Selected web development and UI/UX design projects by Sagar Luitel, full stack developer in Molde, Norway.",
-      "numberOfItems": 12,
+      "numberOfItems": 14,
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -255,9 +256,9 @@
           "position": 9,
           "item": {
             "@type": "CreativeWork",
-            "name": "Digital Voting Portal",
-            "description": "Secure, decentralized digital voting portal using Solidity smart contracts, Web3.js, and EIP-712 meta-transactions for tamper-proof organizational elections.",
-            "url": "https://sagarluitel.com/work/digital-voting/",
+            "name": "3D Art Gallery",
+            "description": "Interactive virtual physics museum and 3D art gallery with Three.js, Cannon.js rigid-body physics, and Web Audio API spatial acoustics.",
+            "url": "https://sagarluitel.com/work/3d-museum-concept/",
             "author": { "@id": "https://sagarluitel.com/#person" }
           }
         },
@@ -291,6 +292,28 @@
             "name": "Viatour — Travel Booking Platform",
             "description": "Full-stack travel booking application with Next.js, PostgreSQL slot reservation system, Stripe payment gateway, and Prisma ORM. Features secure concurrent booking handling.",
             "url": "https://sagarluitel.com/work/viatour/",
+            "author": { "@id": "https://sagarluitel.com/#person" }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "item": {
+            "@type": "CreativeWork",
+            "name": "Little Paws — Pet Grooming & Veterinary Clinic",
+            "description": "Modern web platform for a pet grooming studio and veterinary clinic with interactive appointment scheduling and GSAP ScrollTrigger animations. Built with React and Vite.",
+            "url": "https://sagarluitel.com/work/little-paws/",
+            "author": { "@id": "https://sagarluitel.com/#person" }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "item": {
+            "@type": "CreativeWork",
+            "name": "RhinoxLabs — Digital Design & Brand Studio",
+            "description": "Editorial digital design and brand studio platform built with React, Tailwind CSS, GSAP animations, Node.js, and Vite.",
+            "url": "https://sagarluitel.com/work/rhinoxlabs/",
             "author": { "@id": "https://sagarluitel.com/#person" }
           }
         }
@@ -410,7 +433,7 @@
       </script>
     </div>
 
-    <div class="preloader" aria-live="polite">
+    <div class="preloader" aria-hidden="true">
       <div class="preloader__screen">
         <div class="preloader__curve preloader__curve--top"><span></span></div>
         <div class="preloader__words">
@@ -460,18 +483,16 @@
           </div>
         </div>
       </div>
-        </div>
-      </div>
       <div class="cursor-disc" aria-hidden="true"></div>
       <div class="cursor-label" aria-hidden="true"><p>View</p></div>
 
-      <button class="hamburger magnetic" type="button" aria-label="Open navigation" aria-expanded="false">
+      <button class="hamburger magnetic" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-drawer">
         <span class="btn-fill"></span>
         <span class="hamburger__bars"></span>
       </button>
 
       <div class="nav-backdrop" aria-hidden="true"></div>
-      <nav class="drawer theme-dark" aria-label="Main navigation">
+      <nav id="main-drawer" class="drawer theme-dark" aria-label="Main" inert>
         <div class="drawer__curve" aria-hidden="true"><span></span></div>
         <div class="drawer__inner">
           <div class="drawer__primary">
@@ -488,8 +509,8 @@
             <h5>Socials</h5>
             <div class="stripe"></div>
             <ul>
-              <li><a class="magnetic" href="https://github.com/sagarluiteldev" target="_blank" rel="noreferrer">GitHub</a></li>
-              <li><a class="magnetic" href="https://www.linkedin.com/in/sagar-luitel-4a510730a" target="_blank" rel="noreferrer">LinkedIn</a></li>
+              <li><a class="magnetic" href="https://github.com/sagarluiteldev" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+              <li><a class="magnetic" href="https://www.linkedin.com/in/sagar-luitel-4a510730a" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
             </ul>
           </div>
         </div>
@@ -550,7 +571,7 @@
             </div>
           </div>
 
-          <nav class="top-nav" aria-label="Primary navigation">
+          <nav class="top-nav" aria-label="Primary">
             <a class="credit magnetic" href="#home">
               <span class="credit__mark">©</span>
               <span class="credit__mask">
@@ -594,7 +615,7 @@
               </div>
               <div class="intro__copy">
                 <p class="fade-up">
-                  As a freelance <strong>Full Stack Developer</strong>, <strong>Frontend Engineer</strong>, and <strong>UI/UX Designer in Nepal</strong>, I combine product thinking, interface detail, and robust backend engineering to turn ambitious ideas into reliable digital experiences.
+                  As a freelance <strong>Full Stack Developer</strong>, <strong>Frontend Engineer</strong>, and <strong>UI/UX Designer in Molde, Norway</strong>, I combine product thinking, interface detail, and robust backend engineering to turn ambitious ideas into reliable digital experiences.
                 </p>
                 <a class="round-button magnetic" href="/about">
                   <span class="btn-fill"></span>
@@ -706,7 +727,7 @@
         <section class="more-work section" data-scroll-section>
           <a class="button magnetic" href="/work">
             <span class="btn-fill"></span>
-            <span>More work <small>8</small></span>
+            <span>More work <small>14</small></span>
           </a>
         </section>
 
@@ -767,7 +788,7 @@
                 <span class="btn-fill"></span>
                 <span>+977 9821920019</span>
               </a>
-              <a class="button button--icon button--whatsapp magnetic" href="https://wa.me/9779821920019" target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp" style="margin-left: 0.5rem;">
+              <a class="button button--icon button--whatsapp magnetic" href="https://wa.me/9779821920019" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" style="margin-left: 0.5rem;">
                 <span class="btn-fill"></span>
                 <span>
                   <svg viewBox="0 0 16 16" fill="currentColor" style="width: 1.45rem; height: 1.45rem; display: block;">
@@ -785,14 +806,14 @@
               </div>
               <div>
                 <h5>Local time</h5>
-                <p id="local-time">--:-- CEST</p>
+                <p id="local-time">--:-- CET</p>
               </div>
             </div>
             <div class="socials">
               <h5>Socials</h5>
               <ul>
-                <li><a class="magnetic" href="https://github.com/sagarluiteldev" target="_blank" rel="noreferrer">GitHub</a></li>
-                <li><a class="magnetic" href="https://www.linkedin.com/in/sagar-luitel-4a510730a" target="_blank" rel="noreferrer">LinkedIn</a></li>
+                <li><a class="magnetic" href="https://github.com/sagarluiteldev" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                <li><a class="magnetic" href="https://www.linkedin.com/in/sagar-luitel-4a510730a" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
               </ul>
               <span class="stripe"></span>
             </div>

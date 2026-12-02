@@ -2,7 +2,6 @@ import "./styles.css";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
-import LazyLoad from "vanilla-lazyload";
 import { initSoundSystem } from "./sound.js";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -191,7 +190,7 @@ const projects = [
 
   {
     slug: "3d-museum-concept",
-    title: "3D Museum Concept",
+    title: "3D Art Gallery",
     service: "Virtual Physics Museum (In Dev)",
     role: "Three.js & Audio Integration",
     credits: "Code and design: Sagar Luitel",
@@ -201,8 +200,8 @@ const projects = [
     artClass: "project-art--two",
     background: "#DED5C8",
     accent: "#2B2D42",
-    image: "/assets/3d-museum-mockup-new.webp",
-    laptopImage: "/assets/laptop mockups/The_website_in_the_second_202605252343 (1).webp",
+    image: "/assets/3d-art-gallery-mockup.webp",
+    laptopImage: "/assets/laptop mockups/3d-art-gallery-laptop.webp",
     summary:
       "A virtual physics museum concept designed to preserve and exhibit artifacts in an interactive, web-based environment. The platform allows users to walk through an online gallery, interact with exhibits, trigger physical reactions, and experience spatial audio elements that mimic physical gallery acoustics.",
     tech: ["Three.js", "Cannon.js Physics", "Web Audio API", "WebGL", "Sass"],
@@ -299,13 +298,35 @@ const projects = [
     solution:
       "I engineered a modular React component architecture using Vite for rapid bundling. I implemented hardware-accelerated GSAP ScrollTrigger timelines for fluid scrollytelling and micro-interactions while isolating cloud shapes and pet visual assets with CSS layer isolation (isolation: isolate). This ensured zero layout shifts, optimized paint cycles, and locked 60fps scrolling on both mobile and desktop browsers.",
   },
+  {
+    slug: "rhinoxlabs",
+    title: "RhinoxLabs",
+    service: "Digital Design & Brand Studio",
+    role: "Full Stack & Interactive Motion",
+    credits: "Code and design: Sagar Luitel",
+
+    year: "2026",
+    liveUrl: "https://rhinox-smoky.vercel.app/",
+    artClass: "project-art--four",
+    background: "#E3C4BC",
+    accent: "#FF4F22",
+    image: "/assets/rhinoxlabs-mockup.webp",
+    laptopImage: "/assets/laptop mockups/rhinoxlabs-laptop.webp",
+    summary:
+      "A bold, editorial digital studio platform built for RhinoxLabs, a Kathmandu-based design partner crafting sharper digital brands and websites. The site pairs expressive display typography with inline visual pills, a dark showcase gallery of client case studies, and seamless service and blog navigation.",
+    tech: ["React.js", "Tailwind CSS", "GSAP Animations", "Node.js", "Vite"],
+    challenge:
+      "Delivering a high-contrast editorial hero with embedded media pills, multi-card portfolio grids, and kinetic page transitions without sacrificing load speed or causing layout shifts across desktop and mobile viewports.",
+    solution:
+      "I engineered a responsive React and Vite architecture styled with Tailwind CSS, paired with hardware-accelerated GSAP timelines and a Node.js backend layer. Media assets are pre-sized and decoded asynchronously to maintain crisp typography, smooth scrolling, and instant route transitions across all devices.",
+  },
 ];
 
 
 const getRouteProject = () => {
   const match = window.location.pathname.match(/^\/work\/([^/]+)\/?$/);
   if (!match) return null;
-  return projects.find((project) => project.slug === match[1]) || projects[0];
+  return projects.find((project) => project.slug === match[1]) || null;
 };
 
 const getNextProject = (project) => {
@@ -347,13 +368,13 @@ const renderChrome = (active = "home", cursorText = "View") => `
   <div class="cursor-disc" aria-hidden="true"></div>
   <div class="cursor-label" aria-hidden="true"><p>${cursorText}</p></div>
 
-  <button class="hamburger magnetic" type="button" aria-label="Open navigation" aria-expanded="false">
+  <button class="hamburger magnetic" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-drawer">
     <span class="btn-fill"></span>
     <span class="hamburger__bars"></span>
   </button>
 
   <div class="nav-backdrop" aria-hidden="true"></div>
-  <nav class="drawer theme-dark" aria-label="Main navigation">
+  <nav id="main-drawer" class="drawer theme-dark" aria-label="Main" inert>
     <div class="drawer__curve" aria-hidden="true"><span></span></div>
     <div class="drawer__inner">
       <div class="drawer__primary">
@@ -370,8 +391,8 @@ const renderChrome = (active = "home", cursorText = "View") => `
         <h5>Socials</h5>
         <div class="stripe"></div>
         <ul>
-          <li><a class="magnetic" href="https://github.com/sagarluiteldev" target="_blank" rel="noreferrer">GitHub</a></li>
-          <li><a class="magnetic" href="https://www.linkedin.com/in/sagar-luitel-4a510730a" target="_blank" rel="noreferrer">LinkedIn</a></li>
+          <li><a class="magnetic" href="https://github.com/sagarluiteldev" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a class="magnetic" href="https://www.linkedin.com/in/sagar-luitel-4a510730a" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
         </ul>
       </div>
     </div>
@@ -379,7 +400,7 @@ const renderChrome = (active = "home", cursorText = "View") => `
 `;
 
 const renderTopNav = (active = "home", tone = "dark") => `
-  <nav class="top-nav ${tone === "light" ? "top-nav--light" : ""}" aria-label="Primary navigation">
+  <nav class="top-nav ${tone === "light" ? "top-nav--light" : ""}" aria-label="Primary">
     <a class="credit magnetic" href="/">
       <span class="credit__mark">©</span>
       <span class="credit__mask">
@@ -391,7 +412,7 @@ const renderTopNav = (active = "home", tone = "dark") => `
       <li><a class="nav-link magnetic ${active === "work" ? "is-active" : ""}" href="/work">Work</a></li>
       <li><a class="nav-link magnetic ${active === "about" ? "is-active" : ""}" href="/about">About</a></li>
       <li><a class="nav-link magnetic ${active === "contact" ? "is-active" : ""}" href="/contact">Contact</a></li>
-      <li><button class="nav-link nav-link--menu magnetic" type="button">Menu</button></li>
+      <li><button class="nav-link nav-link--menu magnetic" type="button" aria-expanded="false" aria-controls="main-drawer">Menu</button></li>
     </ul>
   </nav>
 `;
@@ -455,74 +476,94 @@ const renderTechIcon = (name) => {
       <path d="M17.5 17a3.5 3.5 0 0 0 0-7 3.5 3.5 0 0 0-2.9-1.6A4.5 4.5 0 0 0 7 12a3.5 3.5 0 0 0 .5 6.9H17.5z" fill="#4fa3e3" opacity="0.85" />
       <path d="M15.5 18a2.5 2.5 0 0 0 0-5 2.5 2.5 0 0 0-2.1-1.1A3.5 3.5 0 0 0 8 14.5a2.5 2.5 0 0 0 .4 4.9h7.1z" fill="#ffffff" />
     </svg>`;
-  } else if (norm.includes("webgl")) {
-    iconHtml = `<svg viewBox="0 0 24 24" style="width: 2.3rem; height: 2.3rem;">
+  } else if (norm.includes("webgl") || norm.includes("glsl")) {
+    iconHtml = `<svg viewBox="0 0 24 24" aria-hidden="true" style="width: 2.3rem; height: 2.3rem;">
       <path d="M12 2L2 7l10 5 10-5L12 2z" fill="#990000" opacity="0.8" />
       <path d="M2 7l10 5v10l-10-5V7z" fill="#cc0000" opacity="0.9" />
       <path d="M12 12l10-5v10l-10 5V12z" fill="#ff3333" />
       <path d="M12 2L2 7l10 5 10-5L12 2zM2 7l10 5v10l-10-5V7zM12 12l10-5v10l-10 5V12z" stroke="#ffffff" stroke-width="0.8" fill="none" />
     </svg>`;
+  } else if (norm.includes("audio")) {
+    iconHtml = `<svg viewBox="0 0 24 24" aria-hidden="true" style="width: 2.3rem; height: 2.3rem;">
+      <path d="M4 9v6h4l5 4V5L8 9H4z" fill="#1c1d20" />
+      <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" stroke="#0F7BFF" stroke-width="2" stroke-linecap="round" fill="none" />
+    </svg>`;
+  } else if (norm.includes("cannon")) {
+    iconHtml = `<svg viewBox="0 0 24 24" aria-hidden="true" style="width: 2.3rem; height: 2.3rem;">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="#1c1d20" stroke-width="1.8" stroke-dasharray="3 2" />
+      <circle cx="12" cy="12" r="4.5" fill="#FF4F22" />
+      <circle cx="18" cy="6" r="2" fill="#1c1d20" />
+    </svg>`;
+  } else if (norm.includes("locomotive") || norm.includes("lenis")) {
+    iconHtml = `<svg viewBox="0 0 24 24" aria-hidden="true" style="width: 2.3rem; height: 2.3rem;">
+      <rect x="3" y="4" width="18" height="16" rx="4" fill="none" stroke="#1c1d20" stroke-width="1.8" />
+      <path d="M12 8v8M8.5 12.5L12 16l3.5-3.5" stroke="#FF4F22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    </svg>`;
   } else {
     let url = "";
     if (norm.includes("react")) {
-      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg";
+      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg";
     } else if (norm.includes("next")) {
-      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg";
+      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nextjs/nextjs-original.svg";
     } else if (norm.includes("three")) {
-      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/threejs/threejs-original.svg";
+      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/threejs/threejs-original.svg";
     } else if (norm.includes("node")) {
-      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg";
+      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nodejs/nodejs-original.svg";
+    } else if (norm.includes("express")) {
+      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/express/express-original.svg";
+    } else if (norm.includes("solidity")) {
+      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/solidity/solidity-original.svg";
     } else if (norm.includes("postgres")) {
-      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg";
+      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg";
     } else if (norm.includes("prisma")) {
-      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/prisma/prisma-original.svg";
+      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/prisma/prisma-original.svg";
     } else if (norm.includes("websocket") || norm.includes("socket.io")) {
-      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/socketio/socketio-original.svg";
+      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/socketio/socketio-original.svg";
     } else if (norm.includes("vue")) {
-      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vuejs/vuejs-original.svg";
+      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vuejs/vuejs-original.svg";
     } else if (norm.includes("nuxt")) {
-      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nuxtjs/nuxtjs-original.svg";
+      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nuxtjs/nuxtjs-original.svg";
     } else if (norm.includes("tailwind")) {
-      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg";
+      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/tailwindcss/tailwindcss-original.svg";
     } else if (norm.includes("sass")) {
-      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sass/sass-original.svg";
+      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/sass/sass-original.svg";
     } else if (norm.includes("vite")) {
-      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vite/vite-original.svg";
+      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vite/vite-original.svg";
     } else if (norm.includes("redux")) {
-      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redux/redux-original.svg";
+      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/redux/redux-original.svg";
     } else if (norm.includes("css") || norm.includes("grid")) {
-      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg";
-    } else if (norm.includes("lenis")) {
-      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg";
+      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg";
     } else if (norm.includes("javascript") || norm.includes("js")) {
-      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg";
+      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg";
     } else if (norm.includes("html")) {
-      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg";
+      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg";
+    } else if (norm.includes("stripe")) {
+      url = "https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/stripe.svg";
     } else if (norm.includes("contentful")) {
-      url = "https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/contentful.svg";
+      url = "https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/contentful.svg";
     } else if (norm.includes("mapbox")) {
-      url = "https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/mapbox.svg";
+      url = "https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/mapbox.svg";
     } else if (norm.includes("leaflet")) {
-      url = "https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/leaflet.svg";
+      url = "https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/leaflet.svg";
     } else if (norm.includes("chart")) {
-      url = "https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/chartdotjs.svg";
+      url = "https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/chartdotjs.svg";
     } else if (norm.includes("web3")) {
-      url = "https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/web3dotjs.svg";
+      url = "https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/web3dotjs.svg";
     } else if (norm.includes("opengl")) {
-      url = "https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/opengl.svg";
+      url = "https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/opengl.svg";
     } else if (norm.includes("api") || norm.includes("rest")) {
-      url = "https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/postman.svg";
+      url = "https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/postman.svg";
     } else if (norm.includes("lucide")) {
-      url = "https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/lucide.svg";
-    } else {
-      url = "https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/codeforces.svg";
+      url = "https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/lucide.svg";
     }
-    iconHtml = `<img src="${url}" class="tech-icon-img" alt="${name}" loading="lazy" />`;
+    iconHtml = url
+      ? `<img src="${url}" class="tech-icon-img" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />`
+      : `<svg viewBox="0 0 24 24" aria-hidden="true" style="width: 2.3rem; height: 2.3rem;"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13 5l-2 14" stroke="#1c1d20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" /></svg>`;
   }
 
   return `
-    <div class="tech-item-card" title="${name}">
-      <div class="tech-icon-wrapper">
+    <div class="tech-item-card">
+      <div class="tech-icon-wrapper" aria-hidden="true">
         ${iconHtml}
       </div>
       <span class="tech-item-label">${name}</span>
@@ -579,10 +620,14 @@ const renderCasePage = (project) => {
           <section class="case-intro-image">
             <div class="container">
               <div class="case-intro-image__wrap">
-                <a class="round-button round-button--blue magnetic case-live-button" href="${project.liveUrl}" target="_blank" rel="noreferrer">
+                ${
+                  project.liveUrl
+                    ? `<a class="round-button round-button--blue magnetic case-live-button" href="${project.liveUrl}" target="_blank" rel="noopener noreferrer">
                   <span class="btn-fill"></span>
                   <span>Live site <i class="mini-arrow"></i></span>
-                </a>
+                </a>`
+                    : ""
+                }
                 <div class="case-hero-card" data-scroll data-scroll-speed="-1">
                   ${renderArt({ ...project, image: project.laptopImage || project.image }, "case-hero-art")}
                 </div>
@@ -656,14 +701,14 @@ const renderCasePage = (project) => {
                 </div>
                 <div>
                   <h5>Local time</h5>
-                  <p id="local-time">--:-- CEST</p>
+                  <p id="local-time">--:-- CET</p>
                 </div>
               </div>
               <div class="socials">
                 <h5>Socials</h5>
                 <ul>
-                  <li><a class="magnetic" href="https://github.com/sagarluiteldev" target="_blank" rel="noreferrer">GitHub</a></li>
-                  <li><a class="magnetic" href="https://www.linkedin.com/in/sagar-luitel-4a510730a" target="_blank" rel="noreferrer">LinkedIn</a></li>
+                  <li><a class="magnetic" href="https://github.com/sagarluiteldev" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                  <li><a class="magnetic" href="https://www.linkedin.com/in/sagar-luitel-4a510730a" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
                 </ul>
                 <span class="stripe"></span>
               </div>
@@ -681,6 +726,7 @@ const FULLSTACK_SLUGS = [
   "hotel-management-dashboard",
   "navyata",
   "save-wildlife",
+  "rhinoxlabs",
 ];
 
 const getProjectTags = (project) => {
@@ -724,7 +770,7 @@ const renderStandardFooter = () => `
           <span class="btn-fill"></span>
           <span>+977 9821920019</span>
         </a>
-        <a class="button button--icon button--whatsapp magnetic" href="https://wa.me/9779821920019" target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp" style="margin-left: 0.5rem;">
+        <a class="button button--icon button--whatsapp magnetic" href="https://wa.me/9779821920019" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" style="margin-left: 0.5rem;">
           <span class="btn-fill"></span>
           <span>
             <svg viewBox="0 0 16 16" fill="currentColor" style="width: 1.45rem; height: 1.45rem; display: block;">
@@ -742,14 +788,14 @@ const renderStandardFooter = () => `
         </div>
         <div>
           <h5>Local time</h5>
-          <p id="local-time">--:-- CEST</p>
+          <p id="local-time">--:-- CET</p>
         </div>
       </div>
       <div class="socials">
         <h5>Socials</h5>
         <ul>
-          <li><a class="magnetic" href="https://github.com/sagarluiteldev" target="_blank" rel="noreferrer">GitHub</a></li>
-          <li><a class="magnetic" href="https://www.linkedin.com/in/sagar-luitel-4a510730a" target="_blank" rel="noreferrer">LinkedIn</a></li>
+          <li><a class="magnetic" href="https://github.com/sagarluiteldev" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a class="magnetic" href="https://www.linkedin.com/in/sagar-luitel-4a510730a" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
         </ul>
         <span class="stripe"></span>
       </div>
@@ -838,7 +884,7 @@ const renderWorkPage = () => {
         </section>
 
         <section class="archive-cta" data-scroll-section>
-          <a class="button magnetic" href="/work"><span class="btn-fill"></span><span>Archive <small>12</small></span></a>
+          <a class="button magnetic" href="#work"><span class="btn-fill"></span><span>Archive <small>${projects.length}</small></span></a>
         </section>
         ${renderStandardFooter()}
       </div>
@@ -953,32 +999,33 @@ const renderContactPage = () => {
             <div class="contact-layout">
               <form class="contact-form" action="#" novalidate>
                 <input type="hidden" name="access_key" value="e4b9d15c-482c-49bc-9a1c-c77aebd1ceb1" />
+                <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off" aria-hidden="true" />
                 ${[
-                  ["01", "Full Name", "text", "Your name...", "name"],
-                  ["02", "Email", "email", "Your email...", "email"],
-                  ["03", "Name of Organization", "text", "Your company...", "organization"],
-                  ["04", "What services are you looking for?", "text", "Design, Development, Product ...", "services"],
+                  ["01", "Full Name", "text", "Your name...", "name", "name", true],
+                  ["02", "Email", "email", "Your email...", "email", "email", true],
+                  ["03", "Name of Organization", "text", "Your company...", "organization", "organization", false],
+                  ["04", "What services are you looking for?", "text", "Design, Development, Product ...", "services", "off", false],
                 ]
                   .map(
-                    ([number, label, type, placeholder, name = label]) => `
-                      <label class="form-row">
+                    ([number, label, type, placeholder, name, autoComplete, isReq]) => `
+                      <label class="form-row" for="contact-${name}">
                         <h5>${number}</h5>
                         <span>${label}</span>
-                        <input type="${type}" name="${name}" placeholder="${placeholder}" />
+                        <input id="contact-${name}" type="${type}" name="${name}" placeholder="${placeholder}" autocomplete="${autoComplete}" ${isReq ? "required" : ""} />
                       </label>`,
                   )
                   .join("")}
-                <label class="form-row form-row--message">
+                <label class="form-row form-row--message" for="contact-message">
                   <h5>05</h5>
                   <span>Special Message</span>
-                  <textarea name="message" rows="7" placeholder="Your notes here..."></textarea>
+                  <textarea id="contact-message" name="message" rows="7" placeholder="Your notes here..." required></textarea>
                 </label>
                 <span class="stripe contact-stripe"></span>
                 <button class="round-button round-button--blue magnetic contact-send" type="submit">
                   <span class="btn-fill"></span>
                   <span>Send it!</span>
                 </button>
-                <p class="form-note" aria-live="polite"></p>
+                <p id="contact-form-note" class="form-note" aria-live="polite"></p>
               </form>
               <aside class="contact-details">
                 <h5>Contact Details</h5>
@@ -1005,14 +1052,14 @@ const renderContactPage = () => {
               </div>
               <div>
                 <h5>Local time</h5>
-                <p id="local-time">--:-- CEST</p>
+                <p id="local-time">--:-- CET</p>
               </div>
             </div>
             <div class="socials">
               <h5>Socials</h5>
               <ul>
-                <li><a class="magnetic" href="https://github.com/sagarluiteldev" target="_blank" rel="noreferrer">GitHub</a></li>
-                <li><a class="magnetic" href="https://www.linkedin.com/in/sagar-luitel-4a510730a" target="_blank" rel="noreferrer">LinkedIn</a></li>
+                <li><a class="magnetic" href="https://github.com/sagarluiteldev" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                <li><a class="magnetic" href="https://www.linkedin.com/in/sagar-luitel-4a510730a" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
               </ul>
               <span class="stripe"></span>
             </div>
@@ -1033,7 +1080,9 @@ if (activeProject) {
   renderAboutPage();
 } else if (pathName === "/contact") {
   renderContactPage();
-} else {}
+} else if (pathName.startsWith("/work/")) {
+  renderWorkPage();
+}
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let scrollContainer = document.querySelector("[data-scroll-container]");
@@ -1053,13 +1102,22 @@ const updateLocalTime = () => {
   const timeNodes = document.querySelectorAll("#local-time");
   if (!timeNodes.length) return;
 
-  const timeString =
-    new Intl.DateTimeFormat("en-US", {
+  const now = new Date();
+  const timePart = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Europe/Oslo",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true,
+  }).format(now);
+  const tzPart =
+    new Intl.DateTimeFormat("en-GB", {
       timeZone: "Europe/Oslo",
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: true,
-    }).format(new Date()) + " CEST";
+      timeZoneName: "short",
+    })
+      .formatToParts(now)
+      .find((part) => part.type === "timeZoneName")?.value || "CET";
+  const tzLabel = tzPart === "GMT+2" ? "CEST" : tzPart === "GMT+1" ? "CET" : tzPart;
+  const timeString = `${timePart} ${tzLabel}`;
 
   timeNodes.forEach((node) => {
     node.textContent = timeString;
@@ -1083,7 +1141,10 @@ const runPreloader = () => {
   }
 
   // Check if this is a page reload (user refreshed the page)
-  const isPageReload = performance.navigation.type === 1 || performance.getEntriesByType("navigation")[0]?.type === "reload";
+  const navEntry = typeof performance !== "undefined" && performance.getEntriesByType
+    ? performance.getEntriesByType("navigation")[0]
+    : null;
+  const isPageReload = navEntry?.type === "reload";
   
   // Check if preloader has already run in this session and not a reload
   if (sessionStorage.getItem("preloaderRun") === "true" && !isPageReload) {
@@ -1439,13 +1500,13 @@ const navigateToPage = (href, isPopState = false) => {
     const activeProject = projects.find((p) => pathName === `/work/${p.slug}`);
     if (activeProject) {
       renderCasePage(activeProject);
-    } else if (pathName === "/work") {
+    } else if (pathName === "/work" || pathName.startsWith("/work/")) {
       renderWorkPage();
     } else if (pathName === "/about") {
       renderAboutPage();
     } else if (pathName === "/contact") {
       renderContactPage();
-    } else if (pathName === "/") {
+    } else {
       document.body.classList.remove("case-route", "work-route", "about-route", "contact-route");
       document.title = "Sagar Luitel — Full Stack & Frontend Developer, UI/UX Designer in Molde, Norway";
       setMetaContent('meta[name="description"]', "Sagar Luitel is a freelance full stack developer, frontend engineer, and UI/UX designer based in Molde, Norway. Specialized in React, Next.js, Three.js, and Node.js. Available for freelance projects.");
@@ -1454,6 +1515,12 @@ const navigateToPage = (href, isPopState = false) => {
         document.body.insertAdjacentHTML("beforeend", homePageHTML);
       }
     }
+
+    const canonicalNode = document.querySelector('link[rel="canonical"]');
+    if (canonicalNode) {
+      canonicalNode.setAttribute("href", `https://sagarluitel.com${window.location.pathname}`);
+    }
+    setMetaContent('meta[property="og:url"]', `https://sagarluitel.com${window.location.pathname}`);
 
     if (!isPopState) {
       window.history.pushState({}, "", href);
@@ -1488,21 +1555,45 @@ const initRouteTransitions = () => {
   });
 };
 
+let lastDrawerTrigger = null;
+
 const openNavigation = () => {
+  lastDrawerTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   document.body.classList.add("nav-open");
-  document.querySelector(".hamburger")?.setAttribute("aria-expanded", "true");
+  const hamburger = document.querySelector(".hamburger");
+  hamburger?.setAttribute("aria-expanded", "true");
+  hamburger?.setAttribute("aria-label", "Close navigation");
+  document.querySelector(".nav-link--menu")?.setAttribute("aria-expanded", "true");
+  const drawer = document.querySelector(".drawer");
+  if (drawer) {
+    drawer.inert = false;
+    const firstLink = drawer.querySelector(".drawer-link");
+    firstLink?.focus({ preventScroll: true });
+  }
   lenis?.stop();
 };
 
-const closeNavigation = () => {
+const closeNavigation = (restoreFocus = false) => {
+  const wasOpen = document.body.classList.contains("nav-open");
   document.body.classList.remove("nav-open");
-  document.querySelector(".hamburger")?.setAttribute("aria-expanded", "false");
+  const hamburger = document.querySelector(".hamburger");
+  hamburger?.setAttribute("aria-expanded", "false");
+  hamburger?.setAttribute("aria-label", "Open navigation");
+  document.querySelector(".nav-link--menu")?.setAttribute("aria-expanded", "false");
+  const drawer = document.querySelector(".drawer");
+  if (drawer) {
+    drawer.inert = true;
+  }
+  if (wasOpen && restoreFocus && lastDrawerTrigger && lastDrawerTrigger.isConnected) {
+    lastDrawerTrigger.focus({ preventScroll: true });
+  }
+  lastDrawerTrigger = null;
   lenis?.start();
 };
 
 const toggleNavigation = () => {
   if (document.body.classList.contains("nav-open")) {
-    closeNavigation();
+    closeNavigation(true);
   } else {
     openNavigation();
   }
@@ -1511,7 +1602,7 @@ const toggleNavigation = () => {
 const initNavigation = () => {
   document.querySelector(".hamburger")?.addEventListener("click", toggleNavigation);
   document.querySelector(".nav-link--menu")?.addEventListener("click", toggleNavigation);
-  document.querySelector(".nav-backdrop")?.addEventListener("click", closeNavigation);
+  document.querySelector(".nav-backdrop")?.addEventListener("click", () => closeNavigation(true));
 };
 
 const initMagneticButtons = () => {
@@ -1589,7 +1680,14 @@ const initMagneticButtons = () => {
   });
 };
 
+let hoverMouseMoveHandler = null;
+
 const initHoverPreview = () => {
+  if (hoverMouseMoveHandler) {
+    window.removeEventListener("mousemove", hoverMouseMoveHandler);
+    hoverMouseMoveHandler = null;
+  }
+
   const preview = document.querySelector(".floating-preview");
   const previewTrack = document.querySelector(".floating-preview__track");
   const cursorDisc = document.querySelector(".cursor-disc");
@@ -1603,15 +1701,13 @@ const initHoverPreview = () => {
   // Center elements on the cursor by setting xPercent and yPercent to -50
   gsap.set([cursorDisc, cursorLabel, preview], { xPercent: -50, yPercent: -50 });
 
-  window.addEventListener(
-    "mousemove",
-    (event) => {
-      movePreviewX(event.clientX);
-      movePreviewY(event.clientY);
-      gsap.set([cursorDisc, cursorLabel], { x: event.clientX, y: event.clientY });
-    },
-    { passive: true },
-  );
+  hoverMouseMoveHandler = (event) => {
+    movePreviewX(event.clientX);
+    movePreviewY(event.clientY);
+    gsap.set([cursorDisc, cursorLabel], { x: event.clientX, y: event.clientY });
+  };
+
+  window.addEventListener("mousemove", hoverMouseMoveHandler, { passive: true });
 
   document.querySelectorAll(".work-row").forEach((row) => {
     row.addEventListener("mouseenter", () => {
@@ -1680,20 +1776,37 @@ const initContactForm = () => {
       const nameInput = form.querySelector('input[name="name"]');
       const emailInput = form.querySelector('input[name="email"]');
       const messageInput = form.querySelector('textarea[name="message"]');
+      const botcheckInput = form.querySelector('input[name="botcheck"]');
+
+      if (botcheckInput?.checked) {
+        return;
+      }
 
       if (!nameInput?.value.trim()) {
         if (note) {
           note.style.color = "#FF4F22";
           note.textContent = "Please enter your name.";
         }
+        nameInput?.focus();
         return;
       }
 
-      if (!emailInput?.value.trim()) {
+      const emailValue = emailInput?.value.trim() || "";
+      if (!emailValue) {
         if (note) {
           note.style.color = "#FF4F22";
           note.textContent = "Please enter your email address.";
         }
+        emailInput?.focus();
+        return;
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailValue)) {
+        if (note) {
+          note.style.color = "#FF4F22";
+          note.textContent = "Please enter a valid email address.";
+        }
+        emailInput?.focus();
         return;
       }
 
@@ -1702,6 +1815,7 @@ const initContactForm = () => {
           note.style.color = "#FF4F22";
           note.textContent = "Please enter your message.";
         }
+        messageInput?.focus();
         return;
       }
 
@@ -1711,7 +1825,10 @@ const initContactForm = () => {
         note.textContent = "Sending your message...";
       }
 
-      if (button) button.style.pointerEvents = "none";
+      if (button) {
+        button.disabled = true;
+        button.style.pointerEvents = "none";
+      }
       if (buttonText) buttonText.textContent = "Sending...";
 
       const formData = new FormData(form);
@@ -1727,7 +1844,7 @@ const initContactForm = () => {
         body: json,
       })
         .then(async (response) => {
-          const res = await response.json();
+          const res = await response.json().catch(() => ({}));
           if (response.status === 200) {
             if (note) {
               note.style.color = "#49A77B"; // Accent green success color
@@ -1749,7 +1866,10 @@ const initContactForm = () => {
           }
         })
         .finally(() => {
-          if (button) button.style.pointerEvents = "";
+          if (button) {
+            button.disabled = false;
+            button.style.pointerEvents = "";
+          }
           if (buttonText) buttonText.textContent = "Send it!";
         });
     });
@@ -1799,8 +1919,14 @@ const initFooterCurveMotion = () => {
 };
 
 let marqueeTickerFn = null;
+let marqueeResizeHandler = null;
 
 const initHeroMarquee = () => {
+  if (marqueeResizeHandler) {
+    window.removeEventListener("resize", marqueeResizeHandler);
+    marqueeResizeHandler = null;
+  }
+
   const frontTrack = document.querySelector(".hero__name:not(.hero__name--back) .hero__name-track");
   const backTrack = document.querySelector(".hero__name--back .hero__name-track");
 
@@ -1823,7 +1949,7 @@ const initHeroMarquee = () => {
   let frontLoopWidth = frontTrack?.firstElementChild?.offsetWidth || (window.innerWidth * 1.5);
   let backLoopWidth = backTrack?.firstElementChild?.offsetWidth || (window.innerWidth * 1.5);
 
-  const updateLoopWidths = () => {
+  marqueeResizeHandler = () => {
     if (frontTrack?.firstElementChild) {
       frontLoopWidth = frontTrack.firstElementChild.offsetWidth || (window.innerWidth * 1.5);
     }
@@ -1832,7 +1958,7 @@ const initHeroMarquee = () => {
     }
   };
 
-  window.addEventListener("resize", updateLoopWidths, { passive: true });
+  window.addEventListener("resize", marqueeResizeHandler, { passive: true });
 
   if (marqueeTickerFn) {
     gsap.ticker.remove(marqueeTickerFn);
@@ -2370,14 +2496,6 @@ const initLazyMedia = () => {
       ScrollTrigger.refresh();
     }, 150);
   }
-
-  new LazyLoad({
-    elements_selector: ".lazy",
-    threshold: 250,
-    callback_loaded: () => {
-      debouncedRefresh();
-    },
-  });
 };
 
 
@@ -2416,7 +2534,7 @@ const initGlobalListeners = () => {
   window.setInterval(updateLocalTime, 30_000);
 
   window.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeNavigation();
+    if (event.key === "Escape") closeNavigation(true);
   });
 };
 

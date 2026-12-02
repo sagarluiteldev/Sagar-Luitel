@@ -176,7 +176,7 @@ Core Web Vitals optimization, progressive image loading, asset compression, and 
 - Type: Blockchain-Based Voting System
 - Role: Security & Next.js Architecture
 - Tech Stack: Next.js, Web3.js, Solidity, Tailwind CSS, Ethereum Blockchain
-- Live URL: https://github.com/sagarluiteldev/Digital-Voting
+- Live URL: https://digitalvotingnepal.vercel.app/
 - Description: Secure, decentralized digital voting portal using Solidity smart contracts and EIP-712 meta-transactions for voter anonymity. Users sign votes off-chain while a relayer commits to the chain, covering gas costs.
 
 ### 10. CityScape
@@ -200,7 +200,7 @@ Core Web Vitals optimization, progressive image loading, asset compression, and 
 - Live URL: https://via-tour.vercel.app/
 - Description: Full-stack travel booking application with secure concurrent booking handling using PostgreSQL transaction blocks and row-level locks. Features Stripe payment integration and admin console.
 
-### 13. 3D Museum Concept (In Development)
+### 13. 3D Art Gallery (In Development)
 - Type: Virtual Physics Museum
 - Role: Three.js & Audio Integration
 - Tech Stack: Three.js, Cannon.js Physics, Web Audio API, WebGL, Sass
@@ -213,6 +213,13 @@ Core Web Vitals optimization, progressive image loading, asset compression, and 
 - Tech Stack: React.js, Vite, GSAP Animations, Lucide Icons, CSS3 / Custom Modules
 - Live URL: https://littlepawss.vercel.app/
 - Description: Modern, playful web platform for a pet grooming and veterinary clinic featuring an interactive appointment scheduler, service catalog showcases, cloud aesthetic design, and locked 60fps GSAP scroll interactions.
+
+### 15. RhinoxLabs
+- Type: Digital Design & Brand Studio Platform
+- Role: Full Stack & Interactive Motion
+- Tech Stack: React.js, Tailwind CSS, GSAP Animations, Node.js, Vite
+- Live URL: https://rhinox-smoky.vercel.app/
+- Description: Bold editorial studio platform built for RhinoxLabs with inline typography pills, a dark showcase gallery, and kinetic GSAP transitions.
 
 ---
 

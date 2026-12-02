@@ -4,7 +4,12 @@
  */
 
 let audioCtx = null;
-let isMuted = localStorage.getItem("site_sound_muted") === "true";
+let isMuted = false;
+try {
+  isMuted = localStorage.getItem("site_sound_muted") === "true";
+} catch {
+  isMuted = false;
+}
 
 function getAudioContext() {
   if (!audioCtx) {
@@ -189,7 +194,11 @@ export function playSound(type = "click") {
  */
 export function toggleSoundMute() {
   isMuted = !isMuted;
-  localStorage.setItem("site_sound_muted", isMuted ? "true" : "false");
+  try {
+    localStorage.setItem("site_sound_muted", isMuted ? "true" : "false");
+  } catch {
+    // Ignore storage errors in restricted environments
+  }
   if (!isMuted) {
     playSound("nav");
   }

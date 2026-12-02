@@ -143,14 +143,28 @@ function prerenderRoute({ routePath, title, description, bodyClass, renderFn }) 
     `<meta name="twitter:description" content="${description}" />`
   );
 
-  // Replace canonical and Open Graph URL
+  // Replace canonical, hreflang, and Open Graph URL
   pageHtml = pageHtml.replace(
     /<link rel="canonical" href=".*?" \/>/,
     `<link rel="canonical" href="https://sagarluitel.com${routePath}" />`
   );
   pageHtml = pageHtml.replace(
+    /<link rel="alternate" hreflang="en" href=".*?" \/>/,
+    `<link rel="alternate" hreflang="en" href="https://sagarluitel.com${routePath}" />`
+  );
+  pageHtml = pageHtml.replace(
+    /<link rel="alternate" hreflang="x-default" href=".*?" \/>/,
+    `<link rel="alternate" hreflang="x-default" href="https://sagarluitel.com${routePath}" />`
+  );
+  pageHtml = pageHtml.replace(
     /<meta property="og:url" content=".*?" \/>/,
     `<meta property="og:url" content="https://sagarluitel.com${routePath}" />`
+  );
+
+  // Remove homepage-only hero image preload from subpages
+  pageHtml = pageHtml.replace(
+    /\s*<link rel="preload" href="\/assets\/hero-full\.webp"[^>]*\/>/,
+    ''
   );
 
   // Set the body class

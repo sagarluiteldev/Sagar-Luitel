@@ -1,54 +1,5 @@
 @import "lenis/dist/lenis.css";
 
-@font-face {
-  font-family: 'Chillax';
-  src: url('/web/fonts/Chillax-Bold.woff2') format('woff2'),
-       url('/web/fonts/Chillax-Bold.woff') format('woff');
-  font-weight: 700;
-  font-display: swap;
-  font-style: normal;
-}
-@font-face {
-  font-family: 'Chillax';
-  src: url('/web/fonts/Chillax-Semibold.woff2') format('woff2'),
-       url('/web/fonts/Chillax-Semibold.woff') format('woff');
-  font-weight: 600;
-  font-display: swap;
-  font-style: normal;
-}
-@font-face {
-  font-family: 'Chillax';
-  src: url('/web/fonts/Chillax-Medium.woff2') format('woff2'),
-       url('/web/fonts/Chillax-Medium.woff') format('woff');
-  font-weight: 500;
-  font-display: swap;
-  font-style: normal;
-}
-@font-face {
-  font-family: 'Chillax';
-  src: url('/web/fonts/Chillax-Regular.woff2') format('woff2'),
-       url('/web/fonts/Chillax-Regular.woff') format('woff');
-  font-weight: 400;
-  font-display: swap;
-  font-style: normal;
-}
-@font-face {
-  font-family: 'Chillax-Bold';
-  src: url('/web/fonts/Chillax-Bold.woff2') format('woff2'),
-       url('/web/fonts/Chillax-Bold.woff') format('woff');
-  font-weight: 700;
-  font-display: swap;
-  font-style: normal;
-}
-@font-face {
-  font-family: 'Chillax-Variable';
-  src: url('/web/fonts/Chillax-Variable.woff2') format('woff2-variations'),
-       url('/web/fonts/Chillax-Variable.woff2') format('woff2');
-  font-weight: 200 700;
-  font-display: swap;
-  font-style: normal;
-}
-
 :root {
   --font-primary: "Chillax-Medium", "Chillax", "Chillax-Variable", "Chillax-Bold", "Chillax-Regular", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   --color-dark: #141517;
@@ -104,6 +55,7 @@ html {
   background: var(--color-dark);
   scroll-behavior: auto;
   scrollbar-gutter: stable;
+  overflow-x: clip;
 }
 
 body {
@@ -118,6 +70,7 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: geometricPrecision;
   padding-bottom: env(safe-area-inset-bottom, 0px);
+  overflow-x: clip;
 }
 
 body.nav-open {
@@ -136,6 +89,11 @@ button {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+:where(a, button):focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 3px;
 }
 
 img,
@@ -818,6 +776,7 @@ body.nav-open .drawer__curve {
   justify-content: space-between;
   height: 100%;
   padding: 14vh 7vw 8vh;
+  overflow-y: auto;
 }
 
 .drawer h5 {
@@ -3020,6 +2979,13 @@ html:not(.app-ready) .hero__name--back {
   background-color: rgba(255, 255, 255, 0.35);
 }
 
+.form-row input:focus-visible,
+.form-row textarea:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 4px;
+  border-radius: 0.25rem;
+}
+
 .form-row input::placeholder,
 .form-row textarea::placeholder {
   color: rgba(255, 255, 255, 0.36);
@@ -3039,6 +3005,7 @@ html:not(.app-ready) .hero__name--back {
 
 .form-note {
   min-height: 1.5rem;
+  max-width: calc(100% - 12rem);
   margin-top: 1.5rem;
   color: rgba(255, 255, 255, 0.65);
 }
@@ -3450,6 +3417,26 @@ html:not(.app-ready) .hero__name--back {
     gap: var(--gap);
   }
 
+  .route-header h1 {
+    font-size: clamp(2.8rem, 6.8vw, 5.6rem);
+  }
+
+  .about-page__header h1 {
+    font-size: clamp(3.2rem, 6.8vw, 5.2rem);
+  }
+
+  .contact-heading {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-heading h1 {
+    font-size: clamp(3.1rem, 7vw, 6.2rem);
+  }
+
+  .footer h2 {
+    font-size: clamp(3.6rem, 6.8vw, 5.2rem);
+  }
+
   /* Disable unnecessary hover shape fill and color shift animations on mobile */
   .round-button:hover .btn-fill,
   .hamburger:hover .btn-fill,
@@ -3533,14 +3520,6 @@ html:not(.app-ready) .hero__name--back {
 @media (max-width: 780px) {
   .top-nav__links {
     display: none;
-  }
-
-  .top-nav__links li:not(:last-child) {
-    display: none;
-  }
-
-  .nav-link--menu {
-    display: inline-flex;
   }
 
   .hamburger,
@@ -4268,7 +4247,7 @@ html:not(.app-ready) .hero__name--back {
   }
 
   .contact-heading h1 {
-    font-size: clamp(1.85rem, 7.4vw, 3.25rem);
+    font-size: clamp(1.65rem, 6.8vw, 3.25rem);
   }
 
   .contact-heading h1 span {
@@ -4278,6 +4257,10 @@ html:not(.app-ready) .hero__name--back {
   .contact-heading h1 i {
     width: 4rem;
     height: 4rem;
+  }
+
+  .form-note {
+    max-width: calc(100% - 9.5rem);
   }
 
   .form-row {
@@ -4307,6 +4290,10 @@ html:not(.app-ready) .hero__name--back {
     justify-content: center;
   }
 
+  .footer__buttons .button--whatsapp {
+    margin-left: 0 !important;
+  }
+
   .drawer-link {
     font-size: 3rem;
   }
@@ -4315,6 +4302,19 @@ html:not(.app-ready) .hero__name--back {
 @media (max-width: 420px) {
   .about-page__header h1 {
     font-size: 1.72rem;
+  }
+
+  .route-header h1 {
+    font-size: clamp(1.55rem, 6.8vw, 2.2rem);
+  }
+
+  .contact-heading h1 {
+    font-size: clamp(1.42rem, 6.3vw, 1.95rem);
+  }
+
+  .contact-heading h1 i {
+    width: 3.1rem;
+    height: 3.1rem;
   }
 }
 
