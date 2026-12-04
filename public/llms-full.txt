@@ -221,6 +221,13 @@ Core Web Vitals optimization, progressive image loading, asset compression, and 
 - Live URL: https://rhinox-smoky.vercel.app/
 - Description: Bold editorial studio platform built for RhinoxLabs with inline typography pills, a dark showcase gallery, and kinetic GSAP transitions.
 
+### 16. Bakeri
+- Type: Artisan Bakery & Ordering Experience
+- Role: Next.js & Interactive UI Design
+- Tech Stack: Next.js, React.js, Tailwind CSS, GSAP Animations
+- Live URL: https://bakeri-gamma.vercel.app/
+- Description: Playful, tactile bakery storefront featuring expressive display typography, floating pastry visuals, angled ribbon marquees, and streamlined ordering flows.
+
 ---
 
 ## Philosophy

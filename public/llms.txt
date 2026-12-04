@@ -28,6 +28,7 @@ Sagar Luitel is a freelance full stack web developer and UI/UX designer based in
 - [Little Paws](https://littlepawss.vercel.app/): Pet grooming and veterinary clinic platform with React, Vite, and GSAP animations
 - [3D Art Gallery](https://myartmuseum.vercel.app/): Interactive 3D art gallery and virtual museum with Three.js, Cannon.js physics, and Web Audio API spatial acoustics
 - [RhinoxLabs](https://rhinox-smoky.vercel.app/): Digital design and brand studio platform with React, Tailwind CSS, GSAP animations, and Node.js
+- [Bakeri](https://bakeri-gamma.vercel.app/): Artisan bakery and ordering platform with Next.js, React, Tailwind CSS, and GSAP animations
 
 ## Social & Professional Links
 

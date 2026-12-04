@@ -320,6 +320,28 @@ const projects = [
     solution:
       "I engineered a responsive React and Vite architecture styled with Tailwind CSS, paired with hardware-accelerated GSAP timelines and a Node.js backend layer. Media assets are pre-sized and decoded asynchronously to maintain crisp typography, smooth scrolling, and instant route transitions across all devices.",
   },
+  {
+    slug: "bakeri",
+    title: "Bakeri",
+    service: "Artisan Bakery & Ordering Experience",
+    role: "Next.js & Interactive UI Design",
+    credits: "Code and design: Sagar Luitel",
+
+    year: "2026",
+    liveUrl: "https://bakeri-gamma.vercel.app/",
+    artClass: "project-art--four",
+    background: "#F5EFE6",
+    accent: "#F472B6",
+    image: "/assets/bakeri-mockup.webp",
+    laptopImage: "/assets/laptop mockups/bakeri-laptop.webp",
+    summary:
+      "A playful, tactile web platform for Bakeri — an artisan bakery serving bold flavors, sweet pastries, and craft drinks made fresh every day. Built around expressive display typography, floating pastry visuals, angled ribbon marquees, and a streamlined ordering journey.",
+    tech: ["Next.js", "React.js", "Tailwind CSS", "GSAP Animations"],
+    challenge:
+      "Combining layered hero artwork, angled scrolling ribbons, custom sticker badges, and high-resolution food photography without slowing down initial paint or causing layout shifts on mobile screens.",
+    solution:
+      "I built the storefront with Next.js and Tailwind CSS, pairing responsive image optimization and preloaded typography with GPU-accelerated GSAP animations so interactive badges, ribbons, and order flows stay smooth across desktop and mobile.",
+  },
 ];
 
 
