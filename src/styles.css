@@ -2299,6 +2299,76 @@ html:not(.app-ready) .hero__name--back {
   }
 }
 
+/* Screen recording preview (case pages with a video) */
+.case-video {
+  position: relative;
+  margin-bottom: clamp(6rem, 10vw, 11rem);
+  border-radius: clamp(1rem, 1.6vw, 1.6rem);
+  overflow: hidden;
+  background: #1c1d20;
+  box-shadow: 0 2.4rem 6rem rgba(28, 29, 32, 0.16);
+  isolation: isolate;
+}
+
+.case-video__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  height: 2.6rem;
+  padding: 0 1.1rem;
+  background: #232427;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.case-video__bar span {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.case-video__bar p {
+  margin: 0 auto;
+  padding-right: 2.6rem;
+  font-family: var(--font-primary);
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.case-video__media {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: #1c1d20;
+}
+
+/* 2x2 details grid used below the screen recording */
+.case-details-grid--2x2 {
+  row-gap: clamp(5rem, 7vw, 8rem);
+}
+
+.case-details-grid--2x2 .case-details-about { grid-column: 1; grid-row: 1; }
+.case-details-grid--2x2 .case-details-challenge { grid-column: 2; grid-row: 1; }
+.case-details-grid--2x2 .case-details-solution { grid-column: 1; grid-row: 2; }
+.case-details-grid--2x2 .case-details-tech { grid-column: 2; grid-row: 2; }
+
+@media (max-width: 960px) {
+  .case-details-grid--2x2 .case-details-about,
+  .case-details-grid--2x2 .case-details-challenge,
+  .case-details-grid--2x2 .case-details-solution,
+  .case-details-grid--2x2 .case-details-tech {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .case-video__bar p {
+    display: none;
+  }
+}
+
 
 .case-footer-curve {
   position: relative;
