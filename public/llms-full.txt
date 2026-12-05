@@ -228,6 +228,13 @@ Core Web Vitals optimization, progressive image loading, asset compression, and 
 - Live URL: https://littlepawss.vercel.app/
 - Description: Modern, playful web platform for a pet grooming and veterinary clinic featuring an interactive appointment scheduler, service catalog showcases, cloud aesthetic design, and locked 60fps GSAP scroll interactions.
 
+### 17. Fusion Cocktails
+- Type: Cocktail Bar & Lounge Website
+- Role: Frontend Engineering & UI/UX Design
+- Tech Stack: JavaScript, GSAP Animations, Lenis Scroll, Three.js, CSS3, Vite
+- Live URL: https://fusioncocktails.vercel.app/
+- Description: Editorial cocktail bar and lounge showcase featuring signature drink selectors, bold condensed typography, small plates and events sections, and table booking flows.
+
 ---
 
 ## Philosophy

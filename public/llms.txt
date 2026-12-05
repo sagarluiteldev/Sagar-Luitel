@@ -29,6 +29,7 @@ Sagar Luitel is a freelance UI/UX designer and front end developer based in Mold
 - [Navyata](https://navyata.vercel.app/): Fashion e-commerce boutique with Shopify Storefront API
 - [Viatour](https://via-tour.vercel.app/): Full-stack travel booking application with Next.js, PostgreSQL, and Stripe API
 - [Little Paws](https://littlepawss.vercel.app/): Pet grooming and veterinary clinic platform with React, Vite, and GSAP animations
+- [Fusion Cocktails](https://fusioncocktails.vercel.app/): Editorial cocktail bar and lounge website built with JavaScript, GSAP, Lenis, Three.js, and Vite
 
 ## Social & Professional Links
 

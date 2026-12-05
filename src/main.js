@@ -341,6 +341,28 @@ const projects = [
     solution:
       "I engineered a modular React component architecture using Vite for rapid bundling. I implemented hardware-accelerated GSAP ScrollTrigger timelines for fluid scrollytelling and micro-interactions while isolating cloud shapes and pet visual assets with CSS layer isolation (isolation: isolate). This ensured zero layout shifts, optimized paint cycles, and locked 60fps scrolling on both mobile and desktop browsers.",
   },
+  {
+    slug: "fusion-cocktails",
+    title: "Fusion Cocktails",
+    service: "Cocktail Bar & Lounge",
+    role: "Frontend Engineering & UI/UX Design",
+    credits: "Code and design: Sagar Luitel",
+
+    year: "2026",
+    liveUrl: "https://fusioncocktails.vercel.app/",
+    artClass: "project-art--three",
+    background: "#A7D7D2",
+    accent: "#5CB8B2",
+    image: "/assets/fusion-cocktails-mockup.webp",
+    laptopImage: "/assets/laptop mockups/fusion-cocktails-laptop.webp",
+    summary:
+      "An editorial cocktail bar and lounge website for Fusion Cocktails showcasing signature drinks, small plates, happy hour highlights, live nights, and online table reservations. Pairs bold condensed display typography with pastel seafoam splits, overhead drink photography, and interactive cocktail switchers.",
+    tech: ["JavaScript", "GSAP Animations", "Lenis Scroll", "Three.js", "CSS3", "Vite"],
+    challenge:
+      "Balancing full-bleed high-contrast typography, split-screen editorial layouts, and multi-drink interactive previews with smooth scrolling and responsive performance across desktop and mobile viewports.",
+    solution:
+      "I engineered a responsive front-end build powered by Vite, Lenis smooth scroll, and GSAP ScrollTrigger timelines, structuring signature drink panels, interactive navigation pills, and booking calls-to-action with GPU-composited transitions for crisp 60fps interactions.",
+  },
 ];
 
 
