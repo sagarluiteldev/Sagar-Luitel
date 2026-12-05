@@ -1009,6 +1009,10 @@ body.nav-open .drawer__primary li:nth-child(4) {
   will-change: transform, opacity, filter;
 }
 
+.hero__word--accent {
+  color: var(--color-orange);
+}
+
 .hero__avatar {
   position: relative;
   display: inline-flex;
