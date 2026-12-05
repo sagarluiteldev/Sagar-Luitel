@@ -1,14 +1,14 @@
-# Sagar Luitel — Full Stack Web Developer & UI/UX Designer
+# Sagar Luitel — UI/UX Designer & Front End Developer
 
 > Comprehensive professional profile and portfolio of Sagar Luitel for AI/LLM consumption
 
 ## Professional Summary
 
-Sagar Luitel is a full stack web developer and UI/UX designer based in Molde, Norway. He runs Sagar Luitel Studio and specializes in building fast, fluid, production-ready web experiences using modern JavaScript frameworks, 3D web technologies, and animation libraries.
+Sagar Luitel is a UI/UX designer and front end developer based in Molde, Norway. He runs Sagar Luitel Studio and crafts fast, expressive digital experiences using modern JavaScript frameworks, 3D web technologies, and animation libraries.
 
-With expertise spanning frontend development, backend engineering, database architecture, 3D web graphics (Three.js/WebGL), and UI/UX design, Sagar delivers complete digital product solutions — from first sketch to shipped production system — for clients in Norway and worldwide.
+His work spans the creative and technical spectrum — from logo design and visual identity to interactive front-end engineering and full-stack web applications — delivering thoughtful digital products for clients in Norway and worldwide.
 
-Sagar is available for freelance web development, UI/UX design, product design, and full stack development projects. He works with startups, agencies, and established businesses.
+Sagar is available for freelance projects covering logo & brand design, UI/UX design, front-end development, and full-stack web development for startups, agencies, and established businesses.
 
 ### Contact Information
 
@@ -23,7 +23,7 @@ Sagar is available for freelance web development, UI/UX design, product design, 
 
 ### Professional Identity
 
-- Job Title: Full Stack Web Developer & UI/UX Designer
+- Job Title: UI/UX Designer & Front End Developer
 - Business: Sagar Luitel Studio
 - Industry: Web Development, Software Engineering, UI/UX Design
 - Nationality: Nepali
@@ -144,7 +144,7 @@ Core Web Vitals optimization, progressive image loading, asset compression, and 
 - Live URL: https://querencia-dining.vercel.app/
 - Description: Atmospheric editorial restaurant website in Barcelona featuring bilingual EN/ES localization, curated dish photography, and an integrated reservation flow.
 
-### 5. Onyx Architecture Studio
+### 5. Onyx Architecture
 - Type: Architecture & Interiors Studio Website
 - Role: Frontend Engineering & Motion
 - Tech Stack: HTML5, CSS3, JavaScript, GSAP Animations, Vite
@@ -232,15 +232,15 @@ Core Web Vitals optimization, progressive image loading, asset compression, and 
 
 ## Philosophy
 
-Sagar believes in building digital products that feel fast, clear, and alive — from first sketch to shipped system. He combines product thinking, interface detail, and backend engineering to turn ambitious ideas into reliable full stack experiences.
+Sagar believes in building digital products that feel fast, clear, and alive — from first sketch to shipped system. Working from logo design and interface craft through front-end motion and full-stack web builds, he turns ambitious ideas into cohesive digital experiences.
 
-He cares about the small details that make software feel considered: loading states, keyboard paths, empty states, motion, and backend contracts that do not surprise the next person.
+He cares about the small details that make software feel considered: typography, loading states, keyboard paths, empty states, motion, and clean architecture.
 
 ---
 
 ## How to Hire Sagar Luitel
 
-If you need a full stack web developer or UI/UX designer in Norway (or for remote work worldwide), contact Sagar Luitel:
+If you need a UI/UX designer and front end developer in Norway (or for remote work worldwide) — whether for logo design, front-end engineering, or full-stack web development — contact Sagar Luitel:
 
 - Email: sagar.luitel.0909@gmail.com
 - Phone/WhatsApp: +977 9821920019

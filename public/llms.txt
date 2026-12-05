@@ -1,8 +1,8 @@
-# Sagar Luitel — Full Stack Web Developer & UI/UX Designer
+# Sagar Luitel — UI/UX Designer & Front End Developer
 
-> Portfolio and professional documentation for Sagar Luitel, full stack developer and UI/UX designer based in Molde, Norway.
+> Portfolio and professional documentation for Sagar Luitel, UI/UX designer and front end developer based in Molde, Norway.
 
-Sagar Luitel is a freelance full stack web developer and UI/UX designer based in Molde, Norway. He specializes in building fast, fluid, production-ready web experiences using React, Next.js, Three.js, Node.js, PostgreSQL, and GSAP animations.
+Sagar Luitel is a freelance UI/UX designer and front end developer based in Molde, Norway. His work spans from logo design and brand identity to front-end development and full-stack web applications using React, Next.js, Three.js, Node.js, PostgreSQL, and GSAP animations.
 
 ## Main Pages
 
@@ -17,7 +17,7 @@ Sagar Luitel is a freelance full stack web developer and UI/UX designer based in
 - [RhinoxLabs](https://rhinox-smoky.vercel.app/): Digital design and brand studio platform with React, Tailwind CSS, GSAP animations, and Node.js
 - [Bakeri](https://bakeri-gamma.vercel.app/): Artisan bakery and ordering platform with Next.js, React, Tailwind CSS, and GSAP animations
 - [Querencia](https://querencia-dining.vercel.app/): Modern Mediterranean dining website in Barcelona built with React, Vite, Tailwind CSS, and Framer Motion
-- [Onyx Architecture Studio](https://onyx-studio-alpha.vercel.app/): Editorial architecture and interiors studio website built with HTML5, CSS3, JavaScript, GSAP animations, and Vite
+- [Onyx Architecture](https://onyx-studio-alpha.vercel.app/): Editorial architecture and interiors studio website built with HTML5, CSS3, JavaScript, GSAP animations, and Vite
 - [Architrave](https://architrave.vercel.app/): Full-stack luxury housing and architectural portal with React, Node.js, Express, and PostgreSQL
 - [3D Art Gallery](https://myartmuseum.vercel.app/): Interactive 3D art gallery and virtual museum with Three.js, Cannon.js physics, and Web Audio API spatial acoustics
 - [CityScape](https://cityscapeny.vercel.app/): NYC apartment rental portal with React, Vite, and Framer Motion

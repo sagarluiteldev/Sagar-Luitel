@@ -79,7 +79,7 @@ const projects = [
   },
   {
     slug: "onyx-studio",
-    title: "Onyx Architecture Studio",
+    title: "Onyx Architecture",
     service: "Architecture & Interiors Studio",
     role: "Frontend Engineering & Motion",
     credits: "Code and design: Sagar Luitel",
@@ -92,7 +92,7 @@ const projects = [
     image: "/assets/onyx-studio-mockup.webp",
     laptopImage: "/assets/laptop mockups/onyx-studio-laptop.webp",
     summary:
-      "An editorial architecture and interiors studio website for Onyx Architecture Studio, designed to showcase considered, enduring residential and spatial works from first sketch to final detail. Pairs crisp Swiss-inspired typography with parallax photography, crosshair framing, and kinetic roll-label interactions.",
+      "An editorial architecture and interiors studio website for Onyx Architecture, designed to showcase considered, enduring residential and spatial works from first sketch to final detail. Pairs crisp Swiss-inspired typography with parallax photography, crosshair framing, and kinetic roll-label interactions.",
     tech: ["HTML5", "CSS3", "JavaScript", "GSAP Animations", "Vite"],
     challenge:
       "Achieving architectural poise with full-bleed coastal imagery, synchronized hero stagger reveals, and tactile scroll-driven transitions without sacrificing Lighthouse speed or responsiveness across desktop and mobile devices.",
@@ -596,9 +596,9 @@ const renderCasePage = (project) => {
   const nextProject = getNextProject(project);
 
   document.body.classList.add("case-route");
-  document.title = `${project.title} — Sagar Luitel | Full Stack & Frontend Developer Norway`;
-  setMetaContent('meta[name="description"]', `${project.title} — ${project.service}. Case study by Sagar Luitel, freelance full stack developer, frontend engineer, and UI/UX designer in Molde, Norway. Built with ${project.tech.slice(0, 3).join(', ')}.`);
-  setMetaContent('meta[property="og:title"]', `${project.title} — Sagar Luitel | Full Stack Developer Norway`);
+  document.title = `${project.title} — Sagar Luitel | UI/UX Designer & Front End Developer Norway`;
+  setMetaContent('meta[name="description"]', `${project.title} — ${project.service}. Case study by Sagar Luitel, freelance UI/UX designer and front end developer in Molde, Norway. Built with ${project.tech.slice(0, 3).join(', ')}.`);
+  setMetaContent('meta[property="og:title"]', `${project.title} — Sagar Luitel | UI/UX Designer & Front End Developer Norway`);
   setMetaContent('meta[property="og:description"]', `${project.service}: ${project.summary.slice(0, 200)}`);
 
   document.querySelector("main")?.remove();
@@ -824,8 +824,8 @@ const renderStandardFooter = () => `
 
 const renderWorkPage = () => {
   document.body.classList.add("work-route");
-  document.title = "Work — Sagar Luitel | Full Stack & Frontend Developer, UI/UX Designer Norway";
-  setMetaContent('meta[name="description"]', "Portfolio of Sagar Luitel — full stack & frontend developer, UI/UX designer in Molde, Norway. View projects including 3D configurators, e-commerce platforms, SAAS apps, travel booking systems, and blockchain solutions built with React, Next.js, Three.js, and Node.js.");
+  document.title = "Work — Sagar Luitel | UI/UX Designer & Front End Developer Norway";
+  setMetaContent('meta[name="description"]', "Portfolio of Sagar Luitel — UI/UX designer and front end developer in Molde, Norway. Projects spanning from logo design and interactive front-end builds to full-stack web applications.");
 
   const rows = projects
     .map(
@@ -913,8 +913,8 @@ const renderWorkPage = () => {
 
 const renderAboutPage = () => {
   document.body.classList.add("about-route");
-  document.title = "About — Sagar Luitel | Full Stack & Frontend Developer, UI/UX Designer in Molde, Norway";
-  setMetaContent('meta[name="description"]', "About Sagar Luitel — freelance full stack developer, frontend engineer, and UI/UX designer in Molde, Norway. Specialized in React, Next.js, Node.js, and Three.js.");
+  document.title = "About — Sagar Luitel | UI/UX Designer & Front End Developer in Molde, Norway";
+  setMetaContent('meta[name="description"]', "About Sagar Luitel — freelance UI/UX designer and front end developer in Molde, Norway, working from logo design to front-end development and full-stack web systems.");
 
   document.querySelector("main")?.remove();
   document.body.insertAdjacentHTML(
@@ -945,7 +945,7 @@ const renderAboutPage = () => {
             <div class="about-image-section__grid">
               <div class="about-copy">
                 <div class="arrow-mark" aria-hidden="true"></div>
-                <p data-scroll data-scroll-speed="-1">As a versatile <strong>Full Stack & Frontend Developer</strong> and <strong>UI/UX Designer based in Molde, Norway</strong>, I help teams turn complex concepts into polished, fast, and secure digital product systems. Every build spans the entire lifecycle—from wireframing and interface prototypes to reliable database systems and clean codebases.</p>
+                <p data-scroll data-scroll-speed="-1">As a <strong>UI/UX Designer</strong> and <strong>Front End Developer based in Molde, Norway</strong>, I help teams turn ideas into cohesive, expressive digital products. My work spans from <strong>logo design</strong> and visual identity to interactive <strong>front-end development</strong> and <strong>full-stack web applications</strong>.</p>
                 <p data-scroll data-scroll-speed="-1"><span>Always exploring<span class="animate-dot">.</span><span class="animate-dot">.</span><span class="animate-dot">.</span></span></p>
               </div>
               <div class="single-about-image">
@@ -962,20 +962,20 @@ const renderAboutPage = () => {
               <article class="fade-up">
                 <h5>01</h5>
                 <span class="stripe"></span>
-                <h4>Product Design</h4>
-                <p>Clear interface systems, user flows, prototypes, and visual polish that make complex products feel simple.</p>
+                <h4>Design &amp; Identity</h4>
+                <p>Logo design, brand systems, UI/UX flows, and visual polish that make digital products intuitive and memorable.</p>
               </article>
               <article class="fade-up">
                 <h5>02</h5>
                 <span class="stripe"></span>
                 <h4>Development</h4>
-                <p>Scalable full stack builds with resilient APIs, fast frontends, thoughtful state, and refined interactions.</p>
+                <p>Fast, responsive front-end engineering paired with refined motion, 3D web graphics, and full-stack web builds when needed.</p>
               </article>
               <article class="fade-up">
                 <h5>03</h5>
                 <span class="stripe"></span>
                 <h4><span class="spark-mark"></span>The full package</h4>
-                <p>Strategy, design, development, deployment, and iteration handled as one connected product workflow.</p>
+                <p>From logo concept and interface design to front-end engineering and full-stack delivery in one connected workflow.</p>
               </article>
             </div>
           </div>
@@ -986,8 +986,8 @@ const renderAboutPage = () => {
             <div class="about-awards__grid">
               <div class="about-awards__image">${renderArt(projects[1])}</div>
               <div class="about-awards__copy">
-                <h2>Full stack<br>since day one</h2>
-                <p>I care about the small details that make software feel considered: loading states, keyboard paths, empty states, motion, and backend contracts that do not surprise the next person.</p>
+                <h2>Design &amp; craft<br>since day one</h2>
+                <p>From logo marks to interactive front ends and full-stack web builds, I care about the small details that make digital products feel considered: typography, motion, keyboard paths, loading states, and clean architecture.</p>
               </div>
             </div>
           </div>
@@ -1000,8 +1000,8 @@ const renderAboutPage = () => {
 
 const renderContactPage = () => {
   document.body.classList.add("contact-route");
-  document.title = "Contact — Hire Sagar Luitel | Full Stack Developer & UI/UX Designer in Molde, Norway";
-  setMetaContent('meta[name="description"]', "Hire Sagar Luitel — freelance full stack developer, frontend engineer, and UI/UX designer in Molde, Norway. Get in touch for custom web development and digital solutions.");
+  document.title = "Contact — Hire Sagar Luitel | UI/UX Designer & Front End Developer in Molde, Norway";
+  setMetaContent('meta[name="description"]', "Hire Sagar Luitel — freelance UI/UX designer and front end developer in Molde, Norway. Available for logo design, front-end interfaces, and full-stack web development.");
 
   document.querySelector("main")?.remove();
   document.body.insertAdjacentHTML(
@@ -1023,7 +1023,7 @@ const renderContactPage = () => {
                   ["01", "Full Name", "text", "Your name...", "name", "name", true],
                   ["02", "Email", "email", "Your email...", "email", "email", true],
                   ["03", "Name of Organization", "text", "Your company...", "organization", "organization", false],
-                  ["04", "What services are you looking for?", "text", "Design, Development, Product ...", "services", "off", false],
+                  ["04", "What services are you looking for?", "text", "Logo Design, UI/UX, Front End, Full Stack ...", "services", "off", false],
                 ]
                   .map(
                     ([number, label, type, placeholder, name, autoComplete, isReq]) => `
@@ -1055,7 +1055,7 @@ const renderContactPage = () => {
                 <h5>Business Details</h5>
                 <ul>
                   <li><p>Sagar Luitel Studio</p></li>
-                  <li><p>Full Stack Development</p></li>
+                  <li><p>UI/UX Design &amp; Front End Development</p></li>
                   <li><p>Location: Molde, Norway</p></li>
                 </ul>
               </aside>
@@ -1397,8 +1397,8 @@ const saveHomePageHTML = () => {
 
 const renderHomePage = () => {
   document.body.classList.remove("case-route", "work-route", "about-route", "contact-route");
-  document.title = "Sagar Luitel — Full Stack & Frontend Developer, UI/UX Designer in Molde, Norway";
-  setMetaContent('meta[name="description"]', "Sagar Luitel is a freelance full stack developer, frontend engineer, and UI/UX designer based in Molde, Norway. Specialized in React, Next.js, Three.js, and Node.js. Available for freelance projects.");
+  document.title = "Sagar Luitel — UI/UX Designer & Front End Developer in Molde, Norway";
+  setMetaContent('meta[name="description"]', "Sagar Luitel is a freelance UI/UX designer and front end developer in Molde, Norway. Working from logo design to front-end engineering and full-stack web development with React, Next.js, Three.js, and GSAP.");
 
   if (homePageHTML) {
     document.querySelector("main")?.remove();
@@ -1527,8 +1527,8 @@ const navigateToPage = (href, isPopState = false) => {
       renderContactPage();
     } else {
       document.body.classList.remove("case-route", "work-route", "about-route", "contact-route");
-      document.title = "Sagar Luitel — Full Stack & Frontend Developer, UI/UX Designer in Molde, Norway";
-      setMetaContent('meta[name="description"]', "Sagar Luitel is a freelance full stack developer, frontend engineer, and UI/UX designer based in Molde, Norway. Specialized in React, Next.js, Three.js, and Node.js. Available for freelance projects.");
+      document.title = "Sagar Luitel — UI/UX Designer & Front End Developer in Molde, Norway";
+      setMetaContent('meta[name="description"]', "Sagar Luitel is a freelance UI/UX designer and front end developer in Molde, Norway. Working from logo design to front-end engineering and full-stack web development with React, Next.js, Three.js, and GSAP.");
       document.querySelector("main")?.remove();
       if (homePageHTML) {
         document.body.insertAdjacentHTML("beforeend", homePageHTML);
