@@ -70,7 +70,7 @@
     <!-- Fonts, LCP Preload & Styles -->
     <link rel="preload" href="/web/fonts/Chillax-Medium.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/web/fonts/Chillax-Variable.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/assets/hero-full.webp" as="image" type="image/webp" fetchpriority="high" />
+    <link rel="preload" href="/assets/hero-portrait.webp" as="image" type="image/webp" fetchpriority="high" />
     <link rel="stylesheet" href="/web/css/chillax.css" />
 
     <!-- JSON-LD Structured Data: Person -->
@@ -377,6 +377,10 @@
         html:not(.app-ready) .drawer {
           transform: translateX(calc(100% + 18vw)) !important;
         }
+
+        html:not(.app-ready) .preloader__words {
+          display: none;
+        }
       }
 
       html:not(.app-ready) .drawer__curve {
@@ -394,34 +398,50 @@
         inset: 0;
         z-index: 800;
         overflow: hidden;
-        background: #141517;
+        background: #f4f4f1;
       }
 
       html:not(.app-ready) .preloader__screen {
         position: absolute;
         inset: 0;
-        background: #141517;
+        background: #f4f4f1;
+      }
+
+      html:not(.app-ready) .preloader__content {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
       }
 
       html:not(.app-ready) .preloader__words {
         position: absolute;
-        left: 50%;
-        top: 50%;
-        color: #ffffff;
-        font-family: "Chillax-Variable", "Chillax-Regular", "Helvetica Neue", Arial, sans-serif;
-        transform: translate(-50%, -50%);
+        inset: 0;
+        color: #141517;
+        font-family: "Chillax-Medium", "Chillax", "Chillax-Variable", "Helvetica Neue", Arial, sans-serif;
       }
 
       html:not(.app-ready) .preloader__words h2 {
-        display: none;
+        display: block;
+        position: absolute;
         margin: 0;
-        font-size: 3.5rem;
-        font-weight: 450;
+        opacity: 0;
+        filter: blur(4px);
+        font-weight: 500;
         line-height: 1;
+        transform: translate(-50%, -50%) translateY(8px) scale(0.97);
       }
 
-      html:not(.app-ready) .preloader__words h2.is-active {
-        display: block;
+      html:not(.app-ready) .preloader__sub {
+        position: relative;
+        text-align: center;
+      }
+
+      html:not(.app-ready) .preloader__sub-word {
+        opacity: 0;
+        filter: blur(5px);
       }
 
     </style>
@@ -460,16 +480,24 @@
     <div class="preloader" aria-hidden="true">
       <div class="preloader__screen">
         <div class="preloader__curve preloader__curve--top"><span></span></div>
-        <div class="preloader__words">
-          <h2 class="is-active">Hello<span></span></h2>
-          <h2>Hallo<span></span></h2>
-          <h2>Bonjour<span></span></h2>
-          <h2>こんにちは<span></span></h2>
-          <h2>Hei<span></span></h2>
-          <h2>Hola<span></span></h2>
-          <h2>你好<span></span></h2>
-          <h2>مرحبا<span></span></h2>
-          <h2>नमस्ते<span></span></h2>
+        <div class="preloader__content">
+          <div class="preloader__words">
+            <h2>Hello<span></span></h2>
+            <h2>Hallo<span></span></h2>
+            <h2>Bonjour<span></span></h2>
+            <h2>こんにちは<span></span></h2>
+            <h2>Hei<span></span></h2>
+            <h2>Hola<span></span></h2>
+            <h2>你好<span></span></h2>
+            <h2>مرحبا<span></span></h2>
+            <h2>नमस्ते<span></span></h2>
+          </div>
+          <p class="preloader__sub">
+            <span class="preloader__sub-word">Nice</span>
+            <span class="preloader__sub-word">to</span>
+            <span class="preloader__sub-word is-muted">meet</span>
+            <span class="preloader__sub-word is-muted">you.</span>
+          </p>
         </div>
         <div class="preloader__curve preloader__curve--bottom"><span></span></div>
       </div>
@@ -541,61 +569,8 @@
       </nav>
 
       <div class="site-wrap" data-scroll-container>
-        <header class="hero section theme-dark" data-scroll-section>
-          <div class="hero__name hero__name--back" aria-hidden="true">
-            <div class="hero__name-track" data-scroll data-scroll-direction="horizontal" data-scroll-speed="-4" data-scroll-position="top">
-              <div class="hero__name-loop">
-                <h1>Sagar Luitel<span>-</span></h1>
-                <h1>Sagar Luitel<span>-</span></h1>
-                <h1>Sagar Luitel<span>-</span></h1>
-                <h1>Sagar Luitel<span>-</span></h1>
-                <h1>Sagar Luitel<span>-</span></h1>
-                <h1>Sagar Luitel<span>-</span></h1>
-                <h1>Sagar Luitel<span>-</span></h1>
-                <h1>Sagar Luitel<span>-</span></h1>
-                <h1>Sagar Luitel<span>-</span></h1>
-                <h1>Sagar Luitel<span>-</span></h1>
-                <h1>Sagar Luitel<span>-</span></h1>
-                <h1>Sagar Luitel<span>-</span></h1>
-              </div>
-              <div class="hero__name-loop" aria-hidden="true">
-                <h1>Sagar Luitel<span>-</span></h1>
-                <h1>Sagar Luitel<span>-</span></h1>
-                <h1>Sagar Luitel<span>-</span></h1>
-                <h1>Sagar Luitel<span>-</span></h1>
-                <h1>Sagar Luitel<span>-</span></h1>
-                <h1>Sagar Luitel<span>-</span></h1>
-                <h1>Sagar Luitel<span>-</span></h1>
-                <h1>Sagar Luitel<span>-</span></h1>
-                <h1>Sagar Luitel<span>-</span></h1>
-                <h1>Sagar Luitel<span>-</span></h1>
-                <h1>Sagar Luitel<span>-</span></h1>
-                <h1>Sagar Luitel<span>-</span></h1>
-              </div>
-            </div>
-          </div>
-          <div class="hero__portrait" data-scroll data-scroll-speed="-3" data-scroll-position="top">
-            <picture>
-              <source srcset="/assets/hero-full.webp" type="image/webp" />
-              <img src="/assets/hero-full.webp" alt="Sagar Luitel" fetchpriority="high" decoding="async" width="900" height="1200" />
-            </picture>
-          </div>
-
-          <div class="hero__location" data-scroll data-scroll-speed="-1">
-            <p>
-              <span class="reveal-line"><span class="reveal-line-inner">Located in</span></span>
-              <span class="reveal-line"><span class="reveal-line-inner">Molde, Norway</span></span>
-            </p>
-            <div class="digital-ball" aria-hidden="true">
-              <div class="globe">
-                <div class="globe__wrap">
-                  <span></span><span></span><span></span><i></i><b></b>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <nav class="top-nav" aria-label="Primary">
+        <header class="hero section" data-scroll-section>
+          <nav class="top-nav top-nav--light" aria-label="Primary">
             <a class="credit magnetic" href="#home">
               <span class="credit__mark">©</span>
               <span class="credit__mask">
@@ -611,40 +586,178 @@
             </ul>
           </nav>
 
+          <div class="hero__center">
+            <p class="hero__eyebrow">UI/UX DESIGNER <span aria-hidden="true">·</span> FRONT END DEVELOPER</p>
+            <h1 class="hero__statement">
+              <span class="hero__line hero__line--one">
+                <span class="hero__seg hero__seg--dark">
+                  <span class="hero__word">Hi,</span>
+                  <span class="hero__word">I'm</span>
+                  <span class="hero__avatar">
+                    <img src="/assets/hero-portrait.webp" alt="Sagar Luitel" fetchpriority="high" decoding="async" width="1024" height="1024" />
+                  </span>
+                  <span class="hero__word">Sagar.</span>
+                </span>
+                <span class="hero__seg hero__seg--muted">
+                  <span class="hero__word">I</span>
+                  <span class="hero__word">build</span>
+                  <span class="hero__word">websites</span>
+                  <a class="hero__work-chip" href="/work" aria-label="Explore portfolio projects">
+                    <img src="/assets/rhinoxlabs-mockup.webp" alt="Selected web work showcase" loading="eager" fetchpriority="high" decoding="async" width="1024" height="764" />
+                  </a>
+                </span>
+              </span>
+              <span class="hero__line hero__line--two hero__seg--muted">
+                <span class="hero__word">that</span>
+                <span class="hero__word">feel</span>
+                <span class="hero__word">effortless.</span>
+              </span>
+            </h1>
+            <div class="hero__pills">
+              <span class="hero__pill">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M8 2L2 5.2 8 8.4l6-3.2L8 2z" />
+                  <path d="M2 8.2l6 3.2 6-3.2" />
+                  <path d="M2 11.2l6 3.2 6-3.2" />
+                </svg>
+                Logo to Full Stack Builds
+              </span>
+              <span class="hero__pill">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="8" cy="8" r="5.8" />
+                  <path d="M2.5 8h11M8 2.2c1.6 1.6 2.4 3.5 2.4 5.8S9.6 12.2 8 13.8c-1.6-1.6-2.4-3.5-2.4-5.8S6.4 3.8 8 2.2z" />
+                </svg>
+                Available Worldwide
+              </span>
+              <span class="hero__pill">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2.2" y="2.8" width="11.6" height="8.4" rx="1.5" />
+                  <path d="M5.5 13.5h5" />
+                </svg>
+                16+ Shipped Web Works
+              </span>
+            </div>
+          </div>
 
-
-          <div class="hero__name" aria-hidden="true">
-            <div class="hero__name-track" data-scroll data-scroll-direction="horizontal" data-scroll-speed="4" data-scroll-position="top">
-              <div class="hero__name-loop">
-                <h1>Sagar Luitel<span>-</span></h1>
-                <h1>Sagar Luitel<span>-</span></h1>
-                <h1>Sagar Luitel<span>-</span></h1>
-              </div>
-              <div class="hero__name-loop" aria-hidden="true">
-                <h1>Sagar Luitel<span>-</span></h1>
-                <h1>Sagar Luitel<span>-</span></h1>
-                <h1>Sagar Luitel<span>-</span></h1>
+          <div class="hero__location" data-scroll data-scroll-speed="-1">
+            <p>
+              <span class="reveal-line"><span class="reveal-line-inner">Located in</span></span>
+              <span class="reveal-line"><span class="reveal-line-inner">Molde, Norway</span></span>
+            </p>
+            <div class="digital-ball" aria-hidden="true">
+              <div class="globe">
+                <div class="globe__wrap">
+                  <span></span><span></span><span></span><i></i><b></b>
+                </div>
               </div>
             </div>
           </div>
         </header>
 
-        <section class="intro section" id="about" data-scroll-section>
+        <section class="intro combination section" id="about" data-scroll-section aria-labelledby="combination-heading">
           <div class="container container--medium">
-            <div class="intro__grid">
-              <div class="intro__headline">
-                <h2 class="reveal-text">
-                  Building digital products that feel fast, clear, and alive from first sketch to shipped system.
+            <div class="combination__inner">
+              <div class="combination__header">
+                <h5 class="section-eyebrow fade-up">My combination</h5>
+                <h2 class="combination__title fade-up" id="combination-heading">
+                  <span class="combination__title-strong">Three roles,</span>
+                  <span class="combination__title-muted">one person.</span>
                 </h2>
               </div>
-              <div class="intro__copy">
-                <p class="fade-up">
-                  As a freelance <strong>UI/UX Designer</strong> and <strong>Front End Developer in Molde, Norway</strong>, I craft digital work spanning from <strong>logo design</strong> to <strong>front-end development</strong> and <strong>full-stack web applications</strong>.
-                </p>
-                <a class="round-button magnetic" href="/about">
-                  <span class="btn-fill"></span>
-                  <span class="round-button-text">About me</span>
-                </a>
+
+              <div class="combination__cards" role="list">
+                <article class="combination-card is-active" data-role="designer" role="listitem">
+                  <img
+                    class="combination-card__bg"
+                    src="/assets/role-designer.webp"
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    decoding="async"
+                    width="1200"
+                    height="670"
+                  />
+                  <div class="combination-card__scrim" aria-hidden="true"></div>
+                  <div class="combination-card__body">
+                    <span class="combination-card__icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 21a9 9 0 1 1 8.8-10.9c.4 1.9-.9 3.6-2.9 3.6h-2.1a1.9 1.9 0 0 0-1.9 1.9c0 .5.2 1 .5 1.3.4.5.6 1 .5 1.7-.2 1.4-1.4 2.4-2.9 2.4Z" />
+                        <circle cx="7.5" cy="10.5" r="0.9" fill="currentColor" stroke="none" />
+                        <circle cx="11.5" cy="7.5" r="0.9" fill="currentColor" stroke="none" />
+                        <circle cx="16.2" cy="9.4" r="0.9" fill="currentColor" stroke="none" />
+                      </svg>
+                    </span>
+                    <h3 class="combination-card__title">Designer</h3>
+                    <p class="combination-card__desc">Type, layout, UI and the visual direction.</p>
+                  </div>
+                  <button
+                    class="combination-card__trigger"
+                    type="button"
+                    aria-expanded="true"
+                    aria-label="Designer: Type, layout, UI and the visual direction."
+                  ></button>
+                </article>
+
+                <article class="combination-card" data-role="builder" role="listitem">
+                  <img
+                    class="combination-card__bg"
+                    src="/assets/role-builder.webp"
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    decoding="async"
+                    width="1200"
+                    height="806"
+                  />
+                  <div class="combination-card__scrim" aria-hidden="true"></div>
+                  <div class="combination-card__body">
+                    <span class="combination-card__icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 17 4 12l5-5" />
+                        <path d="m15 7 5 5-5 5" />
+                      </svg>
+                    </span>
+                    <h3 class="combination-card__title">Builder</h3>
+                    <p class="combination-card__desc">I build the site myself afterwards.</p>
+                  </div>
+                  <button
+                    class="combination-card__trigger"
+                    type="button"
+                    aria-expanded="false"
+                    aria-label="Builder: I build the site myself afterwards."
+                  ></button>
+                </article>
+
+                <article class="combination-card" data-role="architect" role="listitem">
+                  <img
+                    class="combination-card__bg"
+                    src="/assets/role-architect.webp"
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    decoding="async"
+                    width="1200"
+                    height="670"
+                  />
+                  <div class="combination-card__scrim" aria-hidden="true"></div>
+                  <div class="combination-card__body">
+                    <span class="combination-card__icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m12 3 9 4.5-9 4.5-9-4.5Z" />
+                        <path d="m3 12 9 4.5 9-4.5" />
+                        <path d="m3 16.5 9 4.5 9-4.5" />
+                      </svg>
+                    </span>
+                    <h3 class="combination-card__title">Architect</h3>
+                    <p class="combination-card__desc">APIs, databases, performance and clean launches.</p>
+                  </div>
+                  <button
+                    class="combination-card__trigger"
+                    type="button"
+                    aria-expanded="false"
+                    aria-label="Architect: APIs, databases, performance and clean launches."
+                  ></button>
+                </article>
               </div>
             </div>
           </div>
@@ -788,6 +901,109 @@
           </div>
         </section>
 
+        <section class="process section" id="process" data-scroll-section aria-labelledby="process-heading">
+          <div class="container container--medium">
+            <div class="process__inner">
+              <div class="process__top">
+                <div class="process__heading-col">
+                  <h5 class="section-eyebrow fade-up">How I work</h5>
+                  <h2 class="process__title fade-up" id="process-heading">
+                    <span class="process__title-strong">From the first call</span>
+                    <span class="process__title-muted">to launch day.</span>
+                  </h2>
+                </div>
+              </div>
+
+              <ol class="process__steps">
+                <li class="process-step fade-up">
+                  <span class="process-step__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    </svg>
+                  </span>
+                  <div class="process-step__content">
+                    <h3 class="process-step__title">First call</h3>
+                    <p class="process-step__desc">Goals, audience, and scope aligned in one focused conversation.</p>
+                  </div>
+                </li>
+
+                <li class="process-step fade-up">
+                  <span class="process-step__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="9" />
+                      <polygon points="15.8 8.2 13.7 13.7 8.2 15.8 10.3 10.3 15.8 8.2" />
+                    </svg>
+                  </span>
+                  <div class="process-step__content">
+                    <h3 class="process-step__title">Structure</h3>
+                    <p class="process-step__desc">Clear architecture and user flows mapped before touching visuals.</p>
+                  </div>
+                </li>
+
+                <li class="process-step fade-up">
+                  <span class="process-step__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 20h9" />
+                      <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                    </svg>
+                  </span>
+                  <div class="process-step__content">
+                    <h3 class="process-step__title">Design</h3>
+                    <p class="process-step__desc">Distinct visual direction explored first, then scaled across screens.</p>
+                  </div>
+                </li>
+
+                <li class="process-step fade-up">
+                  <span class="process-step__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M9 17 4 12l5-5" />
+                      <path d="m15 7 5 5-5 5" />
+                    </svg>
+                  </span>
+                  <div class="process-step__content">
+                    <h3 class="process-step__title">Build</h3>
+                    <p class="process-step__desc">Clean full-stack code, responsive layouts, and smooth custom motion.</p>
+                  </div>
+                </li>
+
+                <li class="process-step fade-up">
+                  <span class="process-step__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 14l4-4" />
+                      <path d="M3.34 19a10 10 0 1 1 17.32 0" />
+                    </svg>
+                  </span>
+                  <div class="process-step__content">
+                    <h3 class="process-step__title">Check</h3>
+                    <p class="process-step__desc">Tested rigorously for speed, accessibility, contrast, and every viewport.</p>
+                  </div>
+                </li>
+
+                <li class="process-step fade-up">
+                  <span class="process-step__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09Z" />
+                      <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2Z" />
+                      <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" />
+                      <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+                    </svg>
+                  </span>
+                  <div class="process-step__content">
+                    <h3 class="process-step__title">Launch</h3>
+                    <p class="process-step__desc">Smooth rollout, live monitoring, and fast refinements after release.</p>
+                  </div>
+                </li>
+              </ol>
+
+              <div class="process__manifesto reveal-soft">
+                <p class="process__quote">
+                  <span class="process__quote-strong">A site isn't built just to look finished,</span>
+                  <span class="process__quote-muted">it's built to work every day it's live.</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
 
         <div class="footer-curve" data-scroll-section><span></span></div>
         <footer class="footer section theme-dark" id="contact" data-scroll-section>

@@ -400,10 +400,7 @@ const renderPreloaderWords = () => {
   const greetings = ["Hello", "Hallo", "Bonjour", "こんにちは", "Hei", "Hola", "你好", "مرحبا", "नमस्ते"];
 
   wordsWrap.innerHTML = greetings
-    .map((greeting, index) => {
-      const active = index === 0 ? " class=\"is-active\"" : "";
-      return `<h2${active}>${greeting}<span></span></h2>`;
-    })
+    .map((greeting) => `<h2>${greeting}<span></span></h2>`)
     .join("");
 };
 
@@ -1169,28 +1166,52 @@ const setActiveLoaderWord = (words, activeIndex) => {
 
 const runPreloader = () => {
   const preloader = document.querySelector(".preloader");
+  const contentWrap = document.querySelector(".preloader__content");
   const wordsWrap = document.querySelector(".preloader__words");
   const words = [...document.querySelectorAll(".preloader__words h2")];
+  const subEl = document.querySelector(".preloader__sub");
+  const subWords = [...document.querySelectorAll(".preloader__sub-word")];
 
-  if (!preloader || prefersReducedMotion) {
-    preloader?.remove();
+  if (!preloader) {
     return Promise.resolve();
   }
 
-  // Check if this is a page reload (user refreshed the page)
+  // Always play preloader on initial load or reload of the home route; skip on direct subroutes or history back/forward
   const navEntry = typeof performance !== "undefined" && performance.getEntriesByType
     ? performance.getEntriesByType("navigation")[0]
     : null;
-  const isPageReload = navEntry?.type === "reload";
-  
-  // Check if preloader has already run in this session and not a reload
-  if (sessionStorage.getItem("preloaderRun") === "true" && !isPageReload) {
+  const isBackForward = navEntry?.type === "back_forward";
+  const pathName = window.location.pathname.replace(/\/$/, "") || "/";
+
+  if (isBackForward || pathName !== "/") {
     preloader.remove();
     return Promise.resolve();
   }
 
-  // Mark preloader as run
-  sessionStorage.setItem("preloaderRun", "true");
+  const isMobilePreloader = window.innerWidth <= 780;
+
+  if (prefersReducedMotion) {
+    if (contentWrap) gsap.set(contentWrap, { autoAlpha: 1 });
+    if (wordsWrap && !isMobilePreloader) gsap.set(wordsWrap, { autoAlpha: 1 });
+    if (words.length && !isMobilePreloader) {
+      gsap.set(words, { xPercent: -50, yPercent: -50, x: 0, y: 0, scale: 1, filter: "none", opacity: 1 });
+    }
+    if (subWords.length) {
+      gsap.set(subWords, { y: 0, scale: 1, filter: "none", opacity: 1 });
+    }
+    return new Promise((resolve) => {
+      gsap.to(preloader, {
+        autoAlpha: 0,
+        duration: 0.35,
+        delay: 0.9,
+        ease: "power2.inOut",
+        onComplete: () => {
+          preloader.remove();
+          resolve();
+        },
+      });
+    });
+  }
 
   return new Promise((resolve) => {
     const tl = gsap.timeline({
@@ -1201,16 +1222,73 @@ const runPreloader = () => {
       },
     });
 
-    gsap.set(wordsWrap, { autoAlpha: 1 });
+    if (wordsWrap && !isMobilePreloader) gsap.set(wordsWrap, { autoAlpha: 1 });
+    if (contentWrap) gsap.set(contentWrap, { autoAlpha: 1 });
 
-    words.forEach((_, index) => {
-      tl.call(setActiveLoaderWord, [words, index], index === 0 ? 0 : "+=0.15");
-    });
+    if (words.length && !isMobilePreloader) {
+      tl.fromTo(
+        words,
+        { xPercent: -50, yPercent: -50, x: 0, y: 12, scale: 0.97, opacity: 0, filter: "blur(5px)" },
+        {
+          xPercent: -50,
+          yPercent: -50,
+          x: 0,
+          y: 0,
+          scale: 1,
+          opacity: 1,
+          filter: "blur(0px)",
+          duration: 0.85,
+          stagger: { each: 0.085, from: "random" },
+          ease: "power3.inOut",
+        },
+        0.06
+      );
+    }
 
-    tl.to(wordsWrap, { autoAlpha: 0, duration: 0.18 }, "+=0.25")
-      .to(".preloader__curve", { height: "12vh", duration: 0.7, ease: "power4.inOut" }, "<")
-      .to(".preloader__screen", { yPercent: -100, duration: 0.9, ease: "power4.inOut" }, "<0.12")
-      .to(".preloader", { autoAlpha: 0, duration: 0.25 }, "-=0.25");
+    if (subWords.length) {
+      tl.fromTo(
+        subWords,
+        { opacity: 0, filter: "blur(6px)", y: 12, scale: 0.98 },
+        {
+          opacity: 1,
+          filter: "blur(0px)",
+          y: 0,
+          scale: 1,
+          duration: isMobilePreloader ? 0.92 : 0.88,
+          stagger: isMobilePreloader ? 0.16 : 0.14,
+          ease: "power3.inOut",
+        },
+        isMobilePreloader ? 0.1 : 0.36
+      );
+    }
+
+    const holdAt = isMobilePreloader ? "+=0.75" : "+=0.85";
+    if (words.length && !isMobilePreloader) {
+      tl.to(
+        words,
+        {
+          opacity: 0,
+          filter: "blur(5px)",
+          y: -10,
+          duration: 0.48,
+          stagger: { each: 0.025, from: "random" },
+          ease: "power2.inOut",
+        },
+        holdAt
+      );
+    }
+
+    if (subEl) {
+      tl.to(
+        subEl,
+        { autoAlpha: 0, filter: "blur(5px)", y: -12, duration: 0.5, ease: "power2.inOut" },
+        isMobilePreloader ? holdAt : "<0.08"
+      );
+    }
+
+    tl.to(".preloader__curve", { height: "12vh", duration: 0.68, ease: "power4.inOut" }, "<0.05")
+      .to(".preloader__screen", { yPercent: -100, duration: 0.85, ease: "power4.inOut" }, "<0.06")
+      .to(".preloader", { autoAlpha: 0, duration: 0.24, ease: "power2.inOut" }, "-=0.22");
   });
 };
 
@@ -1479,6 +1557,7 @@ const reinitSiteForNewPage = () => {
   initAnchors();
   initMagneticButtons();
   initHoverPreview();
+  initCombinationCards();
   initWorkPageControls();
   initContactForm();
 
@@ -1765,6 +1844,55 @@ const initHoverPreview = () => {
       cursorDisc.classList.remove("is-active");
       cursorLabel.classList.remove("is-active");
     });
+  });
+};
+
+const initCombinationCards = () => {
+  const wrap = document.querySelector(".combination__cards");
+  if (!wrap || wrap.dataset.bound === "true") return;
+  wrap.dataset.bound = "true";
+
+  const cards = [...wrap.querySelectorAll(".combination-card")];
+  if (!cards.length) return;
+
+  const defaultCard = cards[0];
+  let pinnedCard = null;
+
+  const setActiveCard = (target) => {
+    cards.forEach((card) => {
+      const active = card === target;
+      card.classList.toggle("is-active", active);
+      const trigger = card.querySelector(".combination-card__trigger");
+      if (trigger) {
+        trigger.setAttribute("aria-expanded", String(active));
+      }
+    });
+  };
+
+  cards.forEach((card) => {
+    card.addEventListener("mouseenter", () => {
+      if (window.innerWidth <= 780) return;
+      pinnedCard = null;
+      setActiveCard(card);
+    });
+
+    card.addEventListener("focusin", () => {
+      if (window.innerWidth <= 780) return;
+      setActiveCard(card);
+    });
+
+    card.addEventListener("click", () => {
+      if (window.innerWidth <= 780) return;
+      pinnedCard = card;
+      setActiveCard(card);
+    });
+  });
+
+  wrap.addEventListener("mouseleave", () => {
+    if (window.innerWidth <= 780) return;
+    if (pinnedCard) return;
+    if (wrap.contains(document.activeElement)) return;
+    setActiveCard(defaultCard);
   });
 };
 
@@ -2065,211 +2193,81 @@ const initScrollAnimations = () => {
     delay: 0.08,
   });
 
-  const heroPortraitImg = document.querySelector(".hero__portrait img");
-  const heroNames = document.querySelectorAll(".hero__name");
+  const heroCenter = document.querySelector(".hero__center");
+  if (heroCenter) {
+    const tokens = heroCenter.querySelectorAll(".hero__word, .hero__avatar, .hero__work-chip");
+    const eyebrow = heroCenter.querySelector(".hero__eyebrow");
+    const pills = heroCenter.querySelectorAll(".hero__pill");
 
-  if (heroPortraitImg || heroNames.length) {
-    const isMobile = window.innerWidth <= 780;
-    const baseScale = isMobile ? 2.035 : 1.6;
-    const baseTranslateY = isMobile ? 51 : 36;
+    const heroTl = gsap.timeline({ delay: 0.1 });
 
-    const heroSyncTl = gsap.timeline({
-      defaults: { ease: "power4.out", duration: 1.1 }
+    if (tokens.length) {
+      heroTl.fromTo(
+        tokens,
+        { opacity: 0, y: 20, filter: "blur(8px)" },
+        { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.95, stagger: 0.06, ease: "power3.inOut" },
+        0
+      );
+    }
+
+    if (eyebrow) {
+      heroTl.fromTo(
+        eyebrow,
+        { opacity: 0, y: -10, filter: "blur(4px)" },
+        { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.8, ease: "power2.inOut" },
+        0.22
+      );
+    }
+
+    if (pills.length) {
+      heroTl.fromTo(
+        pills,
+        { opacity: 0, y: 12, filter: "blur(4px)" },
+        { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.78, stagger: 0.13, ease: "power2.inOut" },
+        0.45
+      );
+    }
+
+    gsap.to(heroCenter, {
+      yPercent: -6,
+      autoAlpha: 0.35,
+      ease: "none",
+      scrollTrigger: {
+        trigger: ".hero",
+        start: "top top",
+        end: "bottom top",
+        scrub: true,
+        invalidateOnRefresh: true,
+      },
     });
-
-    if (heroPortraitImg) {
-      gsap.set(heroPortraitImg, {
-        yPercent: baseTranslateY,
-        scale: baseScale,
-        force3D: true,
-        autoAlpha: 1,
-      });
-
-      heroSyncTl.fromTo(
-        heroPortraitImg,
-        {
-          y: 65,
-          autoAlpha: 1,
-        },
-        {
-          y: 0,
-          autoAlpha: 1,
-          duration: 1.1,
-          ease: "power4.out",
-        },
-        0
-      );
-
-      // Ultra-smooth dual-section mobile parallax: hero image sinks while white intro section covers it
-      if (isMobile) {
-        gsap.to(heroPortraitImg, {
-          scale: baseScale * 1.12,
-          yPercent: baseTranslateY + 30,
-          ease: "none",
-          force3D: true,
-          scrollTrigger: {
-            trigger: ".hero",
-            start: "top top",
-            end: "bottom top",
-            scrub: true,
-            invalidateOnRefresh: true,
-          }
-        });
-
-        gsap.to(".hero__name", {
-          yPercent: -35,
-          ease: "none",
-          force3D: true,
-          scrollTrigger: {
-            trigger: ".hero",
-            start: "top top",
-            end: "bottom top",
-            scrub: true,
-            invalidateOnRefresh: true,
-          }
-        });
-
-        const introSection = document.querySelector(".intro");
-        if (introSection) {
-          gsap.to(introSection, {
-            y: -60,
-            ease: "none",
-            force3D: true,
-            scrollTrigger: {
-              trigger: ".hero",
-              start: "top top",
-              end: "bottom top",
-              scrub: true,
-              invalidateOnRefresh: true,
-            }
-          });
-        }
-      }
-    }
-
-    const heroBackName = document.querySelector(".hero__name--back");
-    const heroFrontName = document.querySelector(".hero__name:not(.hero__name--back)");
-
-    if (heroBackName) {
-      gsap.set(heroBackName, { zIndex: 0 });
-      const targetOpacity = isMobile ? 0.22 : 0.35;
-      heroSyncTl.fromTo(
-        heroBackName,
-        {
-          y: 70,
-          autoAlpha: 0,
-        },
-        {
-          y: 0,
-          autoAlpha: targetOpacity,
-          duration: 1.1,
-          ease: "power4.out",
-        },
-        0
-      );
-    }
-
-    if (heroFrontName) {
-      heroSyncTl.fromTo(
-        heroFrontName,
-        {
-          y: 70,
-          autoAlpha: 0,
-        },
-        {
-          y: 0,
-          autoAlpha: 1,
-          duration: 1.1,
-          ease: "power4.out",
-          clearProps: "transform,opacity,visibility",
-        },
-        0
-      );
-    }
-
-    initHeroMarquee();
-  }
-
-  // Alphabet Split and Reveal for Hero Role text & pop animation for arrow
-  const roleH4 = document.querySelector(".hero__role h4");
-  if (roleH4) {
-    const span1 = roleH4.querySelector(".role-line-1");
-    const span2 = roleH4.querySelector(".role-line-2");
-
-    const splitToChars = (element) => {
-      if (!element) return;
-      const text = element.textContent.trim();
-      element.innerHTML = [...text]
-        .map((char) => {
-          if (char === " ") return `<span class="char-space">&nbsp;</span>`;
-          return `<span class="char-reveal"><span class="char-reveal-inner">${char}</span></span>`;
-        })
-        .join("");
-    };
-
-    splitToChars(span1);
-    splitToChars(span2);
-
-    const arrow = document.querySelector(".hero__role-card .arrow-mark");
-    const chars = roleH4.querySelectorAll(".char-reveal-inner");
-
-    const tlRole = gsap.timeline({
-      delay: 0.3,
-    });
-
-    if (arrow) {
-      tlRole.fromTo(arrow,
-        {
-          scale: 0,
-        },
-        {
-          scale: 1,
-          duration: 0.7,
-          ease: "back.out(2)",
-        }
-      );
-    }
-
-    if (chars.length) {
-      tlRole.fromTo(chars,
-        {
-          yPercent: 105,
-        },
-        {
-          yPercent: 0,
-          duration: 0.7,
-          stagger: 0.02,
-          ease: "power4.out",
-        },
-        arrow ? "-=0.5" : "<"
-      );
-    }
   }
 
   const locationEl = document.querySelector(".hero__location");
   if (locationEl) {
     const textLines = locationEl.querySelectorAll(".reveal-line-inner");
     const globe = locationEl.querySelector(".digital-ball");
-    const isDesktop = window.innerWidth > 780;
 
     const tl = gsap.timeline({
-      delay: 0.2,
+      delay: 0.42,
     });
 
-    if (isDesktop) {
-      tl.fromTo(locationEl, 
-        {
-          clipPath: "inset(0 100% 0 0 round 0 999px 999px 0)",
-          x: -50,
-        },
-        {
-          clipPath: "inset(0 0% 0 0 round 0 999px 999px 0)",
-          x: 0,
-          duration: 1.2,
-          ease: "power4.out",
-        }
-      )
-      .fromTo(globe,
+    tl.fromTo(
+      locationEl,
+      {
+        clipPath: "inset(0 50% 0 50% round 999px)",
+        y: 18,
+        autoAlpha: 0,
+      },
+      {
+        clipPath: "inset(0 0% 0 0% round 999px)",
+        y: 0,
+        autoAlpha: 1,
+        duration: 1.05,
+        ease: "power4.out",
+      }
+    )
+      .fromTo(
+        globe,
         {
           scale: 0,
         },
@@ -2278,32 +2276,21 @@ const initScrollAnimations = () => {
           duration: 0.6,
           ease: "back.out(1.8)",
         },
-        "-=0.6"
+        "-=0.55"
       )
-      .fromTo(textLines,
+      .fromTo(
+        textLines,
         {
           yPercent: 100,
         },
         {
           yPercent: 0,
-          duration: 0.8,
+          duration: 0.75,
           stagger: 0.1,
           ease: "power3.out",
         },
-        "-=0.5"
+        "-=0.45"
       );
-    } else {
-      tl.fromTo(globe,
-        {
-          scale: 0,
-        },
-        {
-          scale: 1,
-          duration: 0.6,
-          ease: "back.out(1.8)",
-        }
-      );
-    }
   }
 
   animateFromIfPresent(".route-header h1 span, .case-header h1, .contact-heading h1 span", {
@@ -2385,6 +2372,19 @@ const initScrollAnimations = () => {
       scrollTrigger: {
         trigger: element,
         start: "top 86%",
+      },
+    });
+  });
+
+  gsap.utils.toArray(".reveal-soft").forEach((element) => {
+    gsap.from(element, {
+      y: 28,
+      autoAlpha: 0,
+      duration: 0.7,
+      ease: "power3.out",
+      scrollTrigger: {
+        trigger: element,
+        start: "top 98%",
       },
     });
   });
@@ -2636,6 +2636,7 @@ const initSite = () => {
   initRouteTransitions();
   initMagneticButtons();
   initHoverPreview();
+  initCombinationCards();
   initWorkPageControls();
   initContactForm();
 

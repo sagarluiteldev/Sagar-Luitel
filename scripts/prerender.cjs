@@ -163,7 +163,7 @@ function prerenderRoute({ routePath, title, description, bodyClass, renderFn }) 
 
   // Remove homepage-only hero image preload from subpages
   pageHtml = pageHtml.replace(
-    /\s*<link rel="preload" href="\/assets\/hero-full\.webp"[^>]*\/>/,
+    /\s*<link rel="preload" href="\/assets\/hero-portrait\.webp"[^>]*\/>/,
     ''
   );
 
