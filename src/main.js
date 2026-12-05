@@ -12,70 +12,92 @@ initSoundSystem();
 
 const projects = [
   {
-    slug: "digital-voting",
-    title: "Digital Voting Portal",
-    service: "Tamper-Proof Voting System",
-    role: "Security & Next.js Architecture",
+    slug: "rhinoxlabs",
+    title: "RhinoxLabs",
+    service: "Digital Design & Brand Studio",
+    role: "Full Stack & Interactive Motion",
     credits: "Code and design: Sagar Luitel",
 
     year: "2026",
-    liveUrl: "https://digitalvotingnepal.vercel.app/",
+    liveUrl: "https://rhinox-smoky.vercel.app/",
     artClass: "project-art--four",
     background: "#E3C4BC",
-    accent: "#49A77B",
-    image: "/assets/digital-voting-mockup.webp",
-    laptopImage: "/assets/laptop mockups/The_website_in_the_second_202605252343 (2).webp",
+    accent: "#FF4F22",
+    image: "/assets/rhinoxlabs-mockup.webp",
+    laptopImage: "/assets/laptop mockups/rhinoxlabs-laptop.webp",
     summary:
-      "A secure, decentralized digital voting portal designed to execute transparent, tamper-proof organizational elections. The platform utilizes blockchain smart contracts to log votes and cryptographic proofs to ensure voter privacy. It represents a model in building secure, accessible Web3 interfaces for everyday administrative workflows.",
-    tech: ["Next.js", "Web3.js", "Solidity", "Tailwind CSS", "Ethereum Blockchain"],
+      "A bold, editorial digital studio platform built for RhinoxLabs, a Kathmandu-based design partner crafting sharper digital brands and websites. The site pairs expressive display typography with inline visual pills, a dark showcase gallery of client case studies, and seamless service and blog navigation.",
+    tech: ["React.js", "Tailwind CSS", "GSAP Animations", "Node.js", "Vite"],
     challenge:
-      "The primary challenge was security and usability. Blockchain transactions require gas fees and wallet interactions, which confuse standard users. We had to design an interface that handles cryptographic signatures and contract transactions in the background while ensuring complete voter anonymity and mathematical vote immutability.",
+      "Delivering a high-contrast editorial hero with embedded media pills, multi-card portfolio grids, and kinetic page transitions without sacrificing load speed or causing layout shifts across desktop and mobile viewports.",
     solution:
-      "I built a decentralized ballot architecture using Solidity smart contracts on an EVM-compatible chain. I integrated Next.js as the front-end layer using Web3.js to enable wallet validations. To abstract blockchain complexity, I implemented meta-transactions (EIP-712) allowing users to sign votes off-chain, which our server relayer commits to the chain, covering gas costs while guaranteeing voter anonymity.",
+      "I engineered a responsive React and Vite architecture styled with Tailwind CSS, paired with hardware-accelerated GSAP timelines and a Node.js backend layer. Media assets are pre-sized and decoded asynchronously to maintain crisp typography, smooth scrolling, and instant route transitions across all devices.",
   },
   {
-    slug: "myrestro-manager",
-    title: "myRestro Manager",
-    service: "SAAS Restaurant Manager",
-    role: "Full Stack & Database Architecture",
-    credits: "Code and design: Sagar Luitel",
-
-    year: "2024",
-    liveUrl: "https://myrestromanager.vercel.app/",
-    artClass: "project-art--two",
-    background: "#DED5C8",
-    accent: "#5299FF",
-    image: "/assets/myrestro-manager-mockup.webp",
-    laptopImage: "/assets/laptop mockups/The_website_in_the_second_202605252344 (4).webp",
-    summary:
-      "An enterprise-level, multi-tenant SAAS platform engineered for modern restaurant chains to orchestrate table reservations, real-time order flows, and live kitchen execution pipelines. Unlike traditional POS setups that require proprietary hardware networks, myRestro leverages a cloud-first, serverless architecture that enables instant table synchronization, automated order queue routing, and detailed analytics dashboards. The application serves as the single source of truth for front-of-house staff, kitchen crews, and management alike.",
-    tech: ["React.js", "Node.js", "PostgreSQL", "Prisma ORM", "WebSockets", "Chart.js"],
-    challenge:
-      "During peak dinner hours, concurrent updates from hundreds of active tables created database deadlocks and extreme query latency. Kitchen displays would fail to synchronize with orders placed by waiters, leading to duplicate orders or missed items. Our original implementation relied on HTTP polling, which overwhelmed our database connection pool (PostgreSQL) and created unacceptable latency spikes of up to 8 seconds under high concurrent loads.",
-    solution:
-      "I redesigned the network layer, migrating from polling to persistent duplex WebSockets with automatic backoff reconnection algorithms. I optimized our database access by writing custom Prisma query filters, applying composite indices on table states, and offloading live order queues to an in-memory Redis cache. For front-end rendering, I implemented React virtualized lists and memoized chart states, ensuring smooth rendering performance even as high-volume data points streamed in continuously.",
-  },
-  {
-    slug: "save-wildlife",
-    title: "Save Wildlife",
-    service: "Conservation Platform",
-    role: "Nuxt & GSAP Development",
+    slug: "bakeri",
+    title: "Bakeri",
+    service: "Artisan Bakery & Ordering Experience",
+    role: "Next.js & Interactive UI Design",
     credits: "Code and design: Sagar Luitel",
 
     year: "2026",
-    liveUrl: "https://savewildlife.vercel.app/",
-    artClass: "project-art--three",
-    background: "#C8DBD0",
-    accent: "#49A77B",
-    image: "/assets/save-wildlife-mockup.webp",
-    laptopImage: "/assets/laptop mockups/The_website_in_the_second_202605252343.webp",
+    liveUrl: "https://bakeri-gamma.vercel.app/",
+    artClass: "project-art--four",
+    background: "#F5EFE6",
+    accent: "#F472B6",
+    image: "/assets/bakeri-mockup.webp",
+    laptopImage: "/assets/laptop mockups/bakeri-laptop.webp",
     summary:
-      "An immersive scrollytelling editorial platform designed for a global conservation non-profit to drive public engagement and raise funds. The platform translates complex ecological datasets and species migration coordinates into interactive maps, cinematic scroll transitions, and spatial audio backdrops. By combining storytelling with data visualization, we transformed cold statistics into a highly moving, interactive reading journey that connects users directly to wildlife protection zones.",
-    tech: ["Nuxt.js", "Vue 3", "GSAP ScrollTrigger", "Tailwind CSS", "Contentful CMS"],
+      "A playful, tactile web platform for Bakeri — an artisan bakery serving bold flavors, sweet pastries, and craft drinks made fresh every day. Built around expressive display typography, floating pastry visuals, angled ribbon marquees, and a streamlined ordering journey.",
+    tech: ["Next.js", "React.js", "Tailwind CSS", "GSAP Animations"],
     challenge:
-      "The client required full-resolution photography, embedded video backdrops, and interactive scroll triggers on every section. However, compiling these media assets caused Google Lighthouse Core Web Vitals to plummet, specifically on Largest Contentful Paint (LCP) and Interaction to Next Paint (INP). Standard lazy-loading broke GSAP ScrollTrigger's offset calculations, leading to jumpy scroll jumps and elements overlapping during fast scrolling.",
+      "Combining layered hero artwork, angled scrolling ribbons, custom sticker badges, and high-resolution food photography without slowing down initial paint or causing layout shifts on mobile screens.",
     solution:
-      "I implemented an advanced pre-fetching and progressive image enhancement pipeline, converting high-res assets to WebP/AVIF formats and utilizing low-quality image placeholders (LQIP). I resolved the GSAP layout shifts by binding an event listener to media load states, executing dynamic ScrollTrigger.refresh() recalculations once images/videos loaded. Finally, I offloaded heavy canvas scrollytelling computations to CSS-transform-accelerated layers, boosting the Lighthouse performance score from 48 to 96.",
+      "I built the storefront with Next.js and Tailwind CSS, pairing responsive image optimization and preloaded typography with GPU-accelerated GSAP animations so interactive badges, ribbons, and order flows stay smooth across desktop and mobile.",
+  },
+  {
+    slug: "querencia",
+    title: "Querencia",
+    service: "Modern Mediterranean Dining",
+    role: "Frontend Engineering & UI/UX Design",
+    credits: "Code and design: Sagar Luitel",
+
+    year: "2026",
+    liveUrl: "https://querencia-dining.vercel.app/",
+    artClass: "project-art--three",
+    background: "#293A24",
+    accent: "#293A24",
+    image: "/assets/querencia-mockup.webp",
+    laptopImage: "/assets/laptop mockups/querencia-laptop.webp",
+    summary:
+      "An atmospheric editorial dining website for Querencia, a modern Mediterranean restaurant in the heart of Barcelona. Featuring rich olive-green typography palettes, bilingual EN/ES localization, curated photography framing, and an integrated table reservation flow.",
+    tech: ["React.js", "Vite", "Tailwind CSS", "Framer Motion"],
+    challenge:
+      "Crafting a refined culinary brand experience with floating dish photography, bilingual EN/ES switching, and smooth motion transitions while preserving instant load times and clean typography across desktop and mobile viewports.",
+    solution:
+      "I built a fast React and Vite architecture paired with Framer Motion choreography and Tailwind CSS, optimizing photography pipelines and state-driven language transitions so table reservations and menu exploration feel effortless on every screen.",
+  },
+  {
+    slug: "onyx-studio",
+    title: "Onyx Architecture Studio",
+    service: "Architecture & Interiors Studio",
+    role: "Frontend Engineering & Motion",
+    credits: "Code and design: Sagar Luitel",
+
+    year: "2026",
+    liveUrl: "https://onyx-studio-alpha.vercel.app/",
+    artClass: "project-art--five",
+    background: "#E2E4E6",
+    accent: "#1C1D20",
+    image: "/assets/onyx-studio-mockup.webp",
+    laptopImage: "/assets/laptop mockups/onyx-studio-laptop.webp",
+    summary:
+      "An editorial architecture and interiors studio website for Onyx Architecture Studio, designed to showcase considered, enduring residential and spatial works from first sketch to final detail. Pairs crisp Swiss-inspired typography with parallax photography, crosshair framing, and kinetic roll-label interactions.",
+    tech: ["HTML5", "CSS3", "JavaScript", "GSAP Animations", "Vite"],
+    challenge:
+      "Achieving architectural poise with full-bleed coastal imagery, synchronized hero stagger reveals, and tactile scroll-driven transitions without sacrificing Lighthouse speed or responsiveness across desktop and mobile devices.",
+    solution:
+      "I built a lean, Vite-bundled multi-page architecture driven by custom modular JavaScript and GSAP animations. Preloader stages, parallax media wrappers, and crisp SVG architectural crosshair motifs run on GPU-composited transforms for fluid 60fps navigation.",
   },
   {
     slug: "architrave",
@@ -100,6 +122,50 @@ const projects = [
       "I engineered a unified design system using Tailwind and GSAP that eliminated layout shifts and optimized image delivery with modern WebP pipelines. I designed a secure Node.js backend using Express and Zod validations, guaranteeing transaction safety and sanitizing booking queues.",
   },
   {
+    slug: "3d-museum-concept",
+    title: "3D Art Gallery",
+    service: "Virtual Physics Museum (In Dev)",
+    role: "Three.js & Audio Integration",
+    credits: "Code and design: Sagar Luitel",
+
+    year: "2026",
+    liveUrl: "https://myartmuseum.vercel.app/",
+    artClass: "project-art--two",
+    background: "#DED5C8",
+    accent: "#2B2D42",
+    image: "/assets/3d-art-gallery-mockup.webp",
+    laptopImage: "/assets/laptop mockups/3d-art-gallery-laptop.webp",
+    summary:
+      "A virtual physics museum concept designed to preserve and exhibit artifacts in an interactive, web-based environment. The platform allows users to walk through an online gallery, interact with exhibits, trigger physical reactions, and experience spatial audio elements that mimic physical gallery acoustics.",
+    tech: ["Three.js", "Cannon.js Physics", "Web Audio API", "WebGL", "Sass"],
+    challenge:
+      "Aligning 3D physics collisions with realistic spatial audio was the core obstacle. Standard browser audio feels flat and fails to capture distance and angle relative to the listener. In addition, running real-time physics simulations alongside heavy 3D mesh render loops threatened performance, dropping frames during complex object interactions.",
+    solution:
+      "I integrated Three.js with the Cannon.js rigid-body physics engine, optimizing bounding volume hierarchies to keep physics calculations lightweight. I bound collision impact vectors to dynamic Web Audio API panner nodes, adjusting frequency sweeps and panning relative to the listener's virtual ears, creating an immersive, physically authentic gallery environment.",
+  },
+  {
+    slug: "cityscape",
+    title: "CityScape",
+    service: "Apartment Rentals",
+    role: "Full Stack Development & UI Design",
+    credits: "Code and design: Sagar Luitel",
+
+    year: "2026",
+    liveUrl: "https://cityscapeny.vercel.app/",
+    artClass: "project-art--three",
+    background: "#DED5C8",
+    accent: "#564ADE",
+    image: "/assets/cityscape-mockup-new.webp",
+    laptopImage: "/assets/laptop mockups/cityscape mockup.webp",
+    summary:
+      "A premium apartment rental platform designed for booking fully equipped stays with stunning interiors and 24/7 guest support in New York City. The platform features an intuitive apartment selection layout, fluid transition effects, interactive maps of NYC neighborhoods, and a streamlined booking checkout flow.",
+    tech: ["React.js", "Vite", "GSAP Animations", "Tailwind CSS", "Framer Motion"],
+    challenge:
+      "Implementing smooth page transitions and filtering across hundreds of active listings while maintaining a fast, layout-shift-free interface. Standard client-side routing caused noticeable lag when reloading heavy gallery layouts with multiple high-res interior photos.",
+    solution:
+      "I optimized the image assets using responsive image sets and progressive loading. I developed a client-side state caching layer to keep listings in memory and used GSAP to coordinate layout animations during filters, resulting in immediate filtering transitions.",
+  },
+  {
     slug: "estate",
     title: "Estate",
     service: "Property Investment Platform",
@@ -120,6 +186,28 @@ const projects = [
       "Creating high-end architectural editorial experiences with layered scrollytelling timelines often introduces severe scroll friction and frame drops, particularly when mixing CSS glassmorphism cards, auto-playing media, and complex SVG metric rings. Mobile touch physics frequently suffered from jitter when native gesture listeners competed with smooth-scroll handlers.",
     solution:
       "I architected a decoupled rendering pipeline utilizing Lenis smooth scroll coupled directly with GSAP ScrollTrigger ticker updates for frame-locked 60fps scrolling. I built lightweight, hardware-accelerated SVG circular progress widgets for occupancy metrics and optimized glassmorphism backdrop filters with CSS layer containment. Viewport-triggered micro-interactions and progressive image loading ensured instant initial render times without compromising visual fidelity.",
+  },
+  {
+    slug: "digital-voting",
+    title: "Digital Voting Portal",
+    service: "Tamper-Proof Voting System",
+    role: "Security & Next.js Architecture",
+    credits: "Code and design: Sagar Luitel",
+
+    year: "2026",
+    liveUrl: "https://digitalvotingnepal.vercel.app/",
+    artClass: "project-art--four",
+    background: "#E3C4BC",
+    accent: "#49A77B",
+    image: "/assets/digital-voting-mockup.webp",
+    laptopImage: "/assets/laptop mockups/The_website_in_the_second_202605252343 (2).webp",
+    summary:
+      "A secure, decentralized digital voting portal designed to execute transparent, tamper-proof organizational elections. The platform utilizes blockchain smart contracts to log votes and cryptographic proofs to ensure voter privacy. It represents a model in building secure, accessible Web3 interfaces for everyday administrative workflows.",
+    tech: ["Next.js", "Web3.js", "Solidity", "Tailwind CSS", "Ethereum Blockchain"],
+    challenge:
+      "The primary challenge was security and usability. Blockchain transactions require gas fees and wallet interactions, which confuse standard users. We had to design an interface that handles cryptographic signatures and contract transactions in the background while ensuring complete voter anonymity and mathematical vote immutability.",
+    solution:
+      "I built a decentralized ballot architecture using Solidity smart contracts on an EVM-compatible chain. I integrated Next.js as the front-end layer using Web3.js to enable wallet validations. To abstract blockchain complexity, I implemented meta-transactions (EIP-712) allowing users to sign votes off-chain, which our server relayer commits to the chain, covering gas costs while guaranteeing voter anonymity.",
   },
   {
     slug: "hotel-management-dashboard",
@@ -187,51 +275,6 @@ const projects = [
     solution:
       "I built the site as a headless React app utilizing the Shopify Storefront API. I implemented a local state management layer with Redux Toolkit to cache catalog metadata on initial load. I crafted custom GSAP page transitions that run asynchronously during route changes, pre-fetching the destination page's product details so the screen switches instantly without loading indicators.",
   },
-
-  {
-    slug: "3d-museum-concept",
-    title: "3D Art Gallery",
-    service: "Virtual Physics Museum (In Dev)",
-    role: "Three.js & Audio Integration",
-    credits: "Code and design: Sagar Luitel",
-
-    year: "2026",
-    liveUrl: "https://myartmuseum.vercel.app/",
-    artClass: "project-art--two",
-    background: "#DED5C8",
-    accent: "#2B2D42",
-    image: "/assets/3d-art-gallery-mockup.webp",
-    laptopImage: "/assets/laptop mockups/3d-art-gallery-laptop.webp",
-    summary:
-      "A virtual physics museum concept designed to preserve and exhibit artifacts in an interactive, web-based environment. The platform allows users to walk through an online gallery, interact with exhibits, trigger physical reactions, and experience spatial audio elements that mimic physical gallery acoustics.",
-    tech: ["Three.js", "Cannon.js Physics", "Web Audio API", "WebGL", "Sass"],
-    challenge:
-      "Aligning 3D physics collisions with realistic spatial audio was the core obstacle. Standard browser audio feels flat and fails to capture distance and angle relative to the listener. In addition, running real-time physics simulations alongside heavy 3D mesh render loops threatened performance, dropping frames during complex object interactions.",
-    solution:
-      "I integrated Three.js with the Cannon.js rigid-body physics engine, optimizing bounding volume hierarchies to keep physics calculations lightweight. I bound collision impact vectors to dynamic Web Audio API panner nodes, adjusting frequency sweeps and panning relative to the listener's virtual ears, creating an immersive, physically authentic gallery environment.",
-  },
-  {
-    slug: "cityscape",
-    title: "CityScape",
-    service: "Apartment Rentals",
-    role: "Full Stack Development & UI Design",
-    credits: "Code and design: Sagar Luitel",
-
-    year: "2026",
-    liveUrl: "https://cityscapeny.vercel.app/",
-    artClass: "project-art--three",
-    background: "#DED5C8",
-    accent: "#564ADE",
-    image: "/assets/cityscape-mockup-new.webp",
-    laptopImage: "/assets/laptop mockups/cityscape mockup.webp",
-    summary:
-      "A premium apartment rental platform designed for booking fully equipped stays with stunning interiors and 24/7 guest support in New York City. The platform features an intuitive apartment selection layout, fluid transition effects, interactive maps of NYC neighborhoods, and a streamlined booking checkout flow.",
-    tech: ["React.js", "Vite", "GSAP Animations", "Tailwind CSS", "Framer Motion"],
-    challenge:
-      "Implementing smooth page transitions and filtering across hundreds of active listings while maintaining a fast, layout-shift-free interface. Standard client-side routing caused noticeable lag when reloading heavy gallery layouts with multiple high-res interior photos.",
-    solution:
-      "I optimized the image assets using responsive image sets and progressive loading. I developed a client-side state caching layer to keep listings in memory and used GSAP to coordinate layout animations during filters, resulting in immediate filtering transitions.",
-  },
   {
     slug: "navyata",
     title: "Navyata",
@@ -297,50 +340,6 @@ const projects = [
       "Balancing a playful visual aesthetic (organic cloud geometries, pastel gradients, bold typography) with high performance and accessibility across all screen sizes. Traditional animated vector elements often lead to layout shifts and performance degradation during responsive viewport recalculations and booking modal interactions.",
     solution:
       "I engineered a modular React component architecture using Vite for rapid bundling. I implemented hardware-accelerated GSAP ScrollTrigger timelines for fluid scrollytelling and micro-interactions while isolating cloud shapes and pet visual assets with CSS layer isolation (isolation: isolate). This ensured zero layout shifts, optimized paint cycles, and locked 60fps scrolling on both mobile and desktop browsers.",
-  },
-  {
-    slug: "rhinoxlabs",
-    title: "RhinoxLabs",
-    service: "Digital Design & Brand Studio",
-    role: "Full Stack & Interactive Motion",
-    credits: "Code and design: Sagar Luitel",
-
-    year: "2026",
-    liveUrl: "https://rhinox-smoky.vercel.app/",
-    artClass: "project-art--four",
-    background: "#E3C4BC",
-    accent: "#FF4F22",
-    image: "/assets/rhinoxlabs-mockup.webp",
-    laptopImage: "/assets/laptop mockups/rhinoxlabs-laptop.webp",
-    summary:
-      "A bold, editorial digital studio platform built for RhinoxLabs, a Kathmandu-based design partner crafting sharper digital brands and websites. The site pairs expressive display typography with inline visual pills, a dark showcase gallery of client case studies, and seamless service and blog navigation.",
-    tech: ["React.js", "Tailwind CSS", "GSAP Animations", "Node.js", "Vite"],
-    challenge:
-      "Delivering a high-contrast editorial hero with embedded media pills, multi-card portfolio grids, and kinetic page transitions without sacrificing load speed or causing layout shifts across desktop and mobile viewports.",
-    solution:
-      "I engineered a responsive React and Vite architecture styled with Tailwind CSS, paired with hardware-accelerated GSAP timelines and a Node.js backend layer. Media assets are pre-sized and decoded asynchronously to maintain crisp typography, smooth scrolling, and instant route transitions across all devices.",
-  },
-  {
-    slug: "bakeri",
-    title: "Bakeri",
-    service: "Artisan Bakery & Ordering Experience",
-    role: "Next.js & Interactive UI Design",
-    credits: "Code and design: Sagar Luitel",
-
-    year: "2026",
-    liveUrl: "https://bakeri-gamma.vercel.app/",
-    artClass: "project-art--four",
-    background: "#F5EFE6",
-    accent: "#F472B6",
-    image: "/assets/bakeri-mockup.webp",
-    laptopImage: "/assets/laptop mockups/bakeri-laptop.webp",
-    summary:
-      "A playful, tactile web platform for Bakeri — an artisan bakery serving bold flavors, sweet pastries, and craft drinks made fresh every day. Built around expressive display typography, floating pastry visuals, angled ribbon marquees, and a streamlined ordering journey.",
-    tech: ["Next.js", "React.js", "Tailwind CSS", "GSAP Animations"],
-    challenge:
-      "Combining layered hero artwork, angled scrolling ribbons, custom sticker badges, and high-resolution food photography without slowing down initial paint or causing layout shifts on mobile screens.",
-    solution:
-      "I built the storefront with Next.js and Tailwind CSS, pairing responsive image optimization and preloaded typography with GPU-accelerated GSAP animations so interactive badges, ribbons, and order flows stay smooth across desktop and mobile.",
   },
 ];
 
@@ -744,10 +743,8 @@ const renderCasePage = (project) => {
 
 const FULLSTACK_SLUGS = [
   "digital-voting",
-  "myrestro-manager",
   "hotel-management-dashboard",
   "navyata",
-  "save-wildlife",
   "rhinoxlabs",
 ];
 
