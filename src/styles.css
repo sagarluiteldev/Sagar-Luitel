@@ -2574,19 +2574,53 @@ html:not(.app-ready) .hero__name--back {
     linear-gradient(currentColor, currentColor) 100% 100% / 45% 45% no-repeat;
 }
 
-.button--whatsapp span:not(.btn-fill) {
+.button--whatsapp {
+  position: relative;
+  width: 4.2rem;
+  min-width: 4.2rem;
+  height: 4.2rem;
+  padding: 0;
+  margin-left: 0.5rem;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--color-border-light);
+  color: var(--color-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+}
+
+.button--whatsapp .btn-fill {
+  background: #25D366;
+}
+
+.button--whatsapp .whatsapp-core {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: auto;
-  height: auto;
-  background: none;
 }
 
 .button--whatsapp svg {
   display: block;
   width: 1.45rem;
   height: 1.45rem;
+  color: #ffffff;
+}
+
+.button--whatsapp:hover,
+.button--whatsapp:focus-visible {
+  background: #25D366;
+  box-shadow: inset 0 0 0 1px #25D366;
+}
+
+@media (max-width: 720px), (hover: none) {
+  .button--whatsapp {
+    background: #25D366;
+    box-shadow: inset 0 0 0 1px #25D366;
+  }
 }
 
 .work-directory {
@@ -3377,15 +3411,16 @@ html:not(.app-ready) .hero__name--back {
 .footer__buttons {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 1rem;
 }
 
-.footer__buttons .button {
+.footer__buttons .button:not(.button--whatsapp) {
   color: var(--color-light);
   box-shadow: inset 0 0 0 1px var(--color-border-light);
 }
 
-.footer__buttons .button:hover span:not(.btn-fill) {
+.footer__buttons .button:not(.button--whatsapp):hover span:not(.btn-fill) {
   color: var(--color-dark);
 }
 
@@ -4355,13 +4390,13 @@ html:not(.app-ready) .hero__name--back {
     min-height: 8.5rem;
   }
 
-  .footer__buttons .button {
+  .footer__buttons .button:not(.button--whatsapp) {
     width: 100%;
     justify-content: center;
   }
 
   .footer__buttons .button--whatsapp {
-    margin-left: 0 !important;
+    margin: 0 auto;
   }
 
   .drawer-link {
@@ -4420,13 +4455,13 @@ html:not(.app-ready) .hero__name--back {
     color: inherit !important;
   }
 
-  .footer__buttons .button,
-  .footer__buttons .button:hover,
-  .footer__buttons .button:focus,
-  .footer__buttons .button:active,
-  .footer__buttons .button:hover span:not(.btn-fill),
-  .footer__buttons .button:focus span:not(.btn-fill),
-  .footer__buttons .button:active span:not(.btn-fill),
+  .footer__buttons .button:not(.button--whatsapp),
+  .footer__buttons .button:not(.button--whatsapp):hover,
+  .footer__buttons .button:not(.button--whatsapp):focus,
+  .footer__buttons .button:not(.button--whatsapp):active,
+  .footer__buttons .button:not(.button--whatsapp):hover span:not(.btn-fill),
+  .footer__buttons .button:not(.button--whatsapp):focus span:not(.btn-fill),
+  .footer__buttons .button:not(.button--whatsapp):active span:not(.btn-fill),
   .footer__cta .round-button,
   .footer__cta .round-button:hover,
   .footer__cta .round-button:focus,
