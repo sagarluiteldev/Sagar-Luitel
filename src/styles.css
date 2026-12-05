@@ -1768,9 +1768,12 @@ html:not(.app-ready) .hero__name--back {
 
 .case-hero-card {
   position: relative;
-  min-height: min(70vw, 47rem);
+  width: 100%;
+  aspect-ratio: 1024 / 764;
   overflow: hidden;
   background: var(--color-soft);
+  transform-origin: center center;
+  will-change: transform;
 }
 
 .case-hero-card .case-hero-art {
@@ -1781,12 +1784,13 @@ html:not(.app-ready) .hero__name--back {
 }
 
 .case-hero-card .case-hero-art img {
-  object-fit: contain !important;
-  width: 90% !important;
-  height: 90% !important;
-  top: 50% !important;
-  left: 50% !important;
-  transform: translate(-50%, -50%) !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  width: 100% !important;
+  height: 100% !important;
+  top: 0 !important;
+  left: 0 !important;
+  will-change: transform;
 }
 
 .case-fullwidth .case-full-art {
@@ -2151,17 +2155,20 @@ html:not(.app-ready) .hero__name--back {
 .case-details-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  row-gap: clamp(6rem, 10vw, 12rem);
-  column-gap: clamp(3rem, 6vw, 10rem);
-  align-items: start;
+  gap: clamp(1.8rem, 2.8vw, 3rem);
+  align-items: stretch;
 }
 
 .case-details-block {
   display: flex;
   flex-direction: column;
+  padding: clamp(2.2rem, 3.4vw, 3.5rem);
+  border: 1.5px solid var(--color-dark);
+  border-radius: 0;
+  background: transparent;
 }
 
-/* Staggered column placement on desktop */
+/* 2x2 column placement on desktop */
 .case-details-about {
   grid-column: 1;
   grid-row: 1;
@@ -2169,17 +2176,20 @@ html:not(.app-ready) .hero__name--back {
 
 .case-details-challenge {
   grid-column: 2;
-  grid-row: 2;
+  grid-row: 1;
+  background: var(--color-orange);
+  border-color: var(--color-orange);
+  color: var(--color-light);
 }
 
 .case-details-solution {
   grid-column: 1;
-  grid-row: 3;
+  grid-row: 2;
 }
 
 .case-details-tech {
   grid-column: 2;
-  grid-row: 4;
+  grid-row: 2;
 }
 
 /* Typography size increases */
@@ -2200,6 +2210,11 @@ html:not(.app-ready) .hero__name--back {
   color: rgba(28, 29, 32, 0.82);
   margin-top: 0;
   margin-bottom: 0;
+}
+
+.case-details-block.case-details-challenge h3,
+.case-details-challenge .case-paragraph {
+  color: var(--color-light);
 }
 
 .case-details-tech h3 {
@@ -2283,7 +2298,11 @@ html:not(.app-ready) .hero__name--back {
 @media (max-width: 960px) {
   .case-details-grid {
     grid-template-columns: 1fr;
-    row-gap: 6rem;
+    gap: 1.8rem;
+  }
+
+  .case-details-block {
+    padding: clamp(1.6rem, 4vw, 2.4rem);
   }
   
   .case-details-about,
@@ -2296,76 +2315,6 @@ html:not(.app-ready) .hero__name--back {
   
   .case-details-section {
     padding: 7rem 0 9rem;
-  }
-}
-
-/* Screen recording preview (case pages with a video) */
-.case-video {
-  position: relative;
-  margin-bottom: clamp(6rem, 10vw, 11rem);
-  border-radius: clamp(1rem, 1.6vw, 1.6rem);
-  overflow: hidden;
-  background: #1c1d20;
-  box-shadow: 0 2.4rem 6rem rgba(28, 29, 32, 0.16);
-  isolation: isolate;
-}
-
-.case-video__bar {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  height: 2.6rem;
-  padding: 0 1.1rem;
-  background: #232427;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-.case-video__bar span {
-  width: 0.7rem;
-  height: 0.7rem;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.18);
-}
-
-.case-video__bar p {
-  margin: 0 auto;
-  padding-right: 2.6rem;
-  font-family: var(--font-primary);
-  font-size: 0.8rem;
-  letter-spacing: 0.02em;
-  color: rgba(255, 255, 255, 0.5);
-}
-
-.case-video__media {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  background: #1c1d20;
-}
-
-/* 2x2 details grid used below the screen recording */
-.case-details-grid--2x2 {
-  row-gap: clamp(5rem, 7vw, 8rem);
-}
-
-.case-details-grid--2x2 .case-details-about { grid-column: 1; grid-row: 1; }
-.case-details-grid--2x2 .case-details-challenge { grid-column: 2; grid-row: 1; }
-.case-details-grid--2x2 .case-details-solution { grid-column: 1; grid-row: 2; }
-.case-details-grid--2x2 .case-details-tech { grid-column: 2; grid-row: 2; }
-
-@media (max-width: 960px) {
-  .case-details-grid--2x2 .case-details-about,
-  .case-details-grid--2x2 .case-details-challenge,
-  .case-details-grid--2x2 .case-details-solution,
-  .case-details-grid--2x2 .case-details-tech {
-    grid-column: 1;
-    grid-row: auto;
-  }
-
-  .case-video__bar p {
-    display: none;
   }
 }
 
@@ -3818,7 +3767,7 @@ html:not(.app-ready) .hero__name--back {
   }
 
   .case-hero-card {
-    min-height: 70vh;
+    aspect-ratio: 1024 / 764;
   }
 
   .case-block,
@@ -4202,7 +4151,7 @@ html:not(.app-ready) .hero__name--back {
   }
 
   .case-hero-card {
-    min-height: 34rem;
+    aspect-ratio: 1024 / 764;
   }
 
   .case-hero-card__label h2 {
@@ -4247,7 +4196,8 @@ html:not(.app-ready) .hero__name--back {
   }
 
   .next-case-card {
-    gap: 5rem; /* Increased gap to prevent hover overlap on mobile */
+    gap: 3.5rem;
+    padding-bottom: 0;
   }
 
   .next-case-card h2 {
@@ -4257,12 +4207,18 @@ html:not(.app-ready) .hero__name--back {
   .next-case-thumb {
     width: min(18rem, 80vw);
     height: 11rem;
-    margin-bottom: -8.8rem; /* Exactly 80% negative margin to show 20% initially */
+    aspect-ratio: auto;
+    margin-bottom: -4.4rem; /* 40% negative margin so top 60% always shows above the line */
+  }
+
+  .next-case-card:hover .next-case-thumb,
+  .next-case-card:hover .project-art {
+    transform: none !important;
   }
 
   .next-case-bottom-wrapper {
     padding-top: 3.5rem;
-    padding-bottom: 8rem; /* Increased bottom padding to prevent leakage on mobile */
+    padding-bottom: 8rem; /* Covers hidden 40% cleanly without bottom leakage */
   }
 
   .toggle-row {

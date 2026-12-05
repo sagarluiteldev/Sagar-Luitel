@@ -661,7 +661,7 @@ const renderCasePage = (project) => {
           </section>
 
           <section class="case-intro-image">
-            <div class="container">
+            <div class="container container--medium">
               <div class="case-intro-image__wrap">
                 ${
                   project.liveUrl
@@ -2400,6 +2400,43 @@ const initScrollAnimations = () => {
       },
     });
   });
+
+  if (document.querySelector(".case-hero-card") && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    gsap.fromTo(
+      ".case-hero-card",
+      { scale: 0.94 },
+      {
+        scale: 1,
+        ease: "none",
+        scrollTrigger: {
+          trigger: ".case-intro-image",
+          start: "top 90%",
+          end: "top 22%",
+          scrub: 0.6,
+          invalidateOnRefresh: true,
+        },
+      }
+    );
+
+    if (document.querySelector(".case-hero-card .case-hero-art img")) {
+      gsap.fromTo(
+        ".case-hero-card .case-hero-art img",
+        { scale: 1.12, yPercent: -3 },
+        {
+          scale: 1.06,
+          yPercent: 3,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".case-intro-image",
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 0.6,
+            invalidateOnRefresh: true,
+          },
+        }
+      );
+    }
+  }
 
   if (document.querySelector(".single-about-image img")) {
     gsap.fromTo(
