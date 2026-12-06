@@ -598,7 +598,7 @@ const renderTechIcon = (name) => {
     }
     iconHtml = url
       ? `<img src="${url}" class="tech-icon-img" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />`
-      : `<svg viewBox="0 0 24 24" aria-hidden="true" style="width: 2.3rem; height: 2.3rem;"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13 5l-2 14" stroke="#1c1d20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" /></svg>`;
+      : `<svg viewBox="0 0 24 24" aria-hidden="true" style="width: 2.3rem; height: 2.3rem;" fill="none" stroke="#1c1d20" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7.82959L18.6965 9.35641C20.239 10.7447 21.0103 11.4389 21.0103 12.3296C21.0103 13.2203 20.239 13.9145 18.6965 15.3028L17 16.8296" /><path d="M13.9863 5L11.9995 12.4149L10.0127 19.8297" /><path d="M6.99956 7.82959L5.30309 9.35641C3.76054 10.7447 2.98926 11.4389 2.98926 12.3296C2.98926 13.2203 3.76054 13.9145 5.30309 15.3028L6.99956 16.8296" /></svg>`;
   }
 
   return `
@@ -896,8 +896,8 @@ const renderWorkPage = () => {
                 <button class="button magnetic work-filter" type="button" data-filter="fullstack"><span class="btn-fill"></span><span>Full Stack Development <small>${fullstackCount}</small></span></button>
               </div>
               <div class="grid-row" aria-label="Layout view">
-                <button class="button button--icon button--grid magnetic work-view is-active" type="button" data-view="tiles" aria-label="Grid view"><span class="btn-fill"></span><span></span></button>
-                <button class="button button--icon magnetic work-view" type="button" data-view="rows" aria-label="Rows view"><span class="btn-fill"></span><span></span></button>
+                <button class="button button--icon button--grid magnetic work-view is-active" type="button" data-view="tiles" aria-label="Grid view"><span class="btn-fill"></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 10.5C4.61438 10.5 3.67157 10.5 3.08579 9.91421C2.5 9.32843 2.5 8.38562 2.5 6.5C2.5 4.61438 2.5 3.67157 3.08579 3.08579C3.67157 2.5 4.61438 2.5 6.5 2.5C8.38562 2.5 9.32843 2.5 9.91421 3.08579C10.5 3.67157 10.5 4.61438 10.5 6.5C10.5 8.38562 10.5 9.32843 9.91421 9.91421C9.32843 10.5 8.38562 10.5 6.5 10.5Z" /><path d="M17.5 21.5C15.6144 21.5 14.6716 21.5 14.0858 20.9142C13.5 20.3284 13.5 19.3856 13.5 17.5C13.5 15.6144 13.5 14.6716 14.0858 14.0858C14.6716 13.5 15.6144 13.5 17.5 13.5C19.3856 13.5 20.3284 13.5 20.9142 14.0858C21.5 14.6716 21.5 15.6144 21.5 17.5C21.5 19.3856 21.5 20.3284 20.9142 20.9142C20.3284 21.5 19.3856 21.5 17.5 21.5Z" /><path d="M6.5 21.5C4.61438 21.5 3.67157 21.5 3.08579 20.9142C2.5 20.3284 2.5 19.3856 2.5 17.5C2.5 15.6144 2.5 14.6716 3.08579 14.0858C3.67157 13.5 4.61438 13.5 6.5 13.5C8.38562 13.5 9.32843 13.5 9.91421 14.0858C10.5 14.6716 10.5 15.6144 10.5 17.5C10.5 19.3856 10.5 20.3284 9.91421 20.9142C9.32843 21.5 8.38562 21.5 6.5 21.5Z" /><path d="M17.5 10.5C15.6144 10.5 14.6716 10.5 14.0858 9.91421C13.5 9.32843 13.5 8.38562 13.5 6.5C13.5 4.61438 13.5 3.67157 14.0858 3.08579C14.6716 2.5 15.6144 2.5 17.5 2.5C19.3856 2.5 20.3284 2.5 20.9142 3.08579C21.5 3.67157 21.5 4.61438 21.5 6.5C21.5 8.38562 21.5 9.32843 20.9142 9.91421C20.3284 10.5 19.3856 10.5 17.5 10.5Z" /></svg></span></button>
+                <button class="button button--icon magnetic work-view" type="button" data-view="rows" aria-label="Rows view"><span class="btn-fill"></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7L4 7" /><path d="M15 12L4 12" /><path d="M9 17H4" /></svg></span></button>
               </div>
             </div>
           </div>
