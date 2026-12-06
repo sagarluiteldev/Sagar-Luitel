@@ -24,7 +24,7 @@ const projects = [
     background: "#E3C4BC",
     accent: "#FF4F22",
     image: "/assets/rhinoxlabs-mockup.webp",
-    laptopImage: "/assets/laptop mockups/rhinoxlabs-laptop.webp",
+    laptopImage: "/assets/laptop mockups/rhinoxlabs-display.webp",
     summary:
       "A bold, editorial digital studio platform built for RhinoxLabs, a Kathmandu-based design partner crafting sharper digital brands and websites. The site pairs expressive display typography with inline visual pills, a dark showcase gallery of client case studies, and seamless service and blog navigation.",
     tech: ["React.js", "Tailwind CSS", "GSAP Animations", "Node.js", "Vite"],
@@ -142,6 +142,28 @@ const projects = [
       "Achieving architectural poise with full-bleed coastal imagery, synchronized hero stagger reveals, and tactile scroll-driven transitions without sacrificing Lighthouse speed or responsiveness across desktop and mobile devices.",
     solution:
       "I built a lean, Vite-bundled multi-page architecture driven by custom modular JavaScript and GSAP animations. Preloader stages, parallax media wrappers, and crisp SVG architectural crosshair motifs run on GPU-composited transforms for fluid 60fps navigation.",
+  },
+  {
+    slug: "soraya",
+    title: "Soraya",
+    service: "Private Luxury Villa Retreat",
+    role: "Frontend Engineering & UI/UX Design",
+    credits: "Code and design: Sagar Luitel",
+
+    year: "2026",
+    liveUrl: "https://soraya-tawny.vercel.app/",
+    artClass: "project-art--three",
+    background: "#F4F2EE",
+    accent: "#6B5F52",
+    image: "/assets/soraya-mockup.webp",
+    laptopImage: "/assets/laptop mockups/soraya-laptop.webp",
+    summary:
+      "A calm, architectural digital showcase for Soraya — a private luxury villa retreat in Uluwatu, Bali. Pairs split-screen architectural pool photography and geometric display typography with guest reviews, villa exploration sections, serene scroll transitions, and direct booking flows.",
+    tech: ["React.js", "CSS3", "GSAP Animations", "Lenis Scroll", "Framer Motion", "Vite"],
+    challenge:
+      "Capturing the quiet architectural balance of a Balinese retreat with full-height split photography, subtle diagonal backdrop geometry, and delicate display lettering while maintaining fluid inertial scrolling and responsive performance across every viewport.",
+    solution:
+      "I built a Vite-bundled React application pairing Lenis smooth scrolling, GSAP animations, and Framer Motion choreography on GPU-composited layers alongside modular CSS styling and instantaneous view transitions.",
   },
   {
     slug: "architrave",
