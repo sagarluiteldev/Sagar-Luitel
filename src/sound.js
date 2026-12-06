@@ -210,10 +210,66 @@ export function getIsMuted() {
 }
 
 /**
+ * Ambient music controller tied to #sound-toggle (persists audio across SPA routes)
+ */
+const AMBIENT_TRACK_URL = "/assets/ambient-sound.mp3";
+let ambientAudio = null;
+let globalSoundListenersBound = false;
+
+function getAmbientAudio() {
+  if (!ambientAudio) {
+    ambientAudio = new Audio(AMBIENT_TRACK_URL);
+    ambientAudio.preload = "none";
+    ambientAudio.loop = true;
+    ambientAudio.volume = 0.55;
+    ambientAudio.addEventListener("play", () => syncAmbientButton(true));
+    ambientAudio.addEventListener("pause", () => syncAmbientButton(false));
+    ambientAudio.addEventListener("ended", () => syncAmbientButton(false));
+    ambientAudio.addEventListener("error", () => syncAmbientButton(false));
+  }
+  return ambientAudio;
+}
+
+function syncAmbientButton(isPlaying) {
+  const btn = document.getElementById("sound-toggle");
+  if (!btn) return;
+  btn.classList.toggle("is-playing", isPlaying);
+  btn.setAttribute("aria-pressed", String(isPlaying));
+  btn.setAttribute("aria-label", isPlaying ? "Turn sound off" : "Turn sound on");
+  btn.title = isPlaying ? "Sound on (click to mute)" : "Turn sound on";
+}
+
+function bindAmbientMusicToggle() {
+  const btn = document.getElementById("sound-toggle");
+  if (!btn) return;
+
+  const audio = getAmbientAudio();
+  syncAmbientButton(!audio.paused);
+
+  if (btn.dataset.soundBound === "1") return;
+  btn.dataset.soundBound = "1";
+
+  btn.addEventListener("click", () => {
+    const track = getAmbientAudio();
+    if (track.paused) {
+      const playPromise = track.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => syncAmbientButton(false));
+      }
+    } else {
+      track.pause();
+    }
+  });
+}
+
+/**
  * Global Event Listener Setup
  * Supports Desktop clicks & Mobile touch inputs (iOS Safari / Android) with 0ms touch latency.
  */
 export function initSoundSystem() {
+  bindAmbientMusicToggle();
+  if (globalSoundListenersBound) return;
+  globalSoundListenersBound = true;
   const unlockAudio = () => {
     getAudioContext();
     window.removeEventListener("pointerdown", unlockAudio);
@@ -261,7 +317,7 @@ export function initSoundSystem() {
     }
 
     const target = e.target.closest("[data-sound], button, a, .project-card, .work-card, .work-row, .work-page-row, .work-page-tile, .hamburger");
-    if (!target) return;
+    if (!target || target.id === "sound-toggle") return;
 
     // Deduplicate sounds when desktop/mouse triggers both pointerdown and click on the same element
     const now = Date.now();

@@ -444,6 +444,12 @@
         filter: blur(5px);
       }
 
+      html:not(.app-ready) .hero__dock {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
     </style>
   </head>
   <body data-barba="wrapper">
@@ -602,10 +608,10 @@
                   <span class="hero__word">I</span>
                   <span class="hero__word">build</span>
                   <span class="hero__word">websites</span>
-                  <a class="hero__work-chip" href="/work" aria-label="Explore portfolio projects">
-                    <img src="/assets/rhinoxlabs-mockup.webp" alt="Selected web work showcase" loading="eager" fetchpriority="high" decoding="async" width="1024" height="764" />
-                  </a>
                 </span>
+                <a class="hero__work-chip" href="/work" aria-label="Explore portfolio projects">
+                  <img src="/assets/rhinoxlabs-mockup.webp" alt="Selected web work showcase" loading="eager" fetchpriority="high" decoding="async" width="1024" height="764" />
+                </a>
               </span>
               <span class="hero__line hero__line--two hero__seg--dark">
                 <span class="hero__word">that</span>
@@ -639,18 +645,37 @@
             </div>
           </div>
 
-          <div class="hero__location" data-scroll data-scroll-speed="-1">
-            <p>
-              <span class="reveal-line"><span class="reveal-line-inner">Located in</span></span>
-              <span class="reveal-line"><span class="reveal-line-inner">Molde, Norway</span></span>
-            </p>
-            <div class="digital-ball" aria-hidden="true">
-              <div class="globe">
-                <div class="globe__wrap">
-                  <span></span><span></span><span></span><i></i><b></b>
+          <div class="hero__dock" data-scroll data-scroll-speed="-1">
+            <div class="hero__location magnetic">
+              <span class="hero__location-fill" aria-hidden="true"></span>
+              <p>
+                <span class="reveal-line"><span class="reveal-line-inner">Located in</span></span>
+                <span class="reveal-line"><span class="reveal-line-inner">Molde, Norway</span></span>
+              </p>
+              <div class="digital-ball" aria-hidden="true">
+                <div class="globe">
+                  <div class="globe__wrap">
+                    <span></span><span></span><span></span><i></i><b></b>
+                  </div>
                 </div>
               </div>
             </div>
+            <button
+              id="sound-toggle"
+              type="button"
+              class="sound-btn magnetic"
+              aria-pressed="false"
+              aria-label="Turn sound on"
+              title="Turn sound on"
+            >
+              <span class="btn-fill"></span>
+              <span class="sound-bars" aria-hidden="true">
+                <span class="sound-bar" style="--h: 11px; --delay: 0ms;"></span>
+                <span class="sound-bar" style="--h: 15px; --delay: 140ms;"></span>
+                <span class="sound-bar" style="--h: 8px; --delay: 280ms;"></span>
+                <span class="sound-bar" style="--h: 13px; --delay: 420ms;"></span>
+              </span>
+            </button>
           </div>
         </header>
 

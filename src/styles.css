@@ -464,7 +464,8 @@ p {
 
 .button:hover .btn-fill,
 .round-button:hover .btn-fill,
-.hamburger:hover .btn-fill {
+.hamburger:hover .btn-fill,
+.sound-btn:hover .btn-fill {
   transform: translate3d(0, 0, 0);
 }
 
@@ -740,6 +741,89 @@ body.nav-open .hamburger__bars::after {
   transform: rotate(45deg);
 }
 
+.sound-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 9999px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(8, 7, 8, 0.25);
+  background: #ffffff;
+  color: #080708;
+  cursor: pointer;
+  will-change: transform;
+  transition: background-color 300ms ease, color 300ms ease,
+    border-color 300ms ease;
+}
+
+.sound-btn .btn-fill {
+  background: var(--color-dark);
+}
+
+.sound-btn:hover {
+  border-color: var(--color-dark);
+  color: #edf5fc;
+}
+
+.sound-btn:active .sound-bars {
+  transform: scale(0.92);
+}
+
+.sound-btn.is-playing {
+  background: #FF4F22;
+  border-color: #FF4F22;
+  color: #ffffff;
+}
+
+.sound-btn.is-playing .btn-fill {
+  background: var(--color-blue-dark);
+}
+
+.sound-btn.is-playing:hover {
+  border-color: var(--color-blue-dark);
+  color: #ffffff;
+}
+
+.sound-bars {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 16px;
+  transition: transform 150ms ease;
+}
+
+.sound-bar {
+  width: 2.2px;
+  height: 2.5px;
+  border-radius: 9999px;
+  background: currentColor;
+  transform-origin: center;
+  transition: height 300ms ease;
+}
+
+.sound-btn.is-playing .sound-bar {
+  height: var(--h);
+  animation: eqBar 0.85s ease-in-out var(--delay) infinite;
+}
+
+@keyframes eqBar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
 .nav-backdrop {
   position: fixed;
   inset: 0;
@@ -930,7 +1014,7 @@ body.nav-open .drawer__primary li:nth-child(4) {
   align-items: center;
   padding: 5.5rem 0 10rem;
   overflow: hidden;
-  background: #f4f4f1;
+  background: var(--color-light);
   color: var(--color-dark);
   contain: layout style;
   isolation: isolate;
@@ -1103,36 +1187,80 @@ body.nav-open .drawer__primary li:nth-child(4) {
 }
 
 html:not(.app-ready) .hero__center,
+html:not(.app-ready) .hero__dock,
 html:not(.app-ready) .hero__location {
   opacity: 0 !important;
   visibility: hidden !important;
 }
 
-.hero__location {
+.hero__dock {
   position: absolute;
   left: 0;
   right: 0;
   bottom: clamp(3rem, 5vh, 4.2rem);
   top: auto;
   z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  width: fit-content;
+  margin-inline: auto;
+}
+
+.hero__location {
+  position: relative;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  top: auto;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 10px;
   width: fit-content;
-  min-height: 4.6rem;
-  margin-inline: auto;
-  padding: 0.45rem 0.48rem 0.45rem 1.7rem;
+  height: 48px;
+  min-height: 48px;
+  margin: 0;
+  padding: 4px 4px 4px 16px;
   border-radius: 999px;
   background: #FF4F22;
   color: var(--color-light);
   overflow: hidden;
+  isolation: isolate;
+  will-change: transform;
   clip-path: inset(0 50% 0 50% round 999px);
 }
 
+.hero__location-fill {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  z-index: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-darker);
+  opacity: 0;
+  transform: scale(0.85);
+  transform-origin: center;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition: transform 0.62s var(--ease-primary), opacity 0.14s ease 0.45s;
+}
+
+.hero__location:hover .hero__location-fill {
+  opacity: 1;
+  transform: scale(9.5);
+  transition: transform 0.62s var(--ease-primary), opacity 0.04s ease;
+}
+
 .hero__location p {
+  position: relative;
+  z-index: 2;
   max-width: none;
   margin: 0;
-  font-size: 0.94rem;
+  font-size: 12px;
   line-height: 1.15;
   white-space: nowrap;
   transform: none;
@@ -1142,8 +1270,16 @@ html:not(.app-ready) .hero__location {
   position: relative;
   right: auto;
   top: auto;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
   transform: none;
   flex-shrink: 0;
+}
+
+.hero__location .globe {
+  width: 22px;
+  height: 22px;
 }
 
 .hero__location span {
@@ -1401,7 +1537,6 @@ html:not(.app-ready) .hero__location {
   margin-top: -2rem;
   padding-top: var(--section-padding);
   padding-bottom: 6.5rem;
-  box-shadow: 0 -1px 0 rgba(20, 21, 23, 0.04);
   will-change: transform;
   transform: translateZ(0);
   backface-visibility: hidden;
@@ -3947,14 +4082,21 @@ html:not(.app-ready) .hero__location {
   /* Disable unnecessary hover shape fill and color shift animations on mobile */
   .round-button:hover .btn-fill,
   .hamburger:hover .btn-fill,
+  .sound-btn:hover .btn-fill,
   .button:hover .btn-fill,
   .work-filter:hover .btn-fill {
     transform: translate3d(0, -76%, 0) !important;
   }
+
+  .hero__location:hover .hero__location-fill {
+    opacity: 0 !important;
+    transform: scale(0.85) !important;
+  }
   
   .button:hover span:not(.btn-fill),
   .round-button:hover span:not(.btn-fill),
-  .hamburger:hover span:not(.btn-fill) {
+  .hamburger:hover span:not(.btn-fill),
+  .sound-btn:hover span:not(.btn-fill) {
     color: inherit !important;
   }
 
@@ -4127,6 +4269,10 @@ html:not(.app-ready) .hero__location {
     column-gap: 0.25em;
   }
 
+  .hero__line--one {
+    display: contents;
+  }
+
   .hero__avatar {
     width: 2.3em;
     height: 2.3em;
@@ -4134,9 +4280,10 @@ html:not(.app-ready) .hero__location {
   }
 
   .hero__work-chip {
-    width: 3.75em;
-    height: 2.42em;
-    margin: 0 0.08em;
+    order: 1;
+    width: 2.625em;
+    height: 1.694em;
+    margin: 0.14em 0 0.06em;
     border-radius: 0.28em;
   }
 
@@ -4155,30 +4302,41 @@ html:not(.app-ready) .hero__location {
     background: var(--color-light);
   }
 
-  .hero__location {
+  .hero__dock {
     position: relative;
     left: auto;
     right: auto;
     bottom: auto;
     top: auto;
     margin: 0 auto;
-    min-height: 4.1rem;
-    padding: 0.38rem 0.44rem 0.38rem 1.45rem;
-    gap: 1rem;
+    gap: 0.55rem;
+  }
+
+  .hero__location {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    top: auto;
+    margin: 0;
+    height: 48px;
+    min-height: 48px;
+    padding: 4px 4px 4px 15px;
+    gap: 9px;
   }
 
   .hero__location p {
-    font-size: 0.85rem;
+    font-size: 12px;
   }
 
   .hero__location .digital-ball {
-    width: 3.2rem;
-    height: 3.2rem;
+    width: 40px;
+    height: 40px;
   }
 
   .hero__location .globe {
-    width: 1.8rem;
-    height: 1.8rem;
+    width: 22px;
+    height: 22px;
   }
 
   .combination {
@@ -4580,9 +4738,9 @@ html:not(.app-ready) .hero__location {
   }
 
   .hero__work-chip {
-    width: 3.95em;
-    height: 2.55em;
-    margin: 0 0.08em;
+    width: 2.765em;
+    height: 1.785em;
+    margin: 0.14em 0 0.06em;
     border-radius: 0.28em;
   }
 
@@ -4601,26 +4759,6 @@ html:not(.app-ready) .hero__location {
   .hero__pill {
     font-size: 0.7rem;
     padding: 0.4rem 0.75rem;
-  }
-
-  .hero__location {
-    min-height: 3.9rem;
-    padding: 0.36rem 0.42rem 0.36rem 1.35rem;
-    gap: 0.9rem;
-  }
-
-  .hero__location p {
-    font-size: 0.82rem;
-  }
-
-  .hero__location .digital-ball {
-    width: 3.05rem;
-    height: 3.05rem;
-  }
-
-  .hero__location .globe {
-    width: 1.7rem;
-    height: 1.7rem;
   }
 
   .top-nav {
@@ -4986,8 +5124,8 @@ html:not(.app-ready) .hero__location {
   }
 
   .hero__work-chip {
-    width: 3.65em;
-    height: 2.35em;
+    width: 2.555em;
+    height: 1.645em;
   }
 
   .hero__pills {
@@ -5002,6 +5140,10 @@ html:not(.app-ready) .hero__location {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .sound-btn.is-playing .sound-bar {
+    animation: none;
+  }
+
   .hero__location {
     clip-path: none;
   }
@@ -5027,14 +5169,21 @@ html:not(.app-ready) .hero__location {
 @media (hover: none) {
   .round-button:hover .btn-fill,
   .hamburger:hover .btn-fill,
+  .sound-btn:hover .btn-fill,
   .button:hover .btn-fill,
   .work-filter:not(.is-active):hover .btn-fill {
     transform: translate3d(0, -76%, 0) !important;
   }
 
+  .hero__location:hover .hero__location-fill {
+    opacity: 0 !important;
+    transform: scale(0.85) !important;
+  }
+
   .button:hover span:not(.btn-fill),
   .round-button:hover span:not(.btn-fill),
-  .hamburger:hover span:not(.btn-fill) {
+  .hamburger:hover span:not(.btn-fill),
+  .sound-btn:hover span:not(.btn-fill) {
     color: inherit !important;
   }
 
@@ -5096,6 +5245,18 @@ html:not(.app-ready) .hero__location {
   .credit:hover .credit__code,
   .credit:hover .credit__name {
     transform: none !important;
+  }
+
+  .sound-btn:hover {
+    background: #ffffff;
+    border-color: rgba(8, 7, 8, 0.25);
+    color: #080708;
+  }
+
+  .sound-btn.is-playing:hover {
+    background: #FF4F22;
+    border-color: #FF4F22;
+    color: #ffffff;
   }
 }
 

@@ -1554,6 +1554,7 @@ const reinitSiteForNewPage = () => {
     ScrollTrigger.refresh();
   }
   initNavigation();
+  initSoundSystem();
   initAnchors();
   initMagneticButtons();
   initHoverPreview();
@@ -1725,16 +1726,29 @@ const initMagneticButtons = () => {
   if (prefersReducedMotion || window.matchMedia("(pointer: coarse)").matches || window.innerWidth <= 900) return;
 
   document.querySelectorAll(".magnetic").forEach((element) => {
-    const isRound = element.classList.contains("round-button") || element.classList.contains("hamburger");
-    const strength = isRound ? 42 : 20;
+    if (element.dataset.magneticBound === "1") return;
+    element.dataset.magneticBound = "1";
+
+    const isLocation = element.classList.contains("hero__location");
+    const isRound =
+      element.classList.contains("round-button") ||
+      element.classList.contains("hamburger") ||
+      element.classList.contains("sound-btn");
+    const strength = isRound ? 42 : isLocation ? 36 : 20;
     const textSpan = isRound
       ? element.querySelector(".round-button-text") ||
         element.querySelector("span:not(.btn-fill)") ||
         element.querySelector(".hamburger__bars")
-      : null;
-    const wavingWrapper = isRound ? element.querySelector(".round-button-icon-waving-wrapper") : null;
-    const textStrength = 28;
-    const iconStrength = 36; // Moving towards mouse slightly stronger than text
+      : isLocation
+        ? element.querySelector("p")
+        : null;
+    const wavingWrapper = isRound
+      ? element.querySelector(".round-button-icon-waving-wrapper")
+      : isLocation
+        ? element.querySelector(".digital-ball")
+        : null;
+    const textStrength = isLocation ? 14 : 28;
+    const iconStrength = isLocation ? 20 : 36; // Moving towards mouse slightly stronger than text
 
     element.addEventListener("mousemove", (event) => {
       const box = element.getBoundingClientRect();
@@ -2243,6 +2257,7 @@ const initScrollAnimations = () => {
   }
 
   const locationEl = document.querySelector(".hero__location");
+  const soundToggleEl = document.querySelector(".hero__dock .sound-btn");
   if (locationEl) {
     const textLines = locationEl.querySelectorAll(".reveal-line-inner");
     const globe = locationEl.querySelector(".digital-ball");
@@ -2291,6 +2306,26 @@ const initScrollAnimations = () => {
         },
         "-=0.45"
       );
+
+    if (soundToggleEl) {
+      tl.fromTo(
+        soundToggleEl,
+        {
+          scale: 0.85,
+          y: 12,
+          autoAlpha: 0,
+        },
+        {
+          scale: 1,
+          y: 0,
+          autoAlpha: 1,
+          duration: 0.6,
+          ease: "power3.out",
+          clearProps: "transform",
+        },
+        0.15
+      );
+    }
   }
 
   animateFromIfPresent(".route-header h1 span, .case-header h1, .contact-heading h1 span", {
@@ -2632,6 +2667,7 @@ const initSite = () => {
   initLazyMedia();
   initSmoothScroll();
   initNavigation();
+  initSoundSystem();
   initAnchors();
   initRouteTransitions();
   initMagneticButtons();
