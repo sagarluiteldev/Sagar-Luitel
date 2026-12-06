@@ -34,6 +34,7 @@ const context = {
   window: {
     location: { pathname: '/', href: 'https://sagarluitel.com/' },
     innerWidth: 1920,
+    innerHeight: 1080,
     history: { pushState: () => {} },
     addEventListener: () => {},
     matchMedia: () => ({ matches: false }),
@@ -68,7 +69,7 @@ const context = {
     from: () => {},
     utils: { toArray: () => [] }
   },
-  ScrollTrigger: { getAll: () => [], registerPlugin: () => {} },
+  ScrollTrigger: { getAll: () => [], registerPlugin: () => {}, config: () => {} },
   LocomotiveScroll: class {},
   LazyLoad: class {},
   setTimeout: setTimeout,

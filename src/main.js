@@ -5,6 +5,12 @@ import Lenis from "lenis";
 import { initSoundSystem } from "./sound.js";
 
 gsap.registerPlugin(ScrollTrigger);
+if (typeof ScrollTrigger.config === "function") {
+  ScrollTrigger.config({
+    ignoreMobileResize: true,
+    autoRefreshEvents: "visibilitychange,DOMContentLoaded,load",
+  });
+}
 window.ScrollTrigger = ScrollTrigger;
 
 document.body.classList.remove("nav-open", "route-transitioning");
@@ -438,7 +444,7 @@ const renderChrome = (active = "home", cursorText = "View") => `
   <div class="nav-backdrop" aria-hidden="true"></div>
   <nav id="main-drawer" class="drawer theme-dark" aria-label="Main" inert>
     <div class="drawer__curve" aria-hidden="true"><span></span></div>
-    <div class="drawer__inner">
+    <div class="drawer__inner" data-lenis-prevent>
       <div class="drawer__primary">
         <h5>Navigation</h5>
         <div class="stripe"></div>
@@ -1143,13 +1149,48 @@ let scrollContainer = document.querySelector("[data-scroll-container]");
 let lenis = null;
 let lenisTickerListener = null;
 let gsapContext = null;
+let scrollThreshold = typeof window !== "undefined" ? window.innerHeight * 0.18 : 160;
+let isBodyScrolled = null;
+let pageRefreshTimers = [];
+let pendingScrollRefreshTimer = null;
 
 const setViewportHeight = () => {
-  document.documentElement.style.setProperty("--vh", `${window.innerHeight * 0.01}px`);
+  const vh = window.innerHeight;
+  document.documentElement.style.setProperty("--vh", `${vh * 0.01}px`);
+  scrollThreshold = vh * 0.18;
 };
 
 const setScrolledState = (value) => {
-  document.body.classList.toggle("is-scrolled", value > window.innerHeight * 0.18);
+  const nextScrolled = value > scrollThreshold;
+  if (nextScrolled !== isBodyScrolled) {
+    isBodyScrolled = nextScrolled;
+    document.body.classList.toggle("is-scrolled", nextScrolled);
+  }
+};
+
+const clearPageRefreshTimers = () => {
+  pageRefreshTimers.forEach((id) => clearTimeout(id));
+  pageRefreshTimers = [];
+  if (pendingScrollRefreshTimer) {
+    clearTimeout(pendingScrollRefreshTimer);
+    pendingScrollRefreshTimer = null;
+  }
+};
+
+const scheduleScrollTriggerRefresh = (delay = 180) => {
+  if (pendingScrollRefreshTimer) clearTimeout(pendingScrollRefreshTimer);
+  pendingScrollRefreshTimer = setTimeout(() => {
+    pendingScrollRefreshTimer = null;
+    if (lenis?.isScrolling) {
+      // Wait cleanly for active gesture/inertia to settle before refreshing triggers
+      scheduleScrollTriggerRefresh(160);
+      return;
+    }
+    lenis?.dimensions?.resize();
+    if (typeof ScrollTrigger !== "undefined") {
+      ScrollTrigger.refresh();
+    }
+  }, delay);
 };
 
 const updateLocalTime = () => {
@@ -1331,20 +1372,18 @@ const initSmoothScroll = () => {
     lenis = null;
   }
 
-  const isMobile = window.innerWidth <= 780;
-
-  // Initialize Lenis for premium, 120fps ultra-smooth momentum scrolling across desktop and mobile browsers
+  // Use frame-rate-independent lerp damping for desktop wheels/trackpads and
+  // preserve native 120Hz hardware compositor momentum on mobile touch screens.
   lenis = new Lenis({
-    duration: 1.2,
-    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Exponential dampening curve
+    lerp: 0.075,
     orientation: "vertical",
     gestureOrientation: "vertical",
     smoothWheel: true,
-    smoothTouch: true,
-    syncTouch: true,
-    syncTouchLerp: 0.075,
-    wheelMultiplier: 1.0,
-    touchMultiplier: 1.2,
+    wheelMultiplier: 0.92,
+    syncTouch: false,
+    touchMultiplier: 1,
+    autoResize: true,
+    stopInertiaOnNavigate: true,
     infinite: false,
   });
 
@@ -1352,12 +1391,12 @@ const initSmoothScroll = () => {
 
   // Sync scroll position state and trigger GSAP ScrollTrigger updates
   lenis.on("scroll", (e) => {
-    const y = e.scroll || window.scrollY || 0;
+    const y = e.scroll ?? window.scrollY ?? 0;
     setScrolledState(y);
     ScrollTrigger.update();
   });
 
-  // Tightly integrate Lenis RAF with GSAP Ticker for frame-perfect animation alignment
+  // Drive Lenis RAF from GSAP ticker for single-loop compositor synchronization
   if (lenisTickerListener) {
     gsap.ticker.remove(lenisTickerListener);
   }
@@ -1537,6 +1576,7 @@ const renderHomePage = () => {
 };
 
 const destroySite = () => {
+  clearPageRefreshTimers();
   if (lenis) {
     lenis.scrollTo(0, { immediate: true });
     lenis.destroy();
@@ -1547,6 +1587,7 @@ const destroySite = () => {
     window.removeEventListener("scroll", windowScrollListener);
     windowScrollListener = null;
   }
+  isBodyScrolled = null;
   window.scrollTo(0, 0);
   if (gsapContext) {
     gsapContext.revert();
@@ -1570,9 +1611,6 @@ const reinitSiteForNewPage = () => {
     lenis.scrollTo(0, { immediate: true });
     lenis.resize();
   }
-  if (typeof ScrollTrigger !== "undefined") {
-    ScrollTrigger.refresh();
-  }
   initNavigation();
   initSoundSystem();
   initAnchors();
@@ -1589,21 +1627,20 @@ const reinitSiteForNewPage = () => {
     initScrollAnimations();
   });
 
-  lenis?.resize();
-  ScrollTrigger.refresh();
+  if (typeof ScrollTrigger !== "undefined") {
+    ScrollTrigger.refresh();
+  }
 
   requestAnimationFrame(() => {
-    lenis?.resize();
-    ScrollTrigger.refresh();
+    lenis?.dimensions?.resize();
+    if (typeof ScrollTrigger !== "undefined") ScrollTrigger.refresh();
   });
 
-  // Periodically refresh ScrollTrigger and Lenis after page load to handle lazy media and font loading reflows
-  [100, 300, 600, 1000, 1500].forEach((delay) => {
+  pageRefreshTimers.push(
     setTimeout(() => {
-      lenis?.resize();
-      ScrollTrigger.refresh();
-    }, delay);
-  });
+      scheduleScrollTriggerRefresh(50);
+    }, 350)
+  );
 };
 
 const navigateToPage = (href, isPopState = false) => {
@@ -2089,28 +2126,27 @@ const initFooterCurveMotion = () => {
     // Clear any stale GSAP inline styles from previous route so fromTo starts clean
     gsap.set(shape, { clearProps: "all" });
 
+    // GPU-only compositor transform (no bottom/width/height/borderRadius layout thrash on scroll)
     gsap.fromTo(
       shape,
       {
-        bottom: "-42vh",
-        width: "150%",
-        height: "50vh",
-        borderTopLeftRadius: "50%",
-        borderTopRightRadius: "50%",
+        xPercent: -50,
+        y: "1.4vh",
+        scaleX: 1,
+        scaleY: 1,
       },
       {
-        bottom: "0vh",
-        width: "100%",
-        height: "9vh",
-        borderTopLeftRadius: "0%",
-        borderTopRightRadius: "0%",
+        xPercent: -50,
+        y: "0vh",
+        scaleX: 2.6,
+        scaleY: 0.19,
         ease: "none",
+        force3D: true,
         scrollTrigger: {
           trigger: curve,
           start: "top 92%",
           end: "bottom 45%",
-          scrub: 0.7,
-          invalidateOnRefresh: true,
+          scrub: 0.5,
         },
       },
     );
@@ -2239,7 +2275,7 @@ const initScrollAnimations = () => {
       heroTl.fromTo(
         tokens,
         { opacity: 0, y: 20, filter: "blur(8px)" },
-        { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.95, stagger: 0.06, ease: "power3.inOut" },
+        { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.95, stagger: 0.06, ease: "power3.inOut", clearProps: "filter" },
         0
       );
     }
@@ -2248,7 +2284,7 @@ const initScrollAnimations = () => {
       heroTl.fromTo(
         eyebrow,
         { opacity: 0, y: -10, filter: "blur(4px)" },
-        { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.8, ease: "power2.inOut" },
+        { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.8, ease: "power2.inOut", clearProps: "filter" },
         0.22
       );
     }
@@ -2257,7 +2293,7 @@ const initScrollAnimations = () => {
       heroTl.fromTo(
         pills,
         { opacity: 0, y: 12, filter: "blur(4px)" },
-        { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.78, stagger: 0.13, ease: "power2.inOut" },
+        { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.78, stagger: 0.13, ease: "power2.inOut", clearProps: "filter" },
         0.45
       );
     }
@@ -2270,8 +2306,7 @@ const initScrollAnimations = () => {
         trigger: ".hero",
         start: "top top",
         end: "bottom top",
-        scrub: true,
-        invalidateOnRefresh: true,
+        scrub: 0.45,
       },
     });
   }
@@ -2519,7 +2554,7 @@ const initScrollAnimations = () => {
         trigger: ".media-marquee",
         start: "top bottom",
         end: "bottom top",
-        scrub: true,
+        scrub: 0.5,
       },
     });
 
@@ -2530,7 +2565,7 @@ const initScrollAnimations = () => {
         trigger: ".media-marquee",
         start: "top bottom",
         end: "bottom top",
-        scrub: true,
+        scrub: 0.5,
       },
     });
   }
@@ -2604,27 +2639,8 @@ const initScrollAnimations = () => {
   initFooterCurveMotion();
 };
 
-const debounce = (func, wait) => {
-  let timeout;
-  return function executedFunction(...args) {
-    const later = () => {
-      clearTimeout(timeout);
-      func(...args);
-    };
-    clearTimeout(timeout);
-    timeout = setTimeout(later, wait);
-  };
-};
-
-let debouncedRefresh = null;
-
 const initLazyMedia = () => {
-  if (!debouncedRefresh) {
-    debouncedRefresh = debounce(() => {
-      lenis?.resize();
-      ScrollTrigger.refresh();
-    }, 150);
-  }
+  // Handled via debounced passive ScrollTrigger refresh listener in initGlobalListeners
 };
 
 
@@ -2653,8 +2669,8 @@ const initGlobalListeners = () => {
     "load",
     (event) => {
       if (event.target && (event.target.tagName === "IMG" || event.target.tagName === "VIDEO")) {
-        lenis?.resize();
-        ScrollTrigger.refresh();
+        // Batch async lazy image loads without calling lenis.resize() mid-scroll
+        scheduleScrollTriggerRefresh(180);
       }
     },
     true
@@ -2715,8 +2731,5 @@ if (routeTransitionExit) {
 runPreloader().then(initSite);
 
 window.addEventListener("load", () => {
-  setTimeout(() => {
-    lenis?.resize();
-    ScrollTrigger.refresh();
-  }, 100);
+  scheduleScrollTriggerRefresh(160);
 });
