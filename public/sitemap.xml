@@ -38,6 +38,18 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://sagarluitel.com/work/casa/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://sagarluitel.com/work/verdant/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://sagarluitel.com/work/querencia/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
@@ -74,12 +86,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://sagarluitel.com/work/digital-voting/</loc>
-    <lastmod>2026-07-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://sagarluitel.com/work/hotel-management-dashboard/</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>monthly</changefreq>
@@ -93,12 +99,6 @@
   </url>
   <url>
     <loc>https://sagarluitel.com/work/dobby-haircare/</loc>
-    <lastmod>2026-07-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://sagarluitel.com/work/navyata/</loc>
     <lastmod>2026-07-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

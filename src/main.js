@@ -56,6 +56,50 @@ const projects = [
       "I built the storefront with Next.js and Tailwind CSS, pairing responsive image optimization and preloaded typography with GPU-accelerated GSAP animations so interactive badges, ribbons, and order flows stay smooth across desktop and mobile.",
   },
   {
+    slug: "casa",
+    title: "Casa",
+    service: "Swiss Bespoke Travel House",
+    role: "Frontend Engineering & Interactive Motion",
+    credits: "Code and design: Sagar Luitel",
+
+    year: "2026",
+    liveUrl: "https://casa-ten-xi.vercel.app/",
+    artClass: "project-art--one",
+    background: "#EDF5FC",
+    accent: "#2176FF",
+    image: "/assets/casa-mockup.webp",
+    laptopImage: "/assets/laptop mockups/casa-laptop.webp",
+    summary:
+      "An unhurried, editorial web showcase for Casa — a Swiss private travel house based in Zürich and Zermatt crafting tailored journeys across Europe, Asia, Oceania, and the Americas. Pairs oversized Swiss grotesk typography and stacked destination photo cards with interactive trip planning, Three.js accents, and ambient sound control.",
+    tech: ["React.js", "Tailwind CSS", "GSAP Animations", "Lenis Scroll", "Three.js", "Vite"],
+    challenge:
+      "Delivering layered destination card stacks, full-bleed photography, smooth inertial scrolling, and Three.js visual effects together with ambient audio controls without triggering layout shifts or frame drops across desktop and mobile devices.",
+    solution:
+      "I engineered a Vite-powered React and Tailwind CSS build integrating Lenis smooth scrolling, GSAP ScrollTrigger timelines, and Three.js visuals cleanly onto GPU-composited layers with responsive imagery and instant route navigation.",
+  },
+  {
+    slug: "verdant",
+    title: "Verdant",
+    service: "Fine Dining & European Cuisine",
+    role: "Frontend Engineering & UI/UX Design",
+    credits: "Code and design: Sagar Luitel",
+
+    year: "2026",
+    liveUrl: "https://verdant-restaurant-eight.vercel.app/",
+    artClass: "project-art--three",
+    background: "#F3E8D8",
+    accent: "#777850",
+    image: "/assets/verdant-mockup.webp",
+    laptopImage: "/assets/laptop mockups/verdant-laptop.webp",
+    summary:
+      "A warm, editorial restaurant website for Verdant celebrating seasonal European cuisine with refined serif display typography, organic gradient backdrops, seasonal menu exploration, and a streamlined table booking flow.",
+    tech: ["React.js", "GSAP ScrollTrigger", "Lenis Scroll", "CSS3", "Vite"],
+    challenge:
+      "Balancing delicate display typography, warm full-bleed atmospheric gradients, and multi-section dining storytelling with tactile scroll reveals while preserving fast initial load times and crisp legibility on every screen size.",
+    solution:
+      "I built a custom React and Vite application styled with modular CSS custom properties, pairing Lenis smooth scrolling with GPU-accelerated GSAP ScrollTrigger sequences so seasonal menu sections and reservation actions transition effortlessly.",
+  },
+  {
     slug: "querencia",
     title: "Querencia",
     service: "Modern Mediterranean Dining",
@@ -188,28 +232,6 @@ const projects = [
       "I architected a decoupled rendering pipeline utilizing Lenis smooth scroll coupled directly with GSAP ScrollTrigger ticker updates for frame-locked 60fps scrolling. I built lightweight, hardware-accelerated SVG circular progress widgets for occupancy metrics and optimized glassmorphism backdrop filters with CSS layer containment. Viewport-triggered micro-interactions and progressive image loading ensured instant initial render times without compromising visual fidelity.",
   },
   {
-    slug: "digital-voting",
-    title: "Digital Voting Portal",
-    service: "Tamper-Proof Voting System",
-    role: "Security & Next.js Architecture",
-    credits: "Code and design: Sagar Luitel",
-
-    year: "2026",
-    liveUrl: "https://digitalvotingnepal.vercel.app/",
-    artClass: "project-art--four",
-    background: "#E3C4BC",
-    accent: "#49A77B",
-    image: "/assets/digital-voting-mockup.webp",
-    laptopImage: "/assets/laptop mockups/The_website_in_the_second_202605252343 (2).webp",
-    summary:
-      "A secure, decentralized digital voting portal designed to execute transparent, tamper-proof organizational elections. The platform utilizes blockchain smart contracts to log votes and cryptographic proofs to ensure voter privacy. It represents a model in building secure, accessible Web3 interfaces for everyday administrative workflows.",
-    tech: ["Next.js", "Web3.js", "Solidity", "Tailwind CSS", "Ethereum Blockchain"],
-    challenge:
-      "The primary challenge was security and usability. Blockchain transactions require gas fees and wallet interactions, which confuse standard users. We had to design an interface that handles cryptographic signatures and contract transactions in the background while ensuring complete voter anonymity and mathematical vote immutability.",
-    solution:
-      "I built a decentralized ballot architecture using Solidity smart contracts on an EVM-compatible chain. I integrated Next.js as the front-end layer using Web3.js to enable wallet validations. To abstract blockchain complexity, I implemented meta-transactions (EIP-712) allowing users to sign votes off-chain, which our server relayer commits to the chain, covering gas costs while guaranteeing voter anonymity.",
-  },
-  {
     slug: "hotel-management-dashboard",
     title: "Hotel Management Dashboard",
     service: "Hotel Operations & Property Management",
@@ -274,28 +296,6 @@ const projects = [
       "Traditional e-commerce platforms struggle with page transitions and layout shifts when fetching products. Users expect a luxury site to feel instantaneous, but API fetch cycles for product descriptions, price variants, and inventory updates created noticeable visual jumps and loading spinners that disrupted the purchasing funnel.",
     solution:
       "I built the site as a headless React app utilizing the Shopify Storefront API. I implemented a local state management layer with Redux Toolkit to cache catalog metadata on initial load. I crafted custom GSAP page transitions that run asynchronously during route changes, pre-fetching the destination page's product details so the screen switches instantly without loading indicators.",
-  },
-  {
-    slug: "navyata",
-    title: "Navyata",
-    service: "E-Commerce Boutique",
-    role: "Front End & E-Commerce Integration",
-    credits: "Code and design: Sagar Luitel",
-
-    year: "2026",
-    liveUrl: "https://navyata.vercel.app/",
-    artClass: "project-art--four",
-    background: "#C8DBD0",
-    accent: "#49A77B",
-    image: "/assets/navyata-mockup-new.webp",
-    laptopImage: "/assets/laptop mockups/navyata mockup.webp",
-    summary:
-      "A modern, high-end fashion and lifestyle e-commerce boutique featuring curated apparel collections. The store combines a minimal aesthetic layout with an interactive shopping cart drawer, rich product detail layouts, and smooth checkout integrations.",
-    tech: ["React.js", "Shopify API", "Tailwind CSS", "Redux Toolkit", "GSAP Animations"],
-    challenge:
-      "Synchronizing Shopify's cart state with the custom client-side React UI without introducing lag or layout shifts during cart updates and removals. Off-the-shelf SDKs introduced multiple roundtrip network delays.",
-    solution:
-      "I engineered a lightweight Shopify Storefront API middleware wrapper that optimistic-updates the local Redux state immediately upon item addition, while performing the remote sync in the background, making the cart experience feel instantaneous.",
   },
   {
     slug: "viatour",
@@ -761,9 +761,7 @@ const renderCasePage = (project) => {
 };
 
 const FULLSTACK_SLUGS = [
-  "digital-voting",
   "hotel-management-dashboard",
-  "navyata",
   "rhinoxlabs",
 ];
 
@@ -2456,10 +2454,10 @@ const initScrollAnimations = () => {
     if (document.querySelector(".case-hero-card .case-hero-art img")) {
       gsap.fromTo(
         ".case-hero-card .case-hero-art img",
-        { scale: 1.12, yPercent: -3 },
+        { scale: 1.02, yPercent: -0.8 },
         {
-          scale: 1.06,
-          yPercent: 3,
+          scale: 1.02,
+          yPercent: 0.8,
           ease: "none",
           scrollTrigger: {
             trigger: ".case-intro-image",
