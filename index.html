@@ -370,6 +370,9 @@
     <script>
       if (sessionStorage.getItem("routeTransitionDirection") === "exit") {
         document.documentElement.classList.add("route-transitioning-exit");
+        if (sessionStorage.getItem("routeTransitionTheme") === "light") {
+          document.documentElement.classList.add("route-transitioning-exit--light");
+        }
       }
     </script>
     <style>
@@ -420,13 +423,13 @@
         inset: 0;
         z-index: 800;
         overflow: hidden;
-        background: #f4f4f1;
+        background: #ffffff;
       }
 
       html:not(.app-ready) .preloader__screen {
         position: absolute;
         inset: 0;
-        background: #f4f4f1;
+        background: #ffffff;
       }
 
       html:not(.app-ready) .preloader__content {
@@ -493,7 +496,7 @@
             label = slug.split("-").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
           }
           
-          const isLightTransition = path === "/contact";
+          const isLightTransition = sessionStorage.getItem("routeTransitionTheme") === "light";
           if (isLightTransition) {
             document.documentElement.classList.add("route-transitioning-exit--light");
             document.currentScript.parentElement.classList.add("page-transition--light");

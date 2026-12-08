@@ -1462,6 +1462,7 @@ const initAnchors = () => {
 
 let isRouteTransitioning = false;
 let activeRouteTimeline = null;
+let currentRoutePath = window.location.pathname.replace(/\/$/, "") || "/";
 
 const getRouteTransitionLink = (event) => {
   const link = event.target.closest("a[href]");
@@ -1496,7 +1497,7 @@ const runRouteTransition = (label, isLight = false) => {
   overlay.classList.add("is-active");
 
   gsap.killTweensOf([labelNode]);
-  gsap.set(labelNode, { yPercent: 60, autoAlpha: 0 });
+  gsap.set(labelNode, { yPercent: 28, autoAlpha: 0 });
 
   const isMobile = window.innerWidth <= 780;
   const maxCurve = isMobile ? 15 : 28;
@@ -1524,11 +1525,11 @@ const runRouteTransition = (label, isLight = false) => {
     tl.to(transitionVal, { y: -4, duration: 0.92, ease: "power4.inOut" }, 0)
       .to(transitionVal, { curve: maxCurve, duration: 0.42, ease: "power2.out" }, 0)
       .to(transitionVal, { curve: 0, duration: 0.5, ease: "power3.inOut" }, 0.42)
-      .to(labelNode, { yPercent: 0, autoAlpha: 1, duration: 0.56, ease: "expo.out" }, 0.28);
+      .to(labelNode, { yPercent: 0, autoAlpha: 1, duration: 0.4, ease: "power3.out" }, 0.5);
   });
 };
 
-const playRouteTransitionExit = () => {
+const playRouteTransitionExit = (isLight = false) => {
   const overlay = document.querySelector(".page-transition");
   if (!overlay || prefersReducedMotion) {
     document.documentElement.classList.remove("route-transitioning-exit", "route-transitioning-exit--light");
@@ -1552,8 +1553,6 @@ const playRouteTransitionExit = () => {
   activeRouteTimeline?.kill();
   activeRouteTimeline = null;
 
-  const normalizedPath = window.location.pathname.replace(/\/$/, "") || "/";
-  const isLight = normalizedPath === "/contact";
   document.documentElement.classList.remove("route-transitioning-exit", "route-transitioning-exit--light");
   overlay.style.position = "";
   overlay.style.top = "";
@@ -1571,7 +1570,7 @@ const playRouteTransitionExit = () => {
   const updateExitPath = () => {
     const ySides = transitionVal.y;
     const yCenter = ySides - transitionVal.curve;
-    const d = `M -2 -4 L 102 -4 L 102 ${ySides.toFixed(3)} Q 50 ${yCenter.toFixed(3)} -2 ${ySides.toFixed(3)} Z`;
+    const d = `M -2 -8 L 102 -8 L 102 ${ySides.toFixed(3)} Q 50 ${yCenter.toFixed(3)} -2 ${ySides.toFixed(3)} Z`;
     pathNode.setAttribute("d", d);
   };
 
@@ -1710,13 +1709,14 @@ const navigateToPage = (href, isPopState = false) => {
   if (isRouteTransitioning) return;
   isRouteTransitioning = true;
 
+  const fromPath = currentRoutePath;
   const url = new URL(href, window.location.href);
   const pathName = url.pathname.replace(/\/$/, "") || "/";
-  const isLight = pathName === "/contact";
+  const isLight = fromPath === "/contact" && pathName !== "/contact";
   
   const transition = runRouteTransition(getPathLabel(pathName), isLight);
   document.body.classList.add("route-transitioning");
-  document.body.classList.toggle("route-transitioning--light", isLight);
+  document.body.classList.remove("route-transitioning--light");
   closeNavigation();
 
   let fetchPromise = Promise.resolve();
@@ -1764,7 +1764,9 @@ const navigateToPage = (href, isPopState = false) => {
     if (!isPopState) {
       window.history.pushState({}, "", href);
     }
+    currentRoutePath = pathName;
 
+    document.body.classList.toggle("route-transitioning--light", isLight);
     reinitSiteForNewPage();
 
     // Track the new page view in Google Analytics for SPA route transition
@@ -1775,7 +1777,7 @@ const navigateToPage = (href, isPopState = false) => {
       });
     }
 
-    playRouteTransitionExit();
+    playRouteTransitionExit(isLight);
   });
 };
 
@@ -2787,9 +2789,11 @@ const initSite = () => {
 };
 
 const routeTransitionExit = sessionStorage.getItem("routeTransitionDirection") === "exit";
+const routeTransitionLight = sessionStorage.getItem("routeTransitionTheme") === "light";
 if (routeTransitionExit) {
   sessionStorage.removeItem("routeTransitionDirection");
-  playRouteTransitionExit();
+  sessionStorage.removeItem("routeTransitionTheme");
+  playRouteTransitionExit(routeTransitionLight);
 }
 
 runPreloader().then(initSite);
