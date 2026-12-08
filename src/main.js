@@ -1489,10 +1489,13 @@ const runRouteTransition = (label, isLight = false) => {
 
   activeRouteTimeline?.kill();
   activeRouteTimeline = null;
+  lenis?.stop();
 
+  // Bypass iOS Safari position:fixed viewport layer clipping by anchoring to document coords during animation
+  const scrollTop = window.scrollY ?? window.pageYOffset ?? document.documentElement.scrollTop ?? 0;
   labelNode.textContent = label;
-  overlay.style.position = "";
-  overlay.style.top = "";
+  overlay.style.position = "absolute";
+  overlay.style.top = `${scrollTop}px`;
   overlay.classList.toggle("page-transition--light", isLight);
   overlay.classList.add("is-active");
 
@@ -1500,10 +1503,10 @@ const runRouteTransition = (label, isLight = false) => {
   gsap.set(labelNode, { yPercent: 28, autoAlpha: 0 });
 
   const isMobileOrTouch = window.innerWidth <= 780 || window.matchMedia("(hover: none) and (pointer: coarse)").matches;
-  const isSafari = document.documentElement.classList.contains("is-safari");
-  const isTallViewport = isMobileOrTouch || isSafari;
+  const isSafariOrIOS = document.documentElement.classList.contains("is-safari") || document.documentElement.classList.contains("is-ios");
+  const isTallViewport = isMobileOrTouch || isSafariOrIOS;
   const maxCurve = isMobileOrTouch ? 14 : 26;
-  const startY = isTallViewport ? 95 : 100;
+  const startY = isTallViewport ? 93 : 100;
   const transitionVal = { y: startY, curve: 0 };
   const updatePath = () => {
     const ySides = transitionVal.y;
@@ -1538,6 +1541,10 @@ const playRouteTransitionExit = (isLight = false) => {
     document.documentElement.classList.remove("route-transitioning-exit", "route-transitioning-exit--light");
     document.body.classList.remove("route-transitioning", "route-transitioning--light");
     overlay?.classList.remove("is-active", "page-transition--light");
+    if (overlay) {
+      overlay.style.position = "";
+      overlay.style.top = "";
+    }
     isRouteTransitioning = false;
     return;
   }
@@ -1549,6 +1556,8 @@ const playRouteTransitionExit = (isLight = false) => {
     document.documentElement.classList.remove("route-transitioning-exit", "route-transitioning-exit--light");
     document.body.classList.remove("route-transitioning", "route-transitioning--light");
     overlay.classList.remove("page-transition--light");
+    overlay.style.position = "";
+    overlay.style.top = "";
     isRouteTransitioning = false;
     return;
   }
@@ -1557,8 +1566,8 @@ const playRouteTransitionExit = (isLight = false) => {
   activeRouteTimeline = null;
 
   document.documentElement.classList.remove("route-transitioning-exit", "route-transitioning-exit--light");
-  overlay.style.position = "";
-  overlay.style.top = "";
+  overlay.style.position = "absolute";
+  overlay.style.top = "0px";
   overlay.classList.toggle("page-transition--light", isLight);
   document.body.classList.toggle("route-transitioning--light", isLight);
   overlay.classList.add("is-active");
@@ -1585,6 +1594,8 @@ const playRouteTransitionExit = (isLight = false) => {
       onComplete: () => {
         activeRouteTimeline = null;
         overlay.classList.remove("is-active", "page-transition--light");
+        overlay.style.position = "";
+        overlay.style.top = "";
         document.body.classList.remove("route-transitioning", "route-transitioning--light");
         isRouteTransitioning = false;
         pathNode.setAttribute("d", "M -2 104 L -2 104 Q 50 104 102 104 L 102 104 Z");
@@ -1654,6 +1665,13 @@ const destroySite = () => {
   }
   isBodyScrolled = null;
   window.scrollTo(0, 0);
+  if (isRouteTransitioning) {
+    const activeOverlay = document.querySelector(".page-transition");
+    if (activeOverlay) {
+      activeOverlay.style.position = "absolute";
+      activeOverlay.style.top = "0px";
+    }
+  }
   if (gsapContext) {
     gsapContext.revert();
     gsapContext = null;
@@ -1717,10 +1735,10 @@ const navigateToPage = (href, isPopState = false) => {
   const pathName = url.pathname.replace(/\/$/, "") || "/";
   const isLight = fromPath === "/contact" && pathName !== "/contact";
   
+  closeNavigation();
   const transition = runRouteTransition(getPathLabel(pathName), isLight);
   document.body.classList.add("route-transitioning");
   document.body.classList.remove("route-transitioning--light");
-  closeNavigation();
 
   let fetchPromise = Promise.resolve();
   if (pathName === "/" && !homePageHTML) {
@@ -2762,6 +2780,11 @@ const initSite = () => {
                    navigator.userAgent.indexOf("FxiOS") === -1;
   if (isSafari) {
     document.documentElement.classList.add("is-safari");
+  }
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+                (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (isIOS) {
+    document.documentElement.classList.add("is-ios");
   }
 
   saveHomePageHTML();

@@ -482,7 +482,9 @@
       <svg class="page-transition__svg" viewBox="0 0 100 100" preserveAspectRatio="none">
         <path class="page-transition__path" d="M -2 104 L -2 104 Q 50 104 102 104 L 102 104 Z" fill="#141517"></path>
       </svg>
-      <p class="page-transition__label">Home</p>
+      <div class="page-transition__stage">
+        <p class="page-transition__label">Home</p>
+      </div>
       <script>
         if (sessionStorage.getItem("routeTransitionDirection") === "exit") {
           const path = window.location.pathname.replace(/\/$/, "") || "/";
@@ -502,9 +504,11 @@
             document.currentScript.parentElement.classList.add("page-transition--light");
           }
 
-          const labelNode = document.currentScript.previousElementSibling;
-          labelNode.textContent = label;
-          labelNode.style.opacity = "1";
+          const labelNode = document.currentScript.parentElement.querySelector(".page-transition__label");
+          if (labelNode) {
+            labelNode.textContent = label;
+            labelNode.style.opacity = "1";
+          }
           
           const pathNode = document.currentScript.parentElement.querySelector(".page-transition__path");
           if (pathNode) {
