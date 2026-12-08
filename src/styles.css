@@ -132,8 +132,7 @@ li {
   left: 0;
   width: 100%;
   height: 100vh;
-  height: calc(var(--vh, 1vh) * 104);
-  height: 104dvh;
+  height: 100dvh;
   z-index: 900;
   pointer-events: none;
   overflow: visible;
@@ -144,33 +143,49 @@ li {
 }
 
 html.is-safari .page-transition {
-  height: 112vh;
-  height: 112lvh;
+  height: 100vh;
+  height: 100dvh;
 }
 
 .page-transition__svg {
   position: absolute;
-  top: 0;
+  top: -8px;
   left: 0;
   width: 100%;
-  height: 100%;
+  height: calc(100vh + 16px);
+  height: calc(100lvh + 16px);
   pointer-events: none;
+  display: block;
 }
 
 .page-transition__path {
   fill: var(--color-darker);
 }
 
+.page-transition--light .page-transition__svg {
+  filter: drop-shadow(0 -6px 22px rgba(20, 21, 23, 0.08));
+}
+
+.page-transition--light .page-transition__path {
+  fill: var(--color-light);
+}
+
+.page-transition--light .page-transition__label {
+  color: #000000;
+}
+
 .page-transition__label {
   position: relative;
   z-index: 2;
   color: var(--color-light);
-  font-size: clamp(3.2rem, 8vw, 8rem);
+  font-size: clamp(2.4rem, 7.5vw, 7.4rem);
   font-weight: 450;
-  line-height: 1;
+  line-height: 1.05;
+  padding-inline: 1.5rem;
   overflow: hidden;
   text-align: center;
   opacity: 0;
+  will-change: transform, opacity;
 }
 
 .page-transition__label::before {
@@ -198,6 +213,11 @@ html.route-transitioning-exit .page-transition {
 body.route-transitioning,
 html.route-transitioning-exit {
   background: var(--color-darker, #141517);
+}
+
+body.route-transitioning.route-transitioning--light,
+html.route-transitioning-exit.route-transitioning-exit--light {
+  background: var(--color-light, #ffffff);
 }
 
 body.route-transitioning .drawer,
@@ -1044,14 +1064,15 @@ body.nav-open .drawer__primary li:nth-child(4) {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   text-align: center;
-  color: rgba(20, 21, 23, 0.48);
+  color: #000000;
 }
 
 .hero__eyebrow span {
   display: inline-block;
   margin: 0 0.5em;
   letter-spacing: 0;
-  opacity: 0.6;
+  opacity: 1;
+  color: #000000;
 }
 
 .hero__statement {
@@ -1065,7 +1086,7 @@ body.nav-open .drawer__primary li:nth-child(4) {
   font-weight: 500;
   line-height: 1.15;
   letter-spacing: -0.025em;
-  color: var(--color-dark);
+  color: #000000;
 }
 
 .hero__line {
@@ -1084,7 +1105,7 @@ body.nav-open .drawer__primary li:nth-child(4) {
 }
 
 .hero__seg--dark {
-  color: var(--color-dark);
+  color: #000000;
 }
 
 .hero__seg--muted {
@@ -1152,36 +1173,37 @@ body.nav-open .drawer__primary li:nth-child(4) {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.12);
+  object-position: center;
 }
 
 .hero__pills {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.65rem;
+  gap: 0.9rem 2rem;
   margin-top: clamp(1.9rem, 3.4vh, 2.8rem);
 }
 
 .hero__pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.42rem;
-  padding: 0.42rem 0.84rem;
-  border-radius: 999px;
-  border: 1px solid rgba(20, 21, 23, 0.13);
-  background: rgba(255, 255, 255, 0.58);
-  color: rgba(20, 21, 23, 0.62);
-  font-size: 0.72rem;
-  font-weight: 450;
+  gap: 0.5rem;
+  padding: 0;
+  border-radius: 0;
+  border: 0;
+  background: transparent;
+  color: #000000;
+  font-size: 0.78rem;
+  font-weight: 500;
   letter-spacing: -0.005em;
   line-height: 1;
 }
 
 .hero__pill svg {
-  width: 0.98rem;
-  height: 0.98rem;
-  opacity: 0.72;
+  width: 1.28rem;
+  height: 1.28rem;
+  color: #000000;
+  opacity: 1;
   flex-shrink: 0;
 }
 
@@ -4280,12 +4302,18 @@ html:not(.app-ready) .hero__location {
 
   .hero__pills {
     margin-top: 2rem;
-    gap: 0.52rem;
+    gap: 0.85rem 1.4rem;
   }
 
   .hero__pill {
-    font-size: 0.72rem;
-    padding: 0.42rem 0.8rem;
+    font-size: 0.74rem;
+    padding: 0;
+    gap: 0.45rem;
+  }
+
+  .hero__pill svg {
+    width: 1.2rem;
+    height: 1.2rem;
   }
 
   .intro {
@@ -4751,13 +4779,19 @@ html:not(.app-ready) .hero__location {
   }
 
   .hero__pills {
-    gap: 0.45rem;
+    gap: 0.72rem 1.15rem;
     margin-top: 1.75rem;
   }
 
   .hero__pill {
-    font-size: 0.7rem;
-    padding: 0.4rem 0.75rem;
+    font-size: 0.72rem;
+    padding: 0;
+    gap: 0.42rem;
+  }
+
+  .hero__pill svg {
+    width: 1.15rem;
+    height: 1.15rem;
   }
 
   .top-nav {

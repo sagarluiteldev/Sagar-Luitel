@@ -1461,6 +1461,7 @@ const initAnchors = () => {
 };
 
 let isRouteTransitioning = false;
+let activeRouteTimeline = null;
 
 const getRouteTransitionLink = (event) => {
   const link = event.target.closest("a[href]");
@@ -1476,7 +1477,7 @@ const getRouteTransitionLink = (event) => {
   return { link, nextUrl };
 };
 
-const runRouteTransition = (label) => {
+const runRouteTransition = (label, isLight = false) => {
   const overlay = document.querySelector(".page-transition");
   if (!overlay || prefersReducedMotion) return Promise.resolve();
 
@@ -1485,20 +1486,25 @@ const runRouteTransition = (label) => {
 
   if (!pathNode || !labelNode) return Promise.resolve();
 
+  activeRouteTimeline?.kill();
+  activeRouteTimeline = null;
+
   labelNode.textContent = label;
-  overlay.style.position = "absolute";
-  overlay.style.top = `${window.scrollY}px`;
+  overlay.style.position = "";
+  overlay.style.top = "";
+  overlay.classList.toggle("page-transition--light", isLight);
   overlay.classList.add("is-active");
 
   gsap.killTweensOf([labelNode]);
-  gsap.set(labelNode, { yPercent: 115, autoAlpha: 0 });
+  gsap.set(labelNode, { yPercent: 60, autoAlpha: 0 });
 
-  const transitionVal = { y: 100, curve: 0 };
-  const maxCurve = window.innerWidth <= 780 ? 5 : 30;
+  const isMobile = window.innerWidth <= 780;
+  const maxCurve = isMobile ? 15 : 28;
+  const transitionVal = { y: 104, curve: 0 };
   const updatePath = () => {
     const ySides = transitionVal.y;
-    const yCenter = transitionVal.y - transitionVal.curve;
-    const d = `M 0 100 L 0 ${ySides} Q 50 ${yCenter} 100 ${ySides} L 100 100 Z`;
+    const yCenter = ySides - transitionVal.curve;
+    const d = `M -2 104 L -2 ${ySides.toFixed(3)} Q 50 ${yCenter.toFixed(3)} 102 ${ySides.toFixed(3)} L 102 104 Z`;
     pathNode.setAttribute("d", d);
   };
 
@@ -1507,63 +1513,95 @@ const runRouteTransition = (label) => {
   return new Promise((resolve) => {
     const tl = gsap.timeline({
       onUpdate: updatePath,
-      onComplete: resolve,
+      onComplete: () => {
+        activeRouteTimeline = null;
+        resolve();
+      },
     });
+    activeRouteTimeline = tl;
 
-    tl.to(transitionVal, { y: 0, duration: 0.95, ease: "power3.inOut" })
-      .to(transitionVal, { curve: maxCurve, duration: 0.475, ease: "power2.out" }, 0)
-      .to(transitionVal, { curve: 0, duration: 0.475, ease: "power2.in" }, 0.475)
-      .to(labelNode, { yPercent: 0, autoAlpha: 1, duration: 0.55, ease: "power3.out" }, 0.35);
+    // Mixed slow -> fast -> slow sweep (power4.inOut) with liquid top arch
+    tl.to(transitionVal, { y: -4, duration: 0.92, ease: "power4.inOut" }, 0)
+      .to(transitionVal, { curve: maxCurve, duration: 0.42, ease: "power2.out" }, 0)
+      .to(transitionVal, { curve: 0, duration: 0.5, ease: "power3.inOut" }, 0.42)
+      .to(labelNode, { yPercent: 0, autoAlpha: 1, duration: 0.56, ease: "expo.out" }, 0.28);
   });
 };
 
 const playRouteTransitionExit = () => {
   const overlay = document.querySelector(".page-transition");
-  if (!overlay) return;
+  if (!overlay || prefersReducedMotion) {
+    document.documentElement.classList.remove("route-transitioning-exit", "route-transitioning-exit--light");
+    document.body.classList.remove("route-transitioning", "route-transitioning--light");
+    overlay?.classList.remove("is-active", "page-transition--light");
+    isRouteTransitioning = false;
+    return;
+  }
 
   const pathNode = overlay.querySelector(".page-transition__path");
   const labelNode = overlay.querySelector(".page-transition__label");
 
   if (!pathNode || !labelNode) {
-    document.documentElement.classList.remove("route-transitioning-exit");
+    document.documentElement.classList.remove("route-transitioning-exit", "route-transitioning-exit--light");
+    document.body.classList.remove("route-transitioning", "route-transitioning--light");
+    overlay.classList.remove("page-transition--light");
+    isRouteTransitioning = false;
     return;
   }
 
-  document.documentElement.classList.remove("route-transitioning-exit");
-  overlay.style.position = "absolute";
-  overlay.style.top = "0px";
+  activeRouteTimeline?.kill();
+  activeRouteTimeline = null;
+
+  const normalizedPath = window.location.pathname.replace(/\/$/, "") || "/";
+  const isLight = normalizedPath === "/contact";
+  document.documentElement.classList.remove("route-transitioning-exit", "route-transitioning-exit--light");
+  overlay.style.position = "";
+  overlay.style.top = "";
+  overlay.classList.toggle("page-transition--light", isLight);
+  document.body.classList.toggle("route-transitioning--light", isLight);
   overlay.classList.add("is-active");
 
   gsap.killTweensOf([labelNode]);
   labelNode.textContent = getPathLabel(window.location.pathname);
   gsap.set(labelNode, { yPercent: 0, autoAlpha: 1 });
 
-  const transitionVal = { y: 100, curve: 0 };
-  const maxCurve = window.innerWidth <= 780 ? 5 : 30;
+  const isMobile = window.innerWidth <= 780;
+  const maxCurve = isMobile ? 15 : 28;
+  const transitionVal = { y: 104, curve: 0 };
   const updateExitPath = () => {
     const ySides = transitionVal.y;
-    const yCenter = transitionVal.y - transitionVal.curve;
-    const d = `M 0 0 L 100 0 L 100 ${ySides} Q 50 ${yCenter} 0 ${ySides} Z`;
+    const yCenter = ySides - transitionVal.curve;
+    const d = `M -2 -4 L 102 -4 L 102 ${ySides.toFixed(3)} Q 50 ${yCenter.toFixed(3)} -2 ${ySides.toFixed(3)} Z`;
     pathNode.setAttribute("d", d);
   };
 
   updateExitPath();
 
-  const tl = gsap.timeline({
-    onUpdate: updateExitPath,
-    onComplete: () => {
-      overlay.classList.remove("is-active");
-      overlay.style.position = "";
-      overlay.style.top = "";
-      lenis?.resize();
-      ScrollTrigger.refresh();
-    },
-  });
+  const startExitSweep = () => {
+    const tl = gsap.timeline({
+      onUpdate: updateExitPath,
+      onComplete: () => {
+        activeRouteTimeline = null;
+        overlay.classList.remove("is-active", "page-transition--light");
+        document.body.classList.remove("route-transitioning", "route-transitioning--light");
+        isRouteTransitioning = false;
+        pathNode.setAttribute("d", "M -2 104 L -2 104 Q 50 104 102 104 L 102 104 Z");
+        lenis?.resize();
+        ScrollTrigger.refresh();
+      },
+    });
+    activeRouteTimeline = tl;
 
-  tl.to(labelNode, { yPercent: -100, autoAlpha: 0, duration: 0.38, ease: "power3.in" }, 0)
-    .to(transitionVal, { y: 0, duration: 0.95, ease: "power3.inOut" }, 0.1)
-    .to(transitionVal, { curve: maxCurve, duration: 0.475, ease: "power2.out" }, 0.1)
-    .to(transitionVal, { curve: 0, duration: 0.475, ease: "power2.in" }, 0.575);
+    tl.to(labelNode, { yPercent: -60, autoAlpha: 0, duration: 0.36, ease: "power3.in" }, 0)
+      .to(transitionVal, { y: -4, duration: 0.96, ease: "power4.inOut" }, 0.08)
+      .to(transitionVal, { curve: maxCurve, duration: 0.42, ease: "power2.out" }, 0.08)
+      .to(transitionVal, { curve: 0, duration: 0.54, ease: "power3.inOut" }, 0.5)
+      .call(() => {
+        isRouteTransitioning = false;
+      }, [], 0.84);
+  };
+
+  requestAnimationFrame(startExitSweep);
 };
 
 let homePageHTML = "";
@@ -1622,7 +1660,7 @@ const destroySite = () => {
     ScrollTrigger.clearScrollMemory();
     ScrollTrigger.getAll().forEach((trigger) => trigger.kill(true));
   }
-  document.body.classList.remove("case-route", "work-route", "about-route", "contact-route", "route-transitioning", "is-scrolled");
+  document.body.classList.remove("case-route", "work-route", "about-route", "contact-route", "is-scrolled");
   closeNavigation();
 };
 
@@ -1674,9 +1712,11 @@ const navigateToPage = (href, isPopState = false) => {
 
   const url = new URL(href, window.location.href);
   const pathName = url.pathname.replace(/\/$/, "") || "/";
+  const isLight = pathName === "/contact";
   
-  const transition = runRouteTransition(getPathLabel(pathName));
+  const transition = runRouteTransition(getPathLabel(pathName), isLight);
   document.body.classList.add("route-transitioning");
+  document.body.classList.toggle("route-transitioning--light", isLight);
   closeNavigation();
 
   let fetchPromise = Promise.resolve();
@@ -1736,7 +1776,6 @@ const navigateToPage = (href, isPopState = false) => {
     }
 
     playRouteTransitionExit();
-    isRouteTransitioning = false;
   });
 };
 
