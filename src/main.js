@@ -172,6 +172,28 @@ const projects = [
       "I built a Vite-bundled React application pairing Lenis smooth scrolling, GSAP animations, and Framer Motion choreography on GPU-composited layers alongside modular CSS styling and instantaneous view transitions.",
   },
   {
+    slug: "axon",
+    title: "Axon",
+    service: "Performance Marketing & Attribution Studio",
+    role: "Frontend Engineering & Interactive Motion",
+    credits: "Code and design: Sagar Luitel",
+
+    year: "2026",
+    liveUrl: "https://axon-henna-three.vercel.app/",
+    artClass: "project-art--three",
+    background: "#F3F0EA",
+    accent: "#00CC99",
+    image: "/assets/axon-mockup.webp",
+    laptopImage: "/assets/laptop mockups/axon-laptop.webp",
+    summary:
+      "An interactive agency platform and attribution showcase for Axon — a performance marketing studio managing $340M+ in attributed revenue and 1,840+ active ad experiments across 35+ global markets. Pairs tactile cream-and-linen surfaces, live SVG growth telemetry paths, and interactive channel performance visualizations with case studies, five-step process reveals, and executive leadership views.",
+    tech: ["Next.js", "React.js", "Tailwind CSS", "GSAP ScrollTrigger", "Lenis Scroll", "Three.js"],
+    challenge:
+      "Combining kinetic SVG curve-drawing animations, Three.js interactive graphics, data-rich channel performance metrics, and multi-route navigation for case studies, services, leadership, and insights without sacrificing scroll fluidity or causing layout shifts on mobile screens.",
+    solution:
+      "I built the platform with Next.js, React, and Tailwind CSS, pairing Lenis smooth scrolling, GSAP ScrollTrigger timelines, and Three.js visuals on GPU-composited layers alongside optimized WebP assets so SVG telemetry curves and interactive sections run cleanly at 60fps across desktop and mobile.",
+  },
+  {
     slug: "architrave",
     title: "Architrave",
     service: "Luxury Architectural Firm",
@@ -487,9 +509,12 @@ const renderTopNav = (active = "home", tone = "dark") => `
 
 const renderArt = (project, extraClass = "") => {
   if (project.image) {
+    const isCaseHero = extraClass.includes("case-hero-art");
+    const imgH = isCaseHero ? 764 : 1024;
+    const priorityAttrs = isCaseHero ? `loading="eager" fetchpriority="high"` : `loading="lazy"`;
     return `
       <div class="project-art ${extraClass}" style="--project-accent: ${project.accent}; padding: 0; background: none; isolation: isolate;">
-        <img src="${project.image}" alt="${project.title}" loading="lazy" decoding="async" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; border-radius: inherit;" />
+        <img src="${project.image}" alt="${project.title}" width="1024" height="${imgH}" ${priorityAttrs} decoding="async" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; border-radius: inherit;" />
       </div>
     `;
   }
