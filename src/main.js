@@ -463,30 +463,32 @@ const renderChrome = (active = "home", cursorText = "View") => `
     <span class="hamburger__bars"></span>
   </button>
 
-  <div class="nav-backdrop" aria-hidden="true"></div>
-  <nav id="main-drawer" class="drawer theme-dark" aria-label="Main" inert>
-    <div class="drawer__curve" aria-hidden="true"><span></span></div>
-    <div class="drawer__inner" data-lenis-prevent>
-      <div class="drawer__primary">
-        <h5>Navigation</h5>
-        <div class="stripe"></div>
-        <ul>
-          <li><a class="drawer-link magnetic ${active === "home" ? "is-active" : ""}" href="/">Home</a></li>
-          <li><a class="drawer-link magnetic ${active === "work" ? "is-active" : ""}" href="/work">Work</a></li>
-          <li><a class="drawer-link magnetic ${active === "about" ? "is-active" : ""}" href="/about">About</a></li>
-          <li><a class="drawer-link magnetic ${active === "contact" ? "is-active" : ""}" href="/contact">Contact</a></li>
-        </ul>
+  <div class="drawer-layer">
+    <div class="nav-backdrop" aria-hidden="true"></div>
+    <nav id="main-drawer" class="drawer theme-dark" aria-label="Main" inert>
+      <div class="drawer__curve" aria-hidden="true"><span></span></div>
+      <div class="drawer__inner" data-lenis-prevent>
+        <div class="drawer__primary">
+          <h5>Navigation</h5>
+          <div class="stripe"></div>
+          <ul>
+            <li><a class="drawer-link magnetic ${active === "home" ? "is-active" : ""}" href="/">Home</a></li>
+            <li><a class="drawer-link magnetic ${active === "work" ? "is-active" : ""}" href="/work">Work</a></li>
+            <li><a class="drawer-link magnetic ${active === "about" ? "is-active" : ""}" href="/about">About</a></li>
+            <li><a class="drawer-link magnetic ${active === "contact" ? "is-active" : ""}" href="/contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="drawer__socials socials">
+          <h5>Socials</h5>
+          <div class="stripe"></div>
+          <ul>
+            <li><a class="magnetic" href="https://github.com/sagarluiteldev" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a class="magnetic" href="https://www.linkedin.com/in/sagar-luitel-4a510730a" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          </ul>
+        </div>
       </div>
-      <div class="drawer__socials socials">
-        <h5>Socials</h5>
-        <div class="stripe"></div>
-        <ul>
-          <li><a class="magnetic" href="https://github.com/sagarluiteldev" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-          <li><a class="magnetic" href="https://www.linkedin.com/in/sagar-luitel-4a510730a" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-        </ul>
-      </div>
-    </div>
-  </nav>
+    </nav>
+  </div>
 `;
 
 const renderTopNav = (active = "home", tone = "dark") => `
@@ -1454,8 +1456,13 @@ const initAnchors = () => {
       if (!target) return;
 
       event.preventDefault();
+      const fromDrawer = Boolean(anchor.closest(".drawer"));
       closeNavigation();
-      scrollToTarget(target);
+      if (fromDrawer) {
+        setTimeout(() => scrollToTarget(target), 220);
+      } else {
+        scrollToTarget(target);
+      }
     });
   });
 };
@@ -1489,7 +1496,8 @@ const runRouteTransition = (label, isLight = false) => {
 
   activeRouteTimeline?.kill();
   activeRouteTimeline = null;
-  lenis?.stop();
+  lenis?.internalReset?.();
+  lenis?.lock?.();
 
   // Bypass iOS Safari position:fixed viewport layer clipping by anchoring to document coords during animation
   const scrollTop = window.scrollY ?? window.pageYOffset ?? document.documentElement.scrollTop ?? 0;
@@ -1681,7 +1689,7 @@ const destroySite = () => {
     ScrollTrigger.getAll().forEach((trigger) => trigger.kill(true));
   }
   document.body.classList.remove("case-route", "work-route", "about-route", "contact-route", "is-scrolled");
-  closeNavigation();
+  closeNavigation(false, true);
 };
 
 const reinitSiteForNewPage = () => {
@@ -1735,7 +1743,6 @@ const navigateToPage = (href, isPopState = false) => {
   const pathName = url.pathname.replace(/\/$/, "") || "/";
   const isLight = fromPath === "/contact" && pathName !== "/contact";
   
-  closeNavigation();
   const transition = runRouteTransition(getPathLabel(pathName), isLight);
   document.body.classList.add("route-transitioning");
   document.body.classList.remove("route-transitioning--light");
@@ -1817,46 +1824,134 @@ const initRouteTransitions = () => {
 };
 
 let lastDrawerTrigger = null;
+let drawerCloseResetTimer = null;
+let navOpenRaf = null;
+let drawerFocusTimer = null;
+let isNavBackgroundGuardBound = false;
 
-const openNavigation = () => {
+const blockNavBackgroundScroll = (event) => {
+  if (!document.body.classList.contains("nav-open")) return;
+  if (event.target instanceof Element && event.target.closest(".drawer__inner")) return;
+  if (event.cancelable) event.preventDefault();
+};
+
+const bindNavBackgroundGuard = () => {
+  if (isNavBackgroundGuardBound) return;
+  isNavBackgroundGuardBound = true;
+  document.addEventListener("wheel", blockNavBackgroundScroll, { passive: false });
+  document.addEventListener("touchmove", blockNavBackgroundScroll, { passive: false });
+};
+
+const unbindNavBackgroundGuard = () => {
+  if (!isNavBackgroundGuardBound) return;
+  isNavBackgroundGuardBound = false;
+  document.removeEventListener("wheel", blockNavBackgroundScroll);
+  document.removeEventListener("touchmove", blockNavBackgroundScroll);
+};
+
+const openNavigation = (moveFocus = false) => {
+  clearTimeout(drawerCloseResetTimer);
+  drawerCloseResetTimer = null;
+  clearTimeout(drawerFocusTimer);
+  drawerFocusTimer = null;
+  cancelAnimationFrame(navOpenRaf);
+  navOpenRaf = null;
+
   lastDrawerTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-  document.body.classList.add("nav-open");
+  const drawerLayer = document.querySelector(".drawer-layer");
+  const drawer = document.querySelector(".drawer");
+  const backdrop = document.querySelector(".nav-backdrop");
   const hamburger = document.querySelector(".hamburger");
+  const scrollTop = window.scrollY ?? window.pageYOffset ?? document.documentElement.scrollTop ?? 0;
+
+  if (drawerLayer) {
+    drawerLayer.style.position = "absolute";
+    drawerLayer.style.top = `${scrollTop}px`;
+    drawerLayer.classList.add("is-mounted");
+  }
+  if (drawer) {
+    drawer.classList.add("is-mounted");
+    drawer.inert = false;
+  }
+  backdrop?.classList.add("is-mounted");
+
+  lenis?.internalReset?.();
+  lenis?.lock?.();
+  bindNavBackgroundGuard();
+
   hamburger?.setAttribute("aria-expanded", "true");
   hamburger?.setAttribute("aria-label", "Close navigation");
   document.querySelector(".nav-link--menu")?.setAttribute("aria-expanded", "true");
-  const drawer = document.querySelector(".drawer");
-  if (drawer) {
-    drawer.inert = false;
-    const firstLink = drawer.querySelector(".drawer-link");
-    firstLink?.focus({ preventScroll: true });
-  }
-  lenis?.stop();
+
+  // Promote drawer/backdrop layers for 1 frame before sliding in cleanly at 60/120fps
+  navOpenRaf = requestAnimationFrame(() => {
+    navOpenRaf = null;
+    document.body.classList.add("nav-open");
+    if (moveFocus && drawer) {
+      drawerFocusTimer = setTimeout(() => {
+        if (document.body.classList.contains("nav-open")) {
+          drawer.querySelector(".drawer-link")?.focus({ preventScroll: true });
+        }
+      }, 240);
+    }
+  });
 };
 
-const closeNavigation = (restoreFocus = false) => {
-  const wasOpen = document.body.classList.contains("nav-open");
+const closeNavigation = (restoreFocus = false, immediate = false) => {
+  const wasOpen = document.body.classList.contains("nav-open") || navOpenRaf !== null;
+  cancelAnimationFrame(navOpenRaf);
+  navOpenRaf = null;
+  clearTimeout(drawerFocusTimer);
+  drawerFocusTimer = null;
+  clearTimeout(drawerCloseResetTimer);
+  drawerCloseResetTimer = null;
+
   document.body.classList.remove("nav-open");
   const hamburger = document.querySelector(".hamburger");
   hamburger?.setAttribute("aria-expanded", "false");
   hamburger?.setAttribute("aria-label", "Open navigation");
   document.querySelector(".nav-link--menu")?.setAttribute("aria-expanded", "false");
+  const drawerLayer = document.querySelector(".drawer-layer");
   const drawer = document.querySelector(".drawer");
+  const backdrop = document.querySelector(".nav-backdrop");
   if (drawer) {
     drawer.inert = true;
   }
+  unbindNavBackgroundGuard();
+  lenis?.unlock?.();
+
+  const cleanupDrawerPosition = () => {
+    if (document.body.classList.contains("nav-open") || navOpenRaf !== null) return;
+    drawerLayer?.classList.remove("is-mounted");
+    drawer?.classList.remove("is-mounted");
+    backdrop?.classList.remove("is-mounted");
+    if (drawerLayer) {
+      drawerLayer.style.position = "";
+      drawerLayer.style.top = "";
+    }
+  };
+
+  if (immediate || prefersReducedMotion) {
+    cleanupDrawerPosition();
+  } else {
+    drawerCloseResetTimer = setTimeout(() => {
+      drawerCloseResetTimer = null;
+      cleanupDrawerPosition();
+    }, 840);
+  }
+
   if (wasOpen && restoreFocus && lastDrawerTrigger && lastDrawerTrigger.isConnected) {
     lastDrawerTrigger.focus({ preventScroll: true });
   }
   lastDrawerTrigger = null;
-  lenis?.start();
 };
 
-const toggleNavigation = () => {
-  if (document.body.classList.contains("nav-open")) {
-    closeNavigation(true);
+const toggleNavigation = (event) => {
+  const isKeyboard = !event || event.detail === 0;
+  if (document.body.classList.contains("nav-open") || navOpenRaf !== null) {
+    closeNavigation(isKeyboard);
   } else {
-    openNavigation();
+    openNavigation(isKeyboard);
   }
 };
 
