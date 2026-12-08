@@ -249,8 +249,8 @@ const projects = [
     artClass: "project-art--three",
     background: "#DED5C8",
     accent: "#564ADE",
-    image: "/assets/cityscape-mockup-new.webp",
-    laptopImage: "/assets/laptop mockups/cityscape mockup.webp",
+    image: "/assets/cityscape-mockup.webp",
+    laptopImage: "/assets/laptop mockups/cityscape-laptop.webp",
     summary:
       "A premium apartment rental platform designed for booking fully equipped stays with stunning interiors and 24/7 guest support in New York City. The platform features an intuitive apartment selection layout, fluid transition effects, interactive maps of NYC neighborhoods, and a streamlined booking checkout flow.",
     tech: ["React.js", "Vite", "GSAP Animations", "Tailwind CSS", "Framer Motion"],
@@ -1499,9 +1499,12 @@ const runRouteTransition = (label, isLight = false) => {
   gsap.killTweensOf([labelNode]);
   gsap.set(labelNode, { yPercent: 28, autoAlpha: 0 });
 
-  const isMobile = window.innerWidth <= 780;
-  const maxCurve = isMobile ? 15 : 28;
-  const transitionVal = { y: 104, curve: 0 };
+  const isMobileOrTouch = window.innerWidth <= 780 || window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+  const isSafari = document.documentElement.classList.contains("is-safari");
+  const isTallViewport = isMobileOrTouch || isSafari;
+  const maxCurve = isMobileOrTouch ? 14 : 26;
+  const startY = isTallViewport ? 95 : 100;
+  const transitionVal = { y: startY, curve: 0 };
   const updatePath = () => {
     const ySides = transitionVal.y;
     const yCenter = ySides - transitionVal.curve;
@@ -1521,10 +1524,10 @@ const runRouteTransition = (label, isLight = false) => {
     });
     activeRouteTimeline = tl;
 
-    // Mixed slow -> fast -> slow sweep (power4.inOut) with liquid top arch
+    // Mixed slow -> fast -> slow sweep (power4.inOut) with balanced liquid top arch
     tl.to(transitionVal, { y: -4, duration: 0.92, ease: "power4.inOut" }, 0)
-      .to(transitionVal, { curve: maxCurve, duration: 0.42, ease: "power2.out" }, 0)
-      .to(transitionVal, { curve: 0, duration: 0.5, ease: "power3.inOut" }, 0.42)
+      .to(transitionVal, { curve: maxCurve, duration: 0.44, ease: "power2.inOut" }, 0.02)
+      .to(transitionVal, { curve: 0, duration: 0.46, ease: "power2.inOut" }, 0.46)
       .to(labelNode, { yPercent: 0, autoAlpha: 1, duration: 0.4, ease: "power3.out" }, 0.5);
   });
 };
@@ -1564,8 +1567,8 @@ const playRouteTransitionExit = (isLight = false) => {
   labelNode.textContent = getPathLabel(window.location.pathname);
   gsap.set(labelNode, { yPercent: 0, autoAlpha: 1 });
 
-  const isMobile = window.innerWidth <= 780;
-  const maxCurve = isMobile ? 15 : 28;
+  const isMobileOrTouch = window.innerWidth <= 780 || window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+  const maxCurve = isMobileOrTouch ? 14 : 26;
   const transitionVal = { y: 104, curve: 0 };
   const updateExitPath = () => {
     const ySides = transitionVal.y;
@@ -1593,8 +1596,8 @@ const playRouteTransitionExit = (isLight = false) => {
 
     tl.to(labelNode, { yPercent: -60, autoAlpha: 0, duration: 0.36, ease: "power3.in" }, 0)
       .to(transitionVal, { y: -4, duration: 0.96, ease: "power4.inOut" }, 0.08)
-      .to(transitionVal, { curve: maxCurve, duration: 0.42, ease: "power2.out" }, 0.08)
-      .to(transitionVal, { curve: 0, duration: 0.54, ease: "power3.inOut" }, 0.5)
+      .to(transitionVal, { curve: maxCurve, duration: 0.44, ease: "power2.inOut" }, 0.08)
+      .to(transitionVal, { curve: 0, duration: 0.52, ease: "power2.inOut" }, 0.52)
       .call(() => {
         isRouteTransitioning = false;
       }, [], 0.84);
