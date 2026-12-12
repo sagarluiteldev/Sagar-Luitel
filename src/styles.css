@@ -1237,7 +1237,7 @@ body.nav-open .drawer__primary li:nth-child(4) {
   border-radius: 0.28em;
   overflow: hidden;
   vertical-align: middle;
-  background: #e5e6e9;
+  background: #212025;
   transform: rotate(-3deg);
   box-shadow: 0 10px 26px rgba(20, 21, 23, 0.14);
   transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
@@ -3679,6 +3679,7 @@ html:not(.app-ready) .hero__location {
 
 .media-card {
   aspect-ratio: 4 / 3;
+  background: #ffffff;
 }
 
 .media-card--terminal {
