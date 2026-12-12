@@ -21,6 +21,7 @@ const projects = [
     slug: "rhinoxlabs",
     title: "RhinoxLabs",
     service: "Digital Design & Brand Studio",
+    tagline: "Full stack platform for a digital design studio.",
     role: "Full Stack & Interactive Motion",
     credits: "Code and design: Sagar Luitel",
 
@@ -29,21 +30,17 @@ const projects = [
     artClass: "project-art--four",
     background: "#E3C4BC",
     accent: "#FF4F22",
-    image: "/assets/rhinoxlabs-mockup.webp",
-    laptopImage: "/assets/laptop mockups/rhinoxlabs-display.webp",
-    summary:
-      "A bold, editorial digital studio platform built for RhinoxLabs, a Kathmandu-based design partner crafting sharper digital brands and websites. The site pairs expressive display typography with inline visual pills, a dark showcase gallery of client case studies, and seamless service and blog navigation.",
-    tech: ["React.js", "Tailwind CSS", "GSAP Animations", "Node.js", "Vite"],
-    challenge:
-      "Delivering a high-contrast editorial hero with embedded media pills, multi-card portfolio grids, and kinetic page transitions without sacrificing load speed or causing layout shifts across desktop and mobile viewports.",
-    solution:
-      "I engineered a responsive React and Vite architecture styled with Tailwind CSS, paired with hardware-accelerated GSAP timelines and a Node.js backend layer. Media assets are pre-sized and decoded asynchronously to maintain crisp typography, smooth scrolling, and instant route transitions across all devices.",
+    image: "/work%20images/RhinoxLabs_Combined_Mockup.png",
+    video: "/work%20videos/RhinoxLabs_For_Website.mp4",
+    overview:
+      "RhinoxLabs is a website for a digital design studio that helps brands build a sharper online presence. I designed and built the entire experience from the ground up, pairing bold headlines and subtle interactive visuals with a showcase gallery, smooth scrolling, and clear service and case study pages.",
   },
   {
     slug: "bakeri",
     title: "Bakeri",
     service: "Artisan Bakery & Ordering Experience",
-    role: "Next.js & Interactive UI Design",
+    tagline: "Online storefront crafted for an artisan bakery.",
+    role: "Frontend & Interactive UI Design",
     credits: "Code and design: Sagar Luitel",
 
     year: "2026",
@@ -51,21 +48,17 @@ const projects = [
     artClass: "project-art--four",
     background: "#F5EFE6",
     accent: "#F472B6",
-    image: "/assets/bakeri-mockup.webp",
-    laptopImage: "/assets/laptop mockups/bakeri-laptop.webp",
-    summary:
-      "A playful, tactile web platform for Bakeri — an artisan bakery serving bold flavors, sweet pastries, and craft drinks made fresh every day. Built around expressive display typography, floating pastry visuals, angled ribbon marquees, and a streamlined ordering journey.",
-    tech: ["Next.js", "React.js", "Tailwind CSS", "GSAP Animations"],
-    challenge:
-      "Combining layered hero artwork, angled scrolling ribbons, custom sticker badges, and high-resolution food photography without slowing down initial paint or causing layout shifts on mobile screens.",
-    solution:
-      "I built the storefront with Next.js and Tailwind CSS, pairing responsive image optimization and preloaded typography with GPU-accelerated GSAP animations so interactive badges, ribbons, and order flows stay smooth across desktop and mobile.",
+    image: "/work%20images/Bakeri_Combined_Mockup.png",
+    video: "/work%20videos/Bakeri_For_Website.mp4",
+    overview:
+      "Bakeri is an online storefront for an artisan bakery serving fresh pastries, sweet treats, and craft drinks made daily. I designed the playful visual layout with expressive typography, floating pastry details, and moving ribbons, and built a fast, easy-to-follow ordering journey across both phones and desktops.",
   },
   {
     slug: "casa",
     title: "Casa",
     service: "Swiss Bespoke Travel House",
-    role: "Frontend Engineering & Interactive Motion",
+    tagline: "Full stack platform for a Swiss travel house.",
+    role: "Full Stack & Interactive Motion",
     credits: "Code and design: Sagar Luitel",
 
     year: "2026",
@@ -73,21 +66,17 @@ const projects = [
     artClass: "project-art--one",
     background: "#EDF5FC",
     accent: "#2176FF",
-    image: "/assets/casa-mockup.webp",
-    laptopImage: "/assets/laptop mockups/casa-laptop.webp",
-    summary:
-      "An unhurried, editorial web showcase for Casa — a Swiss private travel house based in Zürich and Zermatt crafting tailored journeys across Europe, Asia, Oceania, and the Americas. Pairs oversized Swiss grotesk typography and stacked destination photo cards with interactive trip planning, Three.js accents, and ambient sound control.",
-    tech: ["React.js", "Tailwind CSS", "GSAP Animations", "Lenis Scroll", "Three.js", "Vite"],
-    challenge:
-      "Delivering layered destination card stacks, full-bleed photography, smooth inertial scrolling, and Three.js visual effects together with ambient audio controls without triggering layout shifts or frame drops across desktop and mobile devices.",
-    solution:
-      "I engineered a Vite-powered React and Tailwind CSS build integrating Lenis smooth scrolling, GSAP ScrollTrigger timelines, and Three.js visuals cleanly onto GPU-composited layers with responsive imagery and instant route navigation.",
+    image: "/work%20images/Casa_Combined_Mockup.png",
+    video: "/work%20videos/Casa_For_Website.mp4",
+    overview:
+      "Casa is a website for a private Swiss travel house in Zürich and Zermatt that curates tailor-made journeys across Europe, Asia, Oceania, and the Americas. I designed and built the site to match their calm, unhurried pace, combining clean editorial layouts, stacked destination cards, gentle scroll motion, and simple trip-planning flows.",
   },
   {
     slug: "verdant",
     title: "Verdant",
     service: "Fine Dining & European Cuisine",
-    role: "Frontend Engineering & UI/UX Design",
+    tagline: "Warm dining website for a seasonal restaurant.",
+    role: "Frontend & UI/UX Design",
     credits: "Code and design: Sagar Luitel",
 
     year: "2026",
@@ -95,21 +84,17 @@ const projects = [
     artClass: "project-art--three",
     background: "#F3E8D8",
     accent: "#777850",
-    image: "/assets/verdant-mockup.webp",
-    laptopImage: "/assets/laptop mockups/verdant-laptop.webp",
-    summary:
-      "A warm, editorial restaurant website for Verdant celebrating seasonal European cuisine with refined serif display typography, organic gradient backdrops, seasonal menu exploration, and a streamlined table booking flow.",
-    tech: ["React.js", "GSAP ScrollTrigger", "Lenis Scroll", "CSS3", "Vite"],
-    challenge:
-      "Balancing delicate display typography, warm full-bleed atmospheric gradients, and multi-section dining storytelling with tactile scroll reveals while preserving fast initial load times and crisp legibility on every screen size.",
-    solution:
-      "I built a custom React and Vite application styled with modular CSS custom properties, pairing Lenis smooth scrolling with GPU-accelerated GSAP ScrollTrigger sequences so seasonal menu sections and reservation actions transition effortlessly.",
+    image: "/work%20images/Verdant_Combined_Mockup.png",
+    video: "/work%20videos/Verdant_For_Website.mp4",
+    overview:
+      "Verdant is a website for a fine dining restaurant celebrating seasonal European cuisine and warm hospitality. I designed the inviting visual style, pairing soft earth tones and refined typography with seasonal menu exploration and an effortless table reservation experience.",
   },
   {
     slug: "querencia",
     title: "Querencia",
     service: "Modern Mediterranean Dining",
-    role: "Frontend Engineering & UI/UX Design",
+    tagline: "Bilingual Mediterranean dining and booking site.",
+    role: "Frontend & UI/UX Design",
     credits: "Code and design: Sagar Luitel",
 
     year: "2026",
@@ -117,21 +102,17 @@ const projects = [
     artClass: "project-art--three",
     background: "#293A24",
     accent: "#293A24",
-    image: "/assets/querencia-mockup.webp",
-    laptopImage: "/assets/laptop mockups/querencia-laptop.webp",
-    summary:
-      "An atmospheric editorial dining website for Querencia, a modern Mediterranean restaurant in the heart of Barcelona. Featuring rich olive-green typography palettes, bilingual EN/ES localization, curated photography framing, and an integrated table reservation flow.",
-    tech: ["React.js", "Vite", "Tailwind CSS", "Framer Motion"],
-    challenge:
-      "Crafting a refined culinary brand experience with floating dish photography, bilingual EN/ES switching, and smooth motion transitions while preserving instant load times and clean typography across desktop and mobile viewports.",
-    solution:
-      "I built a fast React and Vite architecture paired with Framer Motion choreography and Tailwind CSS, optimizing photography pipelines and state-driven language transitions so table reservations and menu exploration feel effortless on every screen.",
+    image: "/work%20images/Querencia_Combined_Mockup.png",
+    video: "/work%20videos/Querencia_For_Website.mp4",
+    overview:
+      "Querencia is a restaurant website for a modern Mediterranean dining spot in the heart of Barcelona. I designed and built the warm olive-toned visual experience, complete with curated dish photography framing, English and Spanish language switching, and a straightforward table booking flow.",
   },
   {
     slug: "onyx-studio",
     title: "Onyx Architecture",
     service: "Architecture & Interiors Studio",
-    role: "Frontend Engineering & Motion",
+    tagline: "Editorial portfolio for an architecture studio.",
+    role: "Frontend & Interactive Motion",
     credits: "Code and design: Sagar Luitel",
 
     year: "2026",
@@ -139,21 +120,17 @@ const projects = [
     artClass: "project-art--five",
     background: "#E2E4E6",
     accent: "#1C1D20",
-    image: "/assets/onyx-studio-mockup.webp",
-    laptopImage: "/assets/laptop mockups/onyx-studio-laptop.webp",
-    summary:
-      "An editorial architecture and interiors studio website for Onyx Architecture, designed to showcase considered, enduring residential and spatial works from first sketch to final detail. Pairs crisp Swiss-inspired typography with parallax photography, crosshair framing, and kinetic roll-label interactions.",
-    tech: ["HTML5", "CSS3", "JavaScript", "GSAP Animations", "Vite"],
-    challenge:
-      "Achieving architectural poise with full-bleed coastal imagery, synchronized hero stagger reveals, and tactile scroll-driven transitions without sacrificing Lighthouse speed or responsiveness across desktop and mobile devices.",
-    solution:
-      "I built a lean, Vite-bundled multi-page architecture driven by custom modular JavaScript and GSAP animations. Preloader stages, parallax media wrappers, and crisp SVG architectural crosshair motifs run on GPU-composited transforms for fluid 60fps navigation.",
+    image: "/work%20images/Onyx_Combined_Mockup.png",
+    video: "/work%20videos/Onyx_For_Website.mp4",
+    overview:
+      "Onyx Architecture is a portfolio website for an architecture and interiors studio presenting residential and spatial projects from early sketches to finished spaces. I designed and built the clean editorial layout with crisp typography, full-bleed project photography, and smooth scrolling interactions across desktop and mobile.",
   },
   {
     slug: "soraya",
     title: "Soraya",
     service: "Private Luxury Villa Retreat",
-    role: "Frontend Engineering & UI/UX Design",
+    tagline: "Luxury villa retreat website in Uluwatu, Bali.",
+    role: "Frontend & UI/UX Design",
     credits: "Code and design: Sagar Luitel",
 
     year: "2026",
@@ -161,21 +138,17 @@ const projects = [
     artClass: "project-art--three",
     background: "#F4F2EE",
     accent: "#6B5F52",
-    image: "/assets/soraya-mockup.webp",
-    laptopImage: "/assets/laptop mockups/soraya-laptop.webp",
-    summary:
-      "A calm, architectural digital showcase for Soraya — a private luxury villa retreat in Uluwatu, Bali. Pairs split-screen architectural pool photography and geometric display typography with guest reviews, villa exploration sections, serene scroll transitions, and direct booking flows.",
-    tech: ["React.js", "CSS3", "GSAP Animations", "Lenis Scroll", "Framer Motion", "Vite"],
-    challenge:
-      "Capturing the quiet architectural balance of a Balinese retreat with full-height split photography, subtle diagonal backdrop geometry, and delicate display lettering while maintaining fluid inertial scrolling and responsive performance across every viewport.",
-    solution:
-      "I built a Vite-bundled React application pairing Lenis smooth scrolling, GSAP animations, and Framer Motion choreography on GPU-composited layers alongside modular CSS styling and instantaneous view transitions.",
+    image: "/work%20images/Soraya_Combined_Mockup.png",
+    video: "/work%20videos/Soraya_For_Website.mp4",
+    overview:
+      "Soraya is a showcase and booking website for a private luxury villa retreat in Uluwatu, Bali. I designed and built the split-screen layout with serene poolside imagery, clean geometric lettering, guest reviews, villa exploration sections, and a direct booking experience.",
   },
   {
     slug: "axon",
     title: "Axon",
     service: "Performance Marketing & Attribution Studio",
-    role: "Frontend Engineering & Interactive Motion",
+    tagline: "Performance marketing agency showcase website.",
+    role: "Frontend & Interactive Motion",
     credits: "Code and design: Sagar Luitel",
 
     year: "2026",
@@ -183,43 +156,34 @@ const projects = [
     artClass: "project-art--three",
     background: "#F3F0EA",
     accent: "#00CC99",
-    image: "/assets/axon-mockup.webp",
-    laptopImage: "/assets/laptop mockups/axon-laptop.webp",
-    summary:
-      "An interactive agency platform and attribution showcase for Axon — a performance marketing studio managing $340M+ in attributed revenue and 1,840+ active ad experiments across 35+ global markets. Pairs tactile cream-and-linen surfaces, live SVG growth telemetry paths, and interactive channel performance visualizations with case studies, five-step process reveals, and executive leadership views.",
-    tech: ["Next.js", "React.js", "Tailwind CSS", "GSAP ScrollTrigger", "Lenis Scroll", "Three.js"],
-    challenge:
-      "Combining kinetic SVG curve-drawing animations, Three.js interactive graphics, data-rich channel performance metrics, and multi-route navigation for case studies, services, leadership, and insights without sacrificing scroll fluidity or causing layout shifts on mobile screens.",
-    solution:
-      "I built the platform with Next.js, React, and Tailwind CSS, pairing Lenis smooth scrolling, GSAP ScrollTrigger timelines, and Three.js visuals on GPU-composited layers alongside optimized WebP assets so SVG telemetry curves and interactive sections run cleanly at 60fps across desktop and mobile.",
+    image: "/work%20images/Axon_Combined_Mockup.png",
+    video: "/work%20videos/Axon_For_Website.mp4",
+    overview:
+      "Axon is a website for a global marketing studio helping growing brands measure campaign performance and expand across markets. I designed and built the interactive experience, pairing tactile warm surfaces and live visual growth charts with case studies, a step-by-step process walkthrough, and leadership pages.",
   },
   {
     slug: "architrave",
     title: "Architrave",
     service: "Luxury Architectural Firm",
-    role: "Full Stack & Database Architecture",
+    tagline: "Luxury architecture portal for browsing residences.",
+    role: "Frontend & Interactive UI Design",
     credits: "Code and design: Sagar Luitel",
     year: "2026",
     liveUrl: "https://architrave.vercel.app/",
     artClass: "project-art--five",
     background: "#DED5C8",
     accent: "#2B2D42",
-    image: "/assets/architrave-mockup.webp",
-    laptopImage: "/assets/laptop mockups/architrave mockup.webp",
-    desktopImage: "/assets/desktop mockups/architrave desktop.webp",
-    summary:
-      "A high-performance, full-stack housing portal designed to balance complex architectural listings with a minimalist, high-conversion user interface. The platform blends heritage design with modern components, providing visitors with an elegant architectural journey.",
-    tech: ["React.js", "Vite", "Tailwind CSS", "GSAP Animations", "Node.js", "Express", "PostgreSQL"],
-    challenge:
-      "Integrating complex architectural blueprints, high-resolution interior photos, and extensive property listings without causing visual layout shifts or performance lag on mobile web browsers. Additionally, maintaining transaction integrity and security during real-time booking and inquiry flows.",
-    solution:
-      "I engineered a unified design system using Tailwind and GSAP that eliminated layout shifts and optimized image delivery with modern WebP pipelines. I designed a secure Node.js backend using Express and Zod validations, guaranteeing transaction safety and sanitizing booking queues.",
+    image: "/work%20images/Architrave_Combined_Mockup.png",
+    video: "/work%20videos/Architrave_For_Website.mp4",
+    overview:
+      "Architrave is an architecture and property portal created for browsing luxury residential listings with clarity and ease. I designed the minimalist visual system and built both the fast browsing interface and the reservation backend so visitors can explore properties and submit inquiries smoothly.",
   },
   {
     slug: "3d-museum-concept",
     title: "3D Art Gallery",
     service: "Virtual Physics Museum (In Dev)",
-    role: "Three.js & Audio Integration",
+    tagline: "Full stack 3D virtual museum and gallery space.",
+    role: "Full Stack 3D & Spatial Audio",
     credits: "Code and design: Sagar Luitel",
 
     year: "2026",
@@ -227,21 +191,17 @@ const projects = [
     artClass: "project-art--two",
     background: "#DED5C8",
     accent: "#2B2D42",
-    image: "/assets/3d-art-gallery-mockup.webp",
-    laptopImage: "/assets/laptop mockups/3d-art-gallery-laptop.webp",
-    summary:
-      "A virtual physics museum concept designed to preserve and exhibit artifacts in an interactive, web-based environment. The platform allows users to walk through an online gallery, interact with exhibits, trigger physical reactions, and experience spatial audio elements that mimic physical gallery acoustics.",
-    tech: ["Three.js", "Cannon.js Physics", "Web Audio API", "WebGL", "Sass"],
-    challenge:
-      "Aligning 3D physics collisions with realistic spatial audio was the core obstacle. Standard browser audio feels flat and fails to capture distance and angle relative to the listener. In addition, running real-time physics simulations alongside heavy 3D mesh render loops threatened performance, dropping frames during complex object interactions.",
-    solution:
-      "I integrated Three.js with the Cannon.js rigid-body physics engine, optimizing bounding volume hierarchies to keep physics calculations lightweight. I bound collision impact vectors to dynamic Web Audio API panner nodes, adjusting frequency sweeps and panning relative to the listener's virtual ears, creating an immersive, physically authentic gallery environment.",
+    image: "/work%20images/3D_Art_Gallery_Combined_Mockup.png",
+    video: "/work%20videos/3D_Art_Gallery_For_Website.mp4",
+    overview:
+      "3D Art Gallery is an interactive virtual museum where visitors can walk through exhibition rooms right in their browser. I built the 3D gallery space with realistic physics reactions and spatial sound that changes with your position and distance, turning online art exploration into a hands-on experience.",
   },
   {
     slug: "cityscape",
     title: "CityScape",
     service: "Apartment Rentals",
-    role: "Full Stack Development & UI Design",
+    tagline: "New York City curated apartment rental platform.",
+    role: "Frontend Engineering & UI Design",
     credits: "Code and design: Sagar Luitel",
 
     year: "2026",
@@ -249,109 +209,34 @@ const projects = [
     artClass: "project-art--three",
     background: "#DED5C8",
     accent: "#564ADE",
-    image: "/assets/cityscape-mockup.webp",
-    laptopImage: "/assets/laptop mockups/cityscape-laptop.webp",
-    summary:
-      "A premium apartment rental platform designed for booking fully equipped stays with stunning interiors and 24/7 guest support in New York City. The platform features an intuitive apartment selection layout, fluid transition effects, interactive maps of NYC neighborhoods, and a streamlined booking checkout flow.",
-    tech: ["React.js", "Vite", "GSAP Animations", "Tailwind CSS", "Framer Motion"],
-    challenge:
-      "Implementing smooth page transitions and filtering across hundreds of active listings while maintaining a fast, layout-shift-free interface. Standard client-side routing caused noticeable lag when reloading heavy gallery layouts with multiple high-res interior photos.",
-    solution:
-      "I optimized the image assets using responsive image sets and progressive loading. I developed a client-side state caching layer to keep listings in memory and used GSAP to coordinate layout animations during filters, resulting in immediate filtering transitions.",
+    image: "/work%20images/Cityscape_Combined_Mockup.png",
+    video: "/work%20videos/Cityscape_For_Website.mp4",
+    overview:
+      "CityScape is an apartment rental website built for finding and booking furnished stays with curated interiors across New York City. I designed the clean browsing experience and built interactive neighborhood exploration, quick listing filters, and a smooth checkout flow from search to reservation.",
   },
   {
     slug: "estate",
     title: "Estate",
     service: "Property Investment Platform",
-    role: "Frontend Engineering & UI/UX Design",
+    tagline: "Luxury real estate investment web platform.",
+    role: "Frontend & UI/UX Design",
     credits: "Code and design: Sagar Luitel",
     year: "2026",
     liveUrl: "https://estateinv.vercel.app/",
     artClass: "project-art--one",
     background: "#DCE8F5",
     accent: "#0284C7",
-    image: "/assets/estate-mockup.webp",
-    laptopImage: "/assets/laptop mockups/estate-laptop.webp",
-    desktopImage: "/assets/desktop mockups/estate-desktop.webp",
-    summary:
-      "A modern, high-conversion web platform engineered for high-growth property investments and luxury architectural showcases. Designed to deliver an engaging investor journey, the site features interactive ROI calculators, real-time occupancy metrics, dynamic investor portfolios, and fluid narrative scrollytelling.",
-    tech: ["Tailwind CSS", "GSAP ScrollTrigger", "Lenis Scroll", "HTML5/CSS3", "JavaScript"],
-    challenge:
-      "Creating high-end architectural editorial experiences with layered scrollytelling timelines often introduces severe scroll friction and frame drops, particularly when mixing CSS glassmorphism cards, auto-playing media, and complex SVG metric rings. Mobile touch physics frequently suffered from jitter when native gesture listeners competed with smooth-scroll handlers.",
-    solution:
-      "I architected a decoupled rendering pipeline utilizing Lenis smooth scroll coupled directly with GSAP ScrollTrigger ticker updates for frame-locked 60fps scrolling. I built lightweight, hardware-accelerated SVG circular progress widgets for occupancy metrics and optimized glassmorphism backdrop filters with CSS layer containment. Viewport-triggered micro-interactions and progressive image loading ensured instant initial render times without compromising visual fidelity.",
-  },
-  {
-    slug: "hotel-management-dashboard",
-    title: "Hotel Management Dashboard",
-    service: "Hotel Operations & Property Management",
-    role: "Full Stack Architecture & UI/UX Design",
-    credits: "Code and design: Sagar Luitel",
-    year: "2026",
-    liveUrl: "https://hotel-management-grandhaven.vercel.app/",
-    artClass: "project-art--four",
-    background: "#D8E5DF",
-    accent: "#0D9488",
-    image: "/assets/hotel-management-mockup.webp",
-    laptopImage: "/assets/laptop mockups/hotel-management-laptop.webp",
-    desktopImage: "/assets/desktop mockups/hotel-management-desktop.webp",
-    summary:
-      "A comprehensive, enterprise-ready hotel management and operations dashboard built for hospitality properties to streamline daily operations. The system unifies real-time room readiness tracking, guest check-in/checkout workflows, dynamic occupancy analytics, interactive reservations calendars, cross-department communication channels (front desk, housekeeping, engineering), and shift scheduling into an intuitive, high-performance interface designed for desktop and mobile devices.",
-    tech: ["Next.js", "React", "PostgreSQL", "Prisma ORM", "Tailwind CSS", "WebSockets", "Chart.js"],
-    challenge:
-      "Hotels manage high-concurrency operations where room turnover status, check-in schedules, and guest requests fluctuate by the minute. Coordinating front-desk bookings with real-time housekeeping inspections via traditional relational queries introduced significant database contention and stale state issues. Additionally, rendering complex interactive timelines, Gantt shift schedules, and multi-series occupancy analytics charts caused noticeable UI frame drops on touch devices and front-desk workstations.",
-    solution:
-      "I engineered a robust full-stack architecture leveraging PostgreSQL with Prisma ORM for relational consistency and optimized indexing on reservation timelines. I implemented a WebSocket-powered pub/sub synchronization layer to broadcast instant room readiness updates between housekeeping staff on mobile and front-desk staff on desktop. To ensure buttery-smooth UI performance, I built responsive component systems with Tailwind CSS, memoized analytical chart renders with Chart.js, and implemented optimistic UI updates for instantaneous booking and shift reassignments.",
-  },
-  {
-    slug: "project-peak",
-    title: "Project Peak",
-    service: "Travel Booking Platform",
-    role: "React & Animation Architecture",
-    credits: "Code and design: Sagar Luitel",
-
-    year: "2025",
-    liveUrl: "https://projectpeak.vercel.app/",
-    artClass: "project-art--two",
-    background: "#DED5C8",
-    accent: "#FF930F",
-    image: "/assets/project-peak-mockup-new.webp",
-    laptopImage: "/assets/laptop mockups/project-peak-laptop.webp",
-    summary:
-      "A luxury adventure travel booking platform offering bespoke trekking itineraries across the Himalayas. The application features interactive geographic maps showing elevations, path routes, weather statistics, and dynamic booking forms. The interface is optimized to make exploring high-altitude routes visual, inspiring, and straightforward.",
-    tech: ["React.js", "Mapbox GL JS", "Framer Motion", "Tailwind CSS", "REST APIs"],
-    challenge:
-      "Integrating geographic maps (Mapbox GL JS) into a fast React booking flow caused severe memory leaks. As users switched between categories or opened detail panels, map canvases failed to garbage collect, eventually crashing the browser tab. Additionally, querying mountain weather APIs for multiple checkpoints during route switches added significant network delays.",
-    solution:
-      "I architected an asynchronous React wrapper around Mapbox GL JS, utilizing React's cleanup hooks to explicitly release WebGL contexts and canvas elements upon component unmounting. I built a local caching and state synchronization middleware using Redux, caching route details and weather coordinates. This eliminated redundant API requests and ensured seamless route switches without loading delays.",
-  },
-  {
-    slug: "dobby-haircare",
-    title: "Dobby Haircare",
-    service: "Luxury E-Commerce Platform",
-    role: "React, GSAP & E-Commerce",
-    credits: "Code and design: Sagar Luitel",
-
-    year: "2026",
-    liveUrl: "https://dobby-indol.vercel.app/",
-    artClass: "project-art--three",
-    background: "#C8DBD0",
-    accent: "#0F7BFF",
-    image: "/assets/dobby-mockup.webp",
-    laptopImage: "/assets/laptop mockups/The_website_in_the_second_202605252344 (3).webp",
-    summary:
-      "A headless e-commerce application developed for a luxury haircare brand. The project combines a modern frontend experience with a secure Shopify Storefront backend. It features custom-designed product filters, dynamic cart updates, and interactive storytelling layouts that make buying premium products feel tactile and quick.",
-    tech: ["React.js", "Shopify API", "GSAP Animations", "Tailwind CSS", "Redux Toolkit"],
-    challenge:
-      "Traditional e-commerce platforms struggle with page transitions and layout shifts when fetching products. Users expect a luxury site to feel instantaneous, but API fetch cycles for product descriptions, price variants, and inventory updates created noticeable visual jumps and loading spinners that disrupted the purchasing funnel.",
-    solution:
-      "I built the site as a headless React app utilizing the Shopify Storefront API. I implemented a local state management layer with Redux Toolkit to cache catalog metadata on initial load. I crafted custom GSAP page transitions that run asynchronously during route changes, pre-fetching the destination page's product details so the screen switches instantly without loading indicators.",
+    image: "/work%20images/Estate_Combined_Mockup.png",
+    video: "/work%20videos/Estate_For_Website.mp4",
+    overview:
+      "Estate is an online platform for a property investment company showcasing high-growth real estate developments and opportunities. I designed and built the interactive experience featuring return calculators, live occupancy metrics, investor portfolios, and smooth scroll storytelling on every screen.",
   },
   {
     slug: "viatour",
     title: "Viatour",
     service: "Travel Booking Platform",
-    role: "Full Stack & Database Architecture",
+    tagline: "Global tour discovery and travel booking website.",
+    role: "Frontend Engineering & Booking UI",
     credits: "Code and design: Sagar Luitel",
 
     year: "2026",
@@ -359,43 +244,17 @@ const projects = [
     artClass: "project-art--one",
     background: "#C9D5F5",
     accent: "#0F7BFF",
-    image: "/assets/viatour-mockup-new.webp",
-    laptopImage: "/assets/laptop mockups/viatour mockup.webp",
-    summary:
-      "An interactive, full-stack travel booking application that allows users to discover, compare, and book tailored tour packages worldwide. The system features a responsive search engine with date and destination filters, a secure payment gateway integration, and a dedicated admin console to track reservations and customer reviews.",
-    tech: ["Next.js", "Node.js", "PostgreSQL", "Prisma", "Tailwind CSS", "Stripe API"],
-    challenge:
-      "Handling high-concurrency booking requests during holiday seasons without double-booking rooms or tour guides. Heavy read-write transactions on tour slots led to database locks and slow response times.",
-    solution:
-      "I designed a slot reservation system using transaction blocks in PostgreSQL with database-level row locks. I offloaded temporary seat reservations to an in-memory database with automatic TTL (time-to-live) expiration, ensuring slots were held for only 10 minutes during checkout.",
-  },
-  {
-    slug: "little-paws",
-    title: "Little Paws",
-    service: "Pet Grooming & Veterinary Clinic",
-    role: "Front End & UI Design Architecture",
-    credits: "Code and design: Sagar Luitel",
-
-    year: "2026",
-    liveUrl: "https://littlepawss.vercel.app/",
-    artClass: "project-art--five",
-    background: "#D8D9F9",
-    accent: "#F0B634",
-    image: "/assets/little-paws-mockup.webp",
-    laptopImage: "/assets/laptop mockups/little-paws-laptop.webp",
-    summary:
-      "A modern, playful, and high-conversion web platform designed for Little Paws, a premier pet grooming studio and veterinary wellness clinic. Combining pastel color palettes, friendly typography, and intuitive appointment booking flows, the site creates an inviting digital haven for pet owners. Built with React and Vite, the platform balances vibrant aesthetic branding with high performance, fast page transitions, and structured service showcases.",
-    tech: ["React.js", "Vite", "GSAP Animations", "Lucide Icons", "CSS3 / Custom Modules"],
-    challenge:
-      "Balancing a playful visual aesthetic (organic cloud geometries, pastel gradients, bold typography) with high performance and accessibility across all screen sizes. Traditional animated vector elements often lead to layout shifts and performance degradation during responsive viewport recalculations and booking modal interactions.",
-    solution:
-      "I engineered a modular React component architecture using Vite for rapid bundling. I implemented hardware-accelerated GSAP ScrollTrigger timelines for fluid scrollytelling and micro-interactions while isolating cloud shapes and pet visual assets with CSS layer isolation (isolation: isolate). This ensured zero layout shifts, optimized paint cycles, and locked 60fps scrolling on both mobile and desktop browsers.",
+    image: "/work%20images/Viatour_Combined_Mockup.png",
+    video: "/work%20videos/Viatour_For_Website.mp4",
+    overview:
+      "Viatour is a complete travel booking platform where visitors can search, compare, and reserve curated tour packages worldwide. I designed the clean booking journey and built both the search-and-filter frontend and the backend reservation, payment, and admin tracking system.",
   },
   {
     slug: "fusion-cocktails",
     title: "Fusion Cocktails",
     service: "Cocktail Bar & Lounge",
-    role: "Frontend Engineering & UI/UX Design",
+    tagline: "Cocktail bar lounge website and booking flow.",
+    role: "Frontend & UI/UX Design",
     credits: "Code and design: Sagar Luitel",
 
     year: "2026",
@@ -403,15 +262,10 @@ const projects = [
     artClass: "project-art--three",
     background: "#A7D7D2",
     accent: "#5CB8B2",
-    image: "/assets/fusion-cocktails-mockup.webp",
-    laptopImage: "/assets/laptop mockups/fusion-cocktails-laptop.webp",
-    summary:
-      "An editorial cocktail bar and lounge website for Fusion Cocktails showcasing signature drinks, small plates, happy hour highlights, live nights, and online table reservations. Pairs bold condensed display typography with pastel seafoam splits, overhead drink photography, and interactive cocktail switchers.",
-    tech: ["JavaScript", "GSAP Animations", "Lenis Scroll", "Three.js", "CSS3", "Vite"],
-    challenge:
-      "Balancing full-bleed high-contrast typography, split-screen editorial layouts, and multi-drink interactive previews with smooth scrolling and responsive performance across desktop and mobile viewports.",
-    solution:
-      "I engineered a responsive front-end build powered by Vite, Lenis smooth scroll, and GSAP ScrollTrigger timelines, structuring signature drink panels, interactive navigation pills, and booking calls-to-action with GPU-composited transitions for crisp 60fps interactions.",
+    image: "/work%20images/Fusion_Cocktails_Combined_Mockup.png",
+    video: "/work%20videos/Fusion_Cocktails_For_Website.mp4",
+    overview:
+      "Fusion Cocktails is a website for a modern cocktail bar and lounge highlighting signature drinks, small plates, happy hours, and live nights. I designed and built the split-screen showcase with bold lettering, interactive drink previews, and an easy online table booking flow.",
   },
 ];
 
@@ -511,12 +365,9 @@ const renderTopNav = (active = "home", tone = "dark") => `
 
 const renderArt = (project, extraClass = "") => {
   if (project.image) {
-    const isCaseHero = extraClass.includes("case-hero-art");
-    const imgH = isCaseHero ? 764 : 1024;
-    const priorityAttrs = isCaseHero ? `loading="eager" fetchpriority="high"` : `loading="lazy"`;
     return `
       <div class="project-art ${extraClass}" style="--project-accent: ${project.accent}; padding: 0; background: none; isolation: isolate;">
-        <img src="${project.image}" alt="${project.title}" width="1024" height="${imgH}" ${priorityAttrs} decoding="async" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; border-radius: inherit;" />
+        <img src="${project.image}" alt="${project.title}" width="2400" height="2400" loading="lazy" decoding="async" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; border-radius: inherit;" />
       </div>
     `;
   }
@@ -527,153 +378,14 @@ const renderArt = (project, extraClass = "") => {
   `;
 };
 
-const renderTechIcon = (name) => {
-  const norm = name.toLowerCase().trim();
-  let iconHtml = "";
-
-  if (norm.includes("gsap") || norm.includes("greensock")) {
-    iconHtml = `<svg viewBox="0 0 100 30" style="width: auto; height: 2.3rem;">
-      <circle cx="15" cy="15" r="12" fill="#88ce02" />
-      <path d="M10 15c2-3 5-3 7 0s5 3 7 0" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linecap="round" />
-      <circle cx="15" cy="15" r="2.5" fill="#ffffff" />
-      <text x="34" y="22" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="19" fill="#88ce02" letter-spacing="-0.5">GSAP</text>
-    </svg>`;
-  } else if (norm.includes("framer") || norm.includes("motion")) {
-    iconHtml = `<svg viewBox="0 0 24 24" style="width: 2.3rem; height: 2.3rem;">
-      <defs>
-        <linearGradient id="framerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#00C1FF" />
-          <stop offset="50%" stop-color="#7B00FF" />
-          <stop offset="100%" stop-color="#FF007F" />
-        </linearGradient>
-      </defs>
-      <path d="M12 0L24 12H12L12 24L0 12H12Z" fill="url(#framerGrad)" />
-    </svg>`;
-  } else if (norm.includes("shopify")) {
-    iconHtml = `<svg viewBox="0 0 24 24" style="width: 2.3rem; height: 2.3rem;">
-      <path d="M19.5 6h-3.25V5c0-2.2-1.8-4-4-4s-4 1.8-4 4v1H5c-1.1 0-2 .9-2 2l-1.5 13c0 1.1.9 2 2 2h17c1.1 0 2-.9 2-2l-1.5-13c0-1.1-.9-2-2-2z" fill="#96bf48" />
-      <path d="M10.25 5c0-1.1.9-2 2-2s2 .9 2 2v1h-4V5z" fill="#5e8e3e" />
-      <path d="M12.5 9c-0.8 0-1.5.4-1.5 1.2s.6.9 1.5 1.1c1.2.3 2.1.8 2.1 2.2c0 1.4-1.1 2-2.3 2c-1.3 0-2.2-.6-2.5-1.5h1.6c.2.4.6.6 1 .6c0.6 0 1-.3 1-.8s-.4-.7-1.3-1c-1.3-.4-2.3-.9-2.3-2.3c0-1.3 1.1-2 2.1-2c1.1 0 2 .5 2.2 1.4h-1.6c-.1-.5-.5-.7-.8-.7z" fill="#ffffff" />
-    </svg>`;
-  } else if (norm.includes("ethereum") || norm.includes("blockchain")) {
-    iconHtml = `<svg viewBox="0 0 784 1277" style="width: 2.3rem; height: 2.3rem;">
-      <polygon points="392,0 383.5,29 383.5,873 392,881 784,650" fill="#343434" />
-      <polygon points="392,0 0,650 392,881 392,473" fill="#8C8C8C" />
-      <polygon points="392,956 387,962 387,1272 392,1277 784,726" fill="#3C3C3C" />
-      <polygon points="392,1277 392,956 0,726" fill="#8C8C8C" />
-      <polygon points="392,881 784,650 392,473" fill="#141414" />
-      <polygon points="0,650 392,881 392,473" fill="#393939" />
-    </svg>`;
-  } else if (norm.includes("weather") || norm.includes("openweathermap")) {
-    iconHtml = `<svg viewBox="0 0 24 24" style="width: 2.3rem; height: 2.3rem;">
-      <circle cx="15" cy="9" r="4.5" fill="#fdb813" />
-      <path d="M15 3.5v1M15 13.5v1M9.5 9h1M19.5 9h1M11.1 5.1l.7.7M18.2 12.2l.7.7M11.1 12.9l.7-.7M18.2 5.8l.7-.7" stroke="#fdb813" stroke-width="1.2" stroke-linecap="round" />
-      <path d="M17.5 17a3.5 3.5 0 0 0 0-7 3.5 3.5 0 0 0-2.9-1.6A4.5 4.5 0 0 0 7 12a3.5 3.5 0 0 0 .5 6.9H17.5z" fill="#4fa3e3" opacity="0.85" />
-      <path d="M15.5 18a2.5 2.5 0 0 0 0-5 2.5 2.5 0 0 0-2.1-1.1A3.5 3.5 0 0 0 8 14.5a2.5 2.5 0 0 0 .4 4.9h7.1z" fill="#ffffff" />
-    </svg>`;
-  } else if (norm.includes("webgl") || norm.includes("glsl")) {
-    iconHtml = `<svg viewBox="0 0 24 24" aria-hidden="true" style="width: 2.3rem; height: 2.3rem;">
-      <path d="M12 2L2 7l10 5 10-5L12 2z" fill="#990000" opacity="0.8" />
-      <path d="M2 7l10 5v10l-10-5V7z" fill="#cc0000" opacity="0.9" />
-      <path d="M12 12l10-5v10l-10 5V12z" fill="#ff3333" />
-      <path d="M12 2L2 7l10 5 10-5L12 2zM2 7l10 5v10l-10-5V7zM12 12l10-5v10l-10 5V12z" stroke="#ffffff" stroke-width="0.8" fill="none" />
-    </svg>`;
-  } else if (norm.includes("audio")) {
-    iconHtml = `<svg viewBox="0 0 24 24" aria-hidden="true" style="width: 2.3rem; height: 2.3rem;">
-      <path d="M4 9v6h4l5 4V5L8 9H4z" fill="#1c1d20" />
-      <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" stroke="#0F7BFF" stroke-width="2" stroke-linecap="round" fill="none" />
-    </svg>`;
-  } else if (norm.includes("cannon")) {
-    iconHtml = `<svg viewBox="0 0 24 24" aria-hidden="true" style="width: 2.3rem; height: 2.3rem;">
-      <circle cx="12" cy="12" r="9" fill="none" stroke="#1c1d20" stroke-width="1.8" stroke-dasharray="3 2" />
-      <circle cx="12" cy="12" r="4.5" fill="#FF4F22" />
-      <circle cx="18" cy="6" r="2" fill="#1c1d20" />
-    </svg>`;
-  } else if (norm.includes("locomotive") || norm.includes("lenis")) {
-    iconHtml = `<svg viewBox="0 0 24 24" aria-hidden="true" style="width: 2.3rem; height: 2.3rem;">
-      <rect x="3" y="4" width="18" height="16" rx="4" fill="none" stroke="#1c1d20" stroke-width="1.8" />
-      <path d="M12 8v8M8.5 12.5L12 16l3.5-3.5" stroke="#FF4F22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-    </svg>`;
-  } else {
-    let url = "";
-    if (norm.includes("react")) {
-      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg";
-    } else if (norm.includes("next")) {
-      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nextjs/nextjs-original.svg";
-    } else if (norm.includes("three")) {
-      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/threejs/threejs-original.svg";
-    } else if (norm.includes("node")) {
-      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nodejs/nodejs-original.svg";
-    } else if (norm.includes("express")) {
-      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/express/express-original.svg";
-    } else if (norm.includes("solidity")) {
-      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/solidity/solidity-original.svg";
-    } else if (norm.includes("postgres")) {
-      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg";
-    } else if (norm.includes("prisma")) {
-      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/prisma/prisma-original.svg";
-    } else if (norm.includes("websocket") || norm.includes("socket.io")) {
-      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/socketio/socketio-original.svg";
-    } else if (norm.includes("vue")) {
-      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vuejs/vuejs-original.svg";
-    } else if (norm.includes("nuxt")) {
-      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nuxtjs/nuxtjs-original.svg";
-    } else if (norm.includes("tailwind")) {
-      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/tailwindcss/tailwindcss-original.svg";
-    } else if (norm.includes("sass")) {
-      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/sass/sass-original.svg";
-    } else if (norm.includes("vite")) {
-      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vite/vite-original.svg";
-    } else if (norm.includes("redux")) {
-      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/redux/redux-original.svg";
-    } else if (norm.includes("css") || norm.includes("grid")) {
-      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg";
-    } else if (norm.includes("javascript") || norm.includes("js")) {
-      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg";
-    } else if (norm.includes("html")) {
-      url = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg";
-    } else if (norm.includes("stripe")) {
-      url = "https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/stripe.svg";
-    } else if (norm.includes("contentful")) {
-      url = "https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/contentful.svg";
-    } else if (norm.includes("mapbox")) {
-      url = "https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/mapbox.svg";
-    } else if (norm.includes("leaflet")) {
-      url = "https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/leaflet.svg";
-    } else if (norm.includes("chart")) {
-      url = "https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/chartdotjs.svg";
-    } else if (norm.includes("web3")) {
-      url = "https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/web3dotjs.svg";
-    } else if (norm.includes("opengl")) {
-      url = "https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/opengl.svg";
-    } else if (norm.includes("api") || norm.includes("rest")) {
-      url = "https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/postman.svg";
-    } else if (norm.includes("lucide")) {
-      url = "https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/lucide.svg";
-    }
-    iconHtml = url
-      ? `<img src="${url}" class="tech-icon-img" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />`
-      : `<svg viewBox="0 0 24 24" aria-hidden="true" style="width: 2.3rem; height: 2.3rem;" fill="none" stroke="#1c1d20" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7.82959L18.6965 9.35641C20.239 10.7447 21.0103 11.4389 21.0103 12.3296C21.0103 13.2203 20.239 13.9145 18.6965 15.3028L17 16.8296" /><path d="M13.9863 5L11.9995 12.4149L10.0127 19.8297" /><path d="M6.99956 7.82959L5.30309 9.35641C3.76054 10.7447 2.98926 11.4389 2.98926 12.3296C2.98926 13.2203 3.76054 13.9145 5.30309 15.3028L6.99956 16.8296" /></svg>`;
-  }
-
-  return `
-    <div class="tech-item-card">
-      <div class="tech-icon-wrapper" aria-hidden="true">
-        ${iconHtml}
-      </div>
-      <span class="tech-item-label">${name}</span>
-    </div>
-  `;
-};
-
 const renderCasePage = (project) => {
   const nextProject = getNextProject(project);
 
   document.body.classList.add("case-route");
   document.title = `${project.title} — Sagar Luitel | UI/UX Designer & Front End Developer Norway`;
-  setMetaContent('meta[name="description"]', `${project.title} — ${project.service}. Case study by Sagar Luitel, freelance UI/UX designer and front end developer in Molde, Norway. Built with ${project.tech.slice(0, 3).join(', ')}.`);
+  setMetaContent('meta[name="description"]', `${project.title} — ${project.service}. ${project.overview}`);
   setMetaContent('meta[property="og:title"]', `${project.title} — Sagar Luitel | UI/UX Designer & Front End Developer Norway`);
-  setMetaContent('meta[property="og:description"]', `${project.service}: ${project.summary.slice(0, 200)}`);
+  setMetaContent('meta[property="og:description"]', project.overview);
 
   document.querySelector("main")?.remove();
   document.body.insertAdjacentHTML(
@@ -687,30 +399,9 @@ const renderCasePage = (project) => {
           <header class="case-header">
             <div class="container container--medium">
               <h1>${project.title}</h1>
+              <p class="case-subtitle">${project.tagline}</p>
             </div>
           </header>
-
-          <section class="case-intro">
-            <div class="container container--medium">
-              <div class="case-intro__grid">
-                <div class="case-meta-col">
-                  <h5>Role / Services</h5>
-                  <span class="stripe reveal-stripe"></span>
-                  <p>${project.role}</p>
-                </div>
-                <div class="case-meta-col">
-                  <h5>Credits</h5>
-                  <span class="stripe reveal-stripe"></span>
-                  <p>${project.credits}</p>
-                </div>
-                <div class="case-meta-col">
-                  <h5>Year</h5>
-                  <span class="stripe reveal-stripe"></span>
-                  <p>${project.year}</p>
-                </div>
-              </div>
-            </div>
-          </section>
 
           <section class="case-intro-image">
             <div class="container container--medium">
@@ -723,8 +414,20 @@ const renderCasePage = (project) => {
                 </a>`
                     : ""
                 }
-                <div class="case-hero-card" data-scroll data-scroll-speed="-1">
-                  ${renderArt({ ...project, image: project.laptopImage || project.image }, "case-hero-art")}
+                <div class="case-hero-card">
+                  <video
+                    class="case-hero-video"
+                    src="${project.video}"
+                    autoplay
+                    loop
+                    muted
+                    playsinline
+                    preload="auto"
+                    width="2560"
+                    height="1600"
+                    disablepictureinpicture
+                    aria-label="${project.title} website showcase video"
+                  ></video>
                 </div>
               </div>
             </div>
@@ -733,37 +436,15 @@ const renderCasePage = (project) => {
 
         <section class="case-details-section section" style="background: var(--color-light);" data-scroll-section>
           <div class="container container--medium">
-            <div class="case-details-grid">
-              
-              <div class="case-details-block case-details-about fade-up">
-                <h3>About the Project</h3>
-                <p class="case-paragraph">${project.summary}</p>
+            <div class="case-overview">
+              <div class="case-overview__label fade-up">
+                <h5>About the work</h5>
+                <span class="stripe reveal-stripe"></span>
               </div>
-              
-              <div class="case-details-block case-details-challenge fade-up">
-                <h3>The Challenge</h3>
-                <p class="case-paragraph">${project.challenge}</p>
+              <div class="case-overview__body">
+                <p class="case-paragraph">${project.overview}</p>
               </div>
-              
-              <div class="case-details-block case-details-solution fade-up">
-                <h3>The Solution</h3>
-                <p class="case-paragraph">${project.solution}</p>
-              </div>
-              
-              <div class="case-details-block case-details-tech fade-up" style="--project-accent: ${project.accent}">
-                <h3>Technologies Used</h3>
-                <span class="stripe"></span>
-                <div class="tech-icons">
-                  ${project.tech.map((t) => renderTechIcon(t)).join("")}
-                </div>
-              </div>
-
             </div>
-            ${project.desktopImage ? `
-            <div class="case-showcase-wrap fade-up" style="margin-top: clamp(4rem, 8vw, 8rem); border-radius: clamp(1rem, 2vw, 2rem); overflow: hidden; box-shadow: 0 2rem 5rem rgba(0, 0, 0, 0.12);">
-              <img src="${project.desktopImage}" alt="${project.title} Desktop View" loading="lazy" decoding="async" style="width: 100%; height: auto; display: block;" />
-            </div>
-            ` : ""}
           </div>
         </section>
 
@@ -816,8 +497,9 @@ const renderCasePage = (project) => {
 };
 
 const FULLSTACK_SLUGS = [
-  "hotel-management-dashboard",
   "rhinoxlabs",
+  "casa",
+  "3d-museum-concept",
 ];
 
 const getProjectTags = (project) => {
@@ -1659,7 +1341,71 @@ const renderHomePage = () => {
   }
 };
 
+const disconnectCaseVideoObservers = () => {
+  if (Array.isArray(window.__caseVideoObservers)) {
+    window.__caseVideoObservers.forEach((obs) => obs.disconnect());
+  }
+  window.__caseVideoObservers = [];
+};
+
+const destroyCaseVideos = () => {
+  disconnectCaseVideoObservers();
+  document.querySelectorAll(".case-hero-video").forEach((video) => {
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+  });
+};
+
+const initCaseVideos = () => {
+  disconnectCaseVideoObservers();
+  document.querySelectorAll(".case-hero-video").forEach((video) => {
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+
+    const card = video.closest(".case-hero-card");
+    const syncAspect = () => {
+      if (card && video.videoWidth > 0 && video.videoHeight > 0) {
+        card.style.aspectRatio = `${video.videoWidth} / ${video.videoHeight}`;
+      }
+    };
+    if (video.readyState >= 1) {
+      syncAspect();
+    } else {
+      video.addEventListener("loadedmetadata", syncAspect, { once: true });
+    }
+
+    const tryPlay = () => {
+      const p = video.play();
+      if (p && typeof p.catch === "function") p.catch(() => {});
+    };
+    tryPlay();
+    if (video.readyState < 2) {
+      video.addEventListener("loadeddata", tryPlay, { once: true });
+    }
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              tryPlay();
+            } else {
+              video.pause();
+            }
+          });
+        },
+        { threshold: 0.05 }
+      );
+      observer.observe(video);
+      window.__caseVideoObservers.push(observer);
+    }
+  });
+};
+
 const destroySite = () => {
+  destroyCaseVideos();
   clearPageRefreshTimers();
   if (lenis) {
     lenis.scrollTo(0, { immediate: true });
@@ -1697,6 +1443,7 @@ const reinitSiteForNewPage = () => {
   setViewportHeight();
   updateLocalTime();
   initLazyMedia();
+  initCaseVideos();
   initSmoothScroll();
   if (lenis) {
     lenis.scrollTo(0, { immediate: true });
@@ -2565,7 +2312,7 @@ const initScrollAnimations = () => {
     }
   }
 
-  animateFromIfPresent(".route-header h1 span, .case-header h1, .contact-heading h1 span", {
+  animateFromIfPresent(".route-header h1 span, .case-header h1, .case-subtitle, .contact-heading h1 span", {
     y: 90,
     autoAlpha: 0,
     duration: 1,
@@ -2573,7 +2320,7 @@ const initScrollAnimations = () => {
     ease: "power4.out",
   });
 
-  animateFromIfPresent(".case-meta-col, .form-row, .contact-details, .about-copy, .single-about-image", {
+  animateFromIfPresent(".form-row, .contact-details, .about-copy, .single-about-image", {
     y: 60,
     autoAlpha: 0,
     duration: 0.85,
@@ -2673,43 +2420,6 @@ const initScrollAnimations = () => {
     });
   });
 
-  if (document.querySelector(".case-hero-card") && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    gsap.fromTo(
-      ".case-hero-card",
-      { scale: 0.94 },
-      {
-        scale: 1,
-        ease: "none",
-        scrollTrigger: {
-          trigger: ".case-intro-image",
-          start: "top 90%",
-          end: "top 22%",
-          scrub: 0.6,
-          invalidateOnRefresh: true,
-        },
-      }
-    );
-
-    if (document.querySelector(".case-hero-card .case-hero-art img")) {
-      gsap.fromTo(
-        ".case-hero-card .case-hero-art img",
-        { scale: 1.02, yPercent: -0.8 },
-        {
-          scale: 1.02,
-          yPercent: 0.8,
-          ease: "none",
-          scrollTrigger: {
-            trigger: ".case-intro-image",
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 0.6,
-            invalidateOnRefresh: true,
-          },
-        }
-      );
-    }
-  }
-
   if (document.querySelector(".single-about-image img")) {
     gsap.fromTo(
       ".single-about-image img",
@@ -2775,28 +2485,9 @@ const initScrollAnimations = () => {
     },
   });
 
-  // Project detail page paragraphs scrolly reveal (TextFluxUnveil effect)
+  // Single case overview paragraph scroll word-by-word font reveal across desktop & mobile
   const isMobile = window.innerWidth <= 780;
   gsap.utils.toArray(".case-paragraph").forEach((element) => {
-    if (isMobile) {
-      // Optimize for mobile: simple fade-in transition instead of heavy word-splitting & scrubbing
-      gsap.fromTo(element,
-        { opacity: 0.2, y: 15 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.8,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: element,
-            start: "top 92%",
-            toggleActions: "play none none none",
-          },
-        }
-      );
-      return;
-    }
-
     const text = element.textContent.trim();
     const words = text.split(/\s+/);
     element.innerHTML = words
@@ -2804,16 +2495,20 @@ const initScrollAnimations = () => {
       .join(" ");
 
     const wordSpans = element.querySelectorAll(".reveal-word");
+    if (prefersReducedMotion) {
+      gsap.set(wordSpans, { opacity: 1 });
+      return;
+    }
 
     gsap.to(wordSpans, {
       opacity: 1,
-      stagger: 0.03,
+      stagger: 0.035,
       ease: "none",
       scrollTrigger: {
         trigger: element,
-        start: "top 85%",
-        end: "top 45%",
-        scrub: 0.2,
+        start: isMobile ? "top 90%" : "top 86%",
+        end: isMobile ? "top 46%" : "top 42%",
+        scrub: 0.25,
       },
     });
   });
@@ -2888,6 +2583,7 @@ const initSite = () => {
   setViewportHeight();
   updateLocalTime();
   initLazyMedia();
+  initCaseVideos();
   initSmoothScroll();
   initNavigation();
   initSoundSystem();

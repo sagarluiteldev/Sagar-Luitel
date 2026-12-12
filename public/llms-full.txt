@@ -137,8 +137,8 @@ Core Web Vitals optimization, progressive image loading, asset compression, and 
 - Description: Playful, tactile bakery storefront featuring expressive display typography, floating pastry visuals, angled ribbon marquees, and streamlined ordering flows.
 
 ### 4. Casa
-- Type: Swiss Bespoke Travel House
-- Role: Frontend Engineering & Interactive Motion
+- Type: Full-Stack Swiss Bespoke Travel Platform
+- Role: Full Stack & Interactive Motion
 - Tech Stack: React.js, Tailwind CSS, GSAP Animations, Lenis Scroll, Three.js, Vite
 - Live URL: https://casa-ten-xi.vercel.app/
 - Description: Unhurried editorial showcase for a Swiss private travel house based in Zürich and Zermatt featuring Swiss grotesk typography, stacked destination cards, Three.js accents, and ambient sound control.
@@ -186,8 +186,8 @@ Core Web Vitals optimization, progressive image loading, asset compression, and 
 - Description: High-performance, full-stack housing portal designed to balance complex architectural listings with a minimalist, high-conversion user interface. Blends heritage design with modern components, secure Node.js Express backend with Zod validations, and PostgreSQL database.
 
 ### 11. 3D Art Gallery (In Development)
-- Type: Virtual Physics Museum
-- Role: Three.js & Audio Integration
+- Type: Full-Stack Virtual Physics Museum
+- Role: Full Stack 3D & Spatial Audio
 - Tech Stack: Three.js, Cannon.js Physics, Web Audio API, WebGL, Sass
 - Live URL: https://myartmuseum.vercel.app/
 - Description: Virtual physics museum with interactive exhibits, physics simulations, and spatial audio using Web Audio API panner nodes for immersive gallery acoustics.
@@ -206,42 +206,14 @@ Core Web Vitals optimization, progressive image loading, asset compression, and 
 - Live URL: https://estateinv.vercel.app/
 - Description: Modern web platform designed for high-growth property investments and luxury architectural showcases. Integrates interactive ROI calculators, real-time occupancy metrics, dynamic investor portfolios, and fluid narrative scrollytelling. Built with Lenis, GSAP, and Tailwind CSS.
 
-### 14. Hotel Management Dashboard
-- Type: Full-Stack Hotel Operations & Property Management
-- Role: Full Stack Architecture & UI/UX Design
-- Tech Stack: Next.js, React, PostgreSQL, Prisma ORM, Tailwind CSS, WebSockets, Chart.js
-- Live URL: https://hotel-management-grandhaven.vercel.app/
-- Description: Enterprise hotel management and operations dashboard built for hospitality properties to streamline daily operations. Unifies real-time room readiness tracking, guest check-in/checkout workflows, dynamic occupancy analytics, interactive reservations calendars, cross-department communication channels, and shift scheduling. Built with Next.js, Tailwind CSS, Prisma, and PostgreSQL.
-
-### 15. Project Peak
-- Type: Travel Booking Platform
-- Role: React & Animation Architecture
-- Tech Stack: React.js, Mapbox GL JS, Framer Motion, Tailwind CSS, REST APIs
-- Live URL: https://projectpeak.vercel.app/
-- Description: Luxury adventure travel booking platform for Himalayan trekking with interactive geographic maps, elevation data, weather statistics, and dynamic booking forms. Solved Mapbox GL JS memory leaks with proper WebGL context cleanup.
-
-### 16. Dobby Haircare
-- Type: Luxury E-Commerce Platform
-- Role: React, GSAP & E-Commerce
-- Tech Stack: React.js, Shopify API, GSAP Animations, Tailwind CSS, Redux Toolkit
-- Live URL: https://dobby-indol.vercel.app/
-- Description: Headless e-commerce for a luxury haircare brand with Shopify Storefront API backend, custom GSAP page transitions with async route pre-fetching, and Redux Toolkit for instant cart state management.
-
-### 17. Viatour
+### 14. Viatour
 - Type: Travel Booking Platform
 - Role: Full Stack & Database Architecture
 - Tech Stack: Next.js, Node.js, PostgreSQL, Prisma, Tailwind CSS, Stripe API
 - Live URL: https://via-tour.vercel.app/
 - Description: Full-stack travel booking application with secure concurrent booking handling using PostgreSQL transaction blocks and row-level locks. Features Stripe payment integration and admin console.
 
-### 18. Little Paws
-- Type: Pet Grooming & Veterinary Clinic Platform
-- Role: Front End & UI Design Architecture
-- Tech Stack: React.js, Vite, GSAP Animations, Lucide Icons, CSS3 / Custom Modules
-- Live URL: https://littlepawss.vercel.app/
-- Description: Modern, playful web platform for a pet grooming and veterinary clinic featuring an interactive appointment scheduler, service catalog showcases, cloud aesthetic design, and locked 60fps GSAP scroll interactions.
-
-### 19. Fusion Cocktails
+### 15. Fusion Cocktails
 - Type: Cocktail Bar & Lounge Website
 - Role: Frontend Engineering & UI/UX Design
 - Tech Stack: JavaScript, GSAP Animations, Lenis Scroll, Three.js, CSS3, Vite

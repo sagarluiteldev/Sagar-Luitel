@@ -16,21 +16,17 @@ Sagar Luitel is a freelance UI/UX designer and front end developer based in Mold
 - [3D Bike Configurator](https://mtb1x.vercel.app/): Interactive 3D WebGL bike configurator with dynamic lighting and Draco mesh compression
 - [RhinoxLabs](https://rhinox-smoky.vercel.app/): Digital design and brand studio platform with React, Tailwind CSS, GSAP animations, and Node.js
 - [Bakeri](https://bakeri-gamma.vercel.app/): Artisan bakery and ordering platform with Next.js, React, Tailwind CSS, and GSAP animations
-- [Casa](https://casa-ten-xi.vercel.app/): Swiss bespoke private travel showcase built with React, Tailwind CSS, GSAP animations, Lenis scroll, Three.js, and Vite
+- [Casa](https://casa-ten-xi.vercel.app/): Full-stack Swiss bespoke private travel platform built with React, Tailwind CSS, GSAP animations, Lenis scroll, Three.js, and Vite
 - [Verdant](https://verdant-restaurant-eight.vercel.app/): Warm editorial fine dining restaurant website built with React, GSAP ScrollTrigger, Lenis scroll, and Vite
 - [Querencia](https://querencia-dining.vercel.app/): Modern Mediterranean dining website in Barcelona built with React, Vite, Tailwind CSS, and Framer Motion
 - [Onyx Architecture](https://onyx-studio-alpha.vercel.app/): Editorial architecture and interiors studio website built with HTML5, CSS3, JavaScript, GSAP animations, and Vite
 - [Soraya](https://soraya-tawny.vercel.app/): Private luxury villa retreat website in Bali built with React, CSS3, GSAP, Lenis scroll, Framer Motion, and Vite
 - [Axon](https://axon-henna-three.vercel.app/): Performance marketing and attribution studio website built with Next.js, React, Tailwind CSS, GSAP ScrollTrigger, Lenis scroll, and Three.js
 - [Architrave](https://architrave.vercel.app/): Full-stack luxury housing and architectural portal with React, Node.js, Express, and PostgreSQL
-- [3D Art Gallery](https://myartmuseum.vercel.app/): Interactive 3D art gallery and virtual museum with Three.js, Cannon.js physics, and Web Audio API spatial acoustics
+- [3D Art Gallery](https://myartmuseum.vercel.app/): Full-stack interactive 3D art gallery and virtual museum with Three.js, Cannon.js physics, and Web Audio API spatial acoustics
 - [CityScape](https://cityscapeny.vercel.app/): NYC apartment rental portal with React, Vite, and Framer Motion
 - [Estate](https://estateinv.vercel.app/): Luxury property investment platform with Tailwind CSS, GSAP ScrollTrigger, Lenis smooth scroll, and real-time occupancy analytics
-- [Hotel Management Dashboard](https://hotel-management-grandhaven.vercel.app/): Full-stack hotel operations and property management system with Next.js, Tailwind CSS, Prisma, PostgreSQL, and WebSockets
-- [Project Peak](https://projectpeak.vercel.app/): Himalayan travel booking platform with Mapbox GL JS and React
-- [Dobby Haircare](https://dobby-indol.vercel.app/): Headless luxury haircare store built with Shopify Storefront API and Redux Toolkit
 - [Viatour](https://via-tour.vercel.app/): Full-stack travel booking application with Next.js, PostgreSQL, and Stripe API
-- [Little Paws](https://littlepawss.vercel.app/): Pet grooming and veterinary clinic platform with React, Vite, and GSAP animations
 - [Fusion Cocktails](https://fusioncocktails.vercel.app/): Editorial cocktail bar and lounge website built with JavaScript, GSAP, Lenis, Three.js, and Vite
 
 ## Social & Professional Links

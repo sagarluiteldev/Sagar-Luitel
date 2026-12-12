@@ -222,7 +222,7 @@ projects.forEach(project => {
   prerenderRoute({
     routePath: `/work/${project.slug}`,
     title: `${project.title} — Sagar Luitel | UI/UX Designer & Front End Developer Norway`,
-    description: `${project.title} — ${project.service}. Case study by Sagar Luitel, freelance UI/UX designer and front end developer in Molde, Norway. Built with ${project.tech.slice(0, 3).join(', ')}.`,
+    description: `${project.title} — ${project.service}. ${project.overview}`,
     bodyClass: 'case-route',
     renderFn: () => renderCasePage(project)
   });
