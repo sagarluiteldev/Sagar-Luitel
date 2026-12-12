@@ -1234,7 +1234,7 @@ body.nav-open .drawer__primary li:nth-child(4) {
   width: 3.93em;
   height: 2.56em;
   margin: 0 0.1em;
-  border-radius: 0.28em;
+  border-radius: 0;
   overflow: hidden;
   vertical-align: middle;
   background: #212025;
@@ -4247,7 +4247,7 @@ html:not(.app-ready) .hero__location {
     width: 2.625em;
     height: 1.694em;
     margin: 0.14em 0 0.06em;
-    border-radius: 0.28em;
+    border-radius: 0;
   }
 
   .hero__pills {
@@ -4719,7 +4719,7 @@ html:not(.app-ready) .hero__location {
     width: 2.765em;
     height: 1.785em;
     margin: 0.14em 0 0.06em;
-    border-radius: 0.28em;
+    border-radius: 0;
   }
 
   .hero__eyebrow {
