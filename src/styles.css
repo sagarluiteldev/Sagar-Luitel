@@ -1231,21 +1231,20 @@ body.nav-open .drawer__primary li:nth-child(4) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 3.93em;
-  height: 2.56em;
-  margin: 0 0.1em;
+  width: 3.6em;
+  height: 2.7em;
+  margin: 0 0.14em;
   border-radius: 0;
   overflow: hidden;
   vertical-align: middle;
   background: #212025;
-  transform: rotate(-3deg);
   box-shadow: 0 10px 26px rgba(20, 21, 23, 0.14);
   transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
   flex-shrink: 0;
 }
 
 .hero__work-chip:hover {
-  transform: rotate(0deg) scale(1.06);
+  transform: scale(1.04);
   box-shadow: 0 14px 32px rgba(20, 21, 23, 0.18);
 }
 
@@ -1255,6 +1254,7 @@ body.nav-open .drawer__primary li:nth-child(4) {
   height: 100%;
   object-fit: cover;
   object-position: center;
+  image-rendering: auto;
 }
 
 .hero__pills {
@@ -4244,8 +4244,8 @@ html:not(.app-ready) .hero__location {
 
   .hero__work-chip {
     order: 1;
-    width: 2.625em;
-    height: 1.694em;
+    width: 2.55em;
+    height: 1.91em;
     margin: 0.14em 0 0.06em;
     border-radius: 0;
   }
@@ -4716,8 +4716,8 @@ html:not(.app-ready) .hero__location {
   }
 
   .hero__work-chip {
-    width: 2.765em;
-    height: 1.785em;
+    width: 2.7em;
+    height: 2.025em;
     margin: 0.14em 0 0.06em;
     border-radius: 0;
   }
@@ -5113,8 +5113,8 @@ html:not(.app-ready) .hero__location {
   }
 
   .hero__work-chip {
-    width: 2.555em;
-    height: 1.645em;
+    width: 2.5em;
+    height: 1.875em;
   }
 
   .hero__pills {
