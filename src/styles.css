@@ -254,17 +254,23 @@ html.route-transitioning-exit.route-transitioning-exit--light body {
   position: fixed;
   top: 0;
   left: 0;
-  width: 100vw;
+  width: 100%;
   height: 100vh;
   height: 100dvh;
-  inset: 0;
   z-index: 800;
   overflow: hidden;
   pointer-events: none;
+  touch-action: none;
 }
 
 @media (max-width: 780px), (hover: none) and (pointer: coarse) {
   .preloader {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: auto;
+    bottom: auto;
+    width: 100%;
     height: 125vh;
     height: calc(var(--vh, 1vh) * 125);
     height: 125lvh;
@@ -273,7 +279,14 @@ html.route-transitioning-exit.route-transitioning-exit--light body {
 
 html.is-safari .preloader,
 html.is-ios .preloader {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: auto;
+  bottom: auto;
+  width: 100%;
   height: 125vh;
+  height: calc(var(--vh, 1vh) * 125);
   height: 125lvh;
 }
 

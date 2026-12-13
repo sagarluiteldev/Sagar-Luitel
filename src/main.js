@@ -898,7 +898,7 @@ let pendingScrollRefreshTimer = null;
 
 const setViewportHeight = () => {
   const vh = window.innerHeight;
-  document.documentElement.style.setProperty("--vh", `${vh * 0.01}px`);
+  document.documentElement?.style?.setProperty?.("--vh", `${vh * 0.01}px`);
   scrollThreshold = vh * 0.18;
 };
 
@@ -1090,7 +1090,7 @@ const runPreloader = () => {
     }
 
     tl.to(".preloader__curve", { height: "12vh", duration: 0.68, ease: "power4.inOut" }, "<0.05")
-      .to(".preloader__screen", { yPercent: -100, duration: 0.85, ease: "power4.inOut" }, "<0.06")
+      .to(".preloader__screen", { yPercent: -116, duration: 0.85, ease: "power4.inOut" }, "<0.06")
       .to(".preloader", { autoAlpha: 0, duration: 0.24, ease: "power2.inOut" }, "-=0.22");
   });
 };
@@ -2640,10 +2640,7 @@ const initGlobalListeners = () => {
   });
 };
 
-const initSite = () => {
-  document.documentElement.classList.add("app-ready");
-  syncRouteSurfaceChrome();
-
+const initPlatformClasses = () => {
   const isSafari = navigator.userAgent.indexOf("Safari") !== -1 &&
                    navigator.userAgent.indexOf("Chrome") === -1 &&
                    navigator.userAgent.indexOf("Chromium") === -1 &&
@@ -2657,6 +2654,12 @@ const initSite = () => {
   if (isIOS) {
     document.documentElement.classList.add("is-ios");
   }
+};
+
+const initSite = () => {
+  document.documentElement.classList.add("app-ready");
+  syncRouteSurfaceChrome();
+  initPlatformClasses();
 
   saveHomePageHTML();
   initGlobalListeners();
@@ -2694,6 +2697,8 @@ if (routeTransitionExit) {
   playRouteTransitionExit(routeTransitionLight);
 }
 
+setViewportHeight();
+initPlatformClasses();
 runPreloader().then(initSite);
 
 window.addEventListener("load", () => {
