@@ -4488,7 +4488,6 @@ html:not(.app-ready) .site-wrap > :not(.hero) {
     padding: 2.25rem 0 3.75rem;
     overflow: hidden;
     touch-action: pan-y;
-    contain: layout paint;
   }
 
   .media-marquee__inner {
@@ -4501,7 +4500,7 @@ html:not(.app-ready) .site-wrap > :not(.hero) {
     display: flex;
     flex-wrap: nowrap;
     gap: 0;
-    width: max-content;
+    width: calc((var(--marquee-card-w, 38vw) + var(--marquee-card-gap, 3.2vw)) * 8);
     padding: 1.5vw 0;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
@@ -4510,19 +4509,12 @@ html:not(.app-ready) .site-wrap > :not(.hero) {
   }
 
   .media-row .media-card {
-    flex: 0 0 38vw;
-    width: 38vw;
-    margin-right: 3.2vw;
+    flex: 0 0 var(--marquee-card-w, 38vw);
+    width: var(--marquee-card-w, 38vw);
+    margin-right: var(--marquee-card-gap, 3.2vw);
     pointer-events: none;
     user-select: none;
     -webkit-user-select: none;
-    transform: translateZ(0);
-  }
-
-  .media-row .media-card img {
-    transform: translateZ(0);
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
   }
 
   @media (prefers-reduced-motion: no-preference) {

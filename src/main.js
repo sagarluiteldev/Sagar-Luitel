@@ -2552,6 +2552,15 @@ const initScrollAnimations = () => {
     });
 
     mediaQuery.add("(max-width: 780px)", () => {
+      const marqueeEl = document.querySelector(".media-marquee");
+      const updateMobileMarqueeMetrics = () => {
+        if (!marqueeEl) return;
+        const vw = window.innerWidth;
+        marqueeEl.style.setProperty("--marquee-card-w", `${Math.round(vw * 0.38)}px`);
+        marqueeEl.style.setProperty("--marquee-card-gap", `${Math.round(vw * 0.032)}px`);
+      };
+      updateMobileMarqueeMetrics();
+
       const rows = [...document.querySelectorAll(".media-row")];
       rows.forEach((row) => {
         gsap.set(row, { clearProps: "transform,x,xPercent" });
@@ -2572,7 +2581,18 @@ const initScrollAnimations = () => {
         row.classList.add("is-marquee-active");
       });
 
+      let lastMarqueeWidth = window.innerWidth;
+      const onMarqueeResize = () => {
+        if (window.innerWidth === lastMarqueeWidth) return;
+        lastMarqueeWidth = window.innerWidth;
+        updateMobileMarqueeMetrics();
+      };
+      window.addEventListener("resize", onMarqueeResize, { passive: true });
+
       return () => {
+        window.removeEventListener("resize", onMarqueeResize);
+        marqueeEl?.style.removeProperty("--marquee-card-w");
+        marqueeEl?.style.removeProperty("--marquee-card-gap");
         rows.forEach((row) => {
           row.classList.remove("is-marquee-active");
           row.querySelectorAll('.media-card[data-marquee-clone="true"]').forEach((clone) => clone.remove());
