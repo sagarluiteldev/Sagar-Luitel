@@ -991,6 +991,10 @@ const runPreloader = () => {
     return Promise.resolve();
   }
 
+  if (window.scrollY > 0) {
+    window.scrollTo(0, 0);
+  }
+
   const isMobilePreloader = window.innerWidth <= 780;
 
   if (prefersReducedMotion) {
@@ -2269,7 +2273,7 @@ const initScrollAnimations = () => {
     const eyebrow = heroCenter.querySelector(".hero__eyebrow");
     const pills = heroCenter.querySelectorAll(".hero__pill");
 
-    const heroTl = gsap.timeline({ delay: 0.1 });
+    const heroTl = gsap.timeline({ delay: 0.02 });
 
     if (tokens.length) {
       heroTl.fromTo(
@@ -2510,36 +2514,71 @@ const initScrollAnimations = () => {
   }
 
   if (document.querySelector(".media-marquee")) {
-    const marqueeShift = window.innerWidth <= 780 ? 4.5 : 5;
-    gsap.fromTo(
-      ".media-row--one",
-      { xPercent: marqueeShift },
-      {
-        xPercent: -marqueeShift,
-        ease: "none",
-        scrollTrigger: {
-          trigger: ".media-marquee",
-          start: "top bottom",
-          end: "bottom top",
-          scrub: 0.5,
-        },
-      }
-    );
+    const mediaQuery = gsap.matchMedia();
 
-    gsap.fromTo(
-      ".media-row--two",
-      { xPercent: -marqueeShift },
-      {
-        xPercent: marqueeShift,
-        ease: "none",
-        scrollTrigger: {
-          trigger: ".media-marquee",
-          start: "top bottom",
-          end: "bottom top",
-          scrub: 0.5,
-        },
-      }
-    );
+    mediaQuery.add("(min-width: 781px)", () => {
+      document.querySelectorAll('.media-card[data-marquee-clone="true"]').forEach((clone) => clone.remove());
+      document.querySelectorAll(".media-row").forEach((row) => row.classList.remove("is-marquee-active"));
+
+      gsap.fromTo(
+        ".media-row--one",
+        { xPercent: 5 },
+        {
+          xPercent: -5,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".media-marquee",
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 0.5,
+          },
+        }
+      );
+
+      gsap.fromTo(
+        ".media-row--two",
+        { xPercent: -5 },
+        {
+          xPercent: 5,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".media-marquee",
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 0.5,
+          },
+        }
+      );
+    });
+
+    mediaQuery.add("(max-width: 780px)", () => {
+      const rows = [...document.querySelectorAll(".media-row")];
+      rows.forEach((row) => {
+        gsap.set(row, { clearProps: "transform,x,xPercent" });
+        if (!row.querySelector('.media-card[data-marquee-clone="true"]')) {
+          const originals = [...row.querySelectorAll(".media-card")];
+          originals.forEach((card) => {
+            const clone = card.cloneNode(true);
+            clone.setAttribute("data-marquee-clone", "true");
+            clone.setAttribute("aria-hidden", "true");
+            row.appendChild(clone);
+          });
+        }
+        row.querySelectorAll("img").forEach((img) => {
+          img.loading = "eager";
+          img.decoding = "async";
+          img.decode?.().catch(() => {});
+        });
+        row.classList.add("is-marquee-active");
+      });
+
+      return () => {
+        rows.forEach((row) => {
+          row.classList.remove("is-marquee-active");
+          row.querySelectorAll('.media-card[data-marquee-clone="true"]').forEach((clone) => clone.remove());
+        });
+      };
+    });
   }
 
   animateFromIfPresent(".footer__headline", {

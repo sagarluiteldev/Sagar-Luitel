@@ -1355,7 +1355,8 @@ body.nav-open .drawer__primary li:nth-child(4) {
 
 html:not(.app-ready) .hero__center,
 html:not(.app-ready) .hero__dock,
-html:not(.app-ready) .hero__location {
+html:not(.app-ready) .hero__location,
+html:not(.app-ready) .site-wrap > :not(.hero) {
   opacity: 0 !important;
   visibility: hidden !important;
 }
@@ -3747,6 +3748,24 @@ html:not(.app-ready) .hero__location {
   background: #ffffff;
 }
 
+@keyframes gallery-marquee-ltr {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes gallery-marquee-rtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
 .media-card--terminal {
   background: #17181a;
 }
@@ -4263,8 +4282,10 @@ html:not(.app-ready) .hero__location {
 
   .hero {
     position: relative;
-    min-height: calc(var(--vh, 1vh) * 100);
+    min-height: 100vh;
     min-height: 100svh;
+    min-height: calc(var(--vh, 1vh) * 100);
+    min-height: 100dvh;
     justify-content: space-between;
     padding: 5.5rem 1.25rem 3.45rem;
     gap: 2rem;
@@ -4334,6 +4355,8 @@ html:not(.app-ready) .hero__location {
 
   .intro {
     position: relative;
+    margin-top: 0;
+    border-radius: 0;
     background: var(--color-light);
   }
 
@@ -4463,18 +4486,53 @@ html:not(.app-ready) .hero__location {
   .media-marquee {
     display: block;
     padding: 2.25rem 0 3.75rem;
+    overflow: hidden;
+    touch-action: pan-y;
+    contain: layout paint;
   }
 
   .media-marquee__inner {
-    width: 145vw;
-    margin-left: -22.5vw;
+    width: 100%;
+    margin-left: 0;
+    overflow: hidden;
   }
 
   .media-row {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 3vw;
-    width: 145vw;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0;
+    width: max-content;
     padding: 1.5vw 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    will-change: transform;
+    transform: translate3d(0, 0, 0);
+  }
+
+  .media-row .media-card {
+    flex: 0 0 38vw;
+    width: 38vw;
+    margin-right: 3.2vw;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+    transform: translateZ(0);
+  }
+
+  .media-row .media-card img {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .media-row--one.is-marquee-active {
+      animation: gallery-marquee-ltr 26s linear infinite;
+    }
+
+    .media-row--two.is-marquee-active {
+      animation: gallery-marquee-rtl 26s linear infinite;
+    }
   }
 
   .case-header {
