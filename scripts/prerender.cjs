@@ -44,15 +44,16 @@ const context = {
   navigator: { userAgent: 'node' },
   sessionStorage: { getItem: () => null, removeItem: () => {} },
   document: {
-    documentElement: { classList: { add: () => {}, remove: () => {} } },
+    documentElement: { classList: { add: () => {}, remove: () => {}, toggle: () => false, contains: () => false } },
     body: {
-      classList: { add: () => {}, remove: () => {}, remove: () => {} },
+      classList: { add: () => {}, remove: () => {}, toggle: () => false, contains: () => false },
       insertAdjacentHTML: (pos, html) => { context.insertedHTML = html; }
     },
     addEventListener: () => {},
     querySelector: (sel) => {
       return {
         remove: () => {},
+        getAttribute: () => null,
         setAttribute: () => {},
         insertAdjacentHTML: (pos, html) => { context.insertedHTML = html; }
       };
@@ -167,6 +168,13 @@ function prerenderRoute({ routePath, title, description, bodyClass, renderFn }) 
     /\s*<link rel="preload" href="\/assets\/hero-portrait\.webp"[^>]*\/>/,
     ''
   );
+
+  // Set html/body route class and initial theme-color matching the route top surface
+  if (bodyClass.includes('contact-route')) {
+    pageHtml = pageHtml
+      .replace(/<html\b([^>]*)>/, '<html$1 class="contact-route">')
+      .replace(/<meta name="theme-color" content="[^"]*"\s*\/?>/, '<meta name="theme-color" content="#141517" />');
+  }
 
   // Set the body class
   pageHtml = pageHtml.replace(

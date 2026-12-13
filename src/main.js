@@ -286,6 +286,35 @@ const setMetaContent = (selector, value) => {
   if (node) node.setAttribute("content", value);
 };
 
+let chromeThemeTimer = null;
+
+const setThemeColor = (color) => {
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta && meta.getAttribute("content") !== color) {
+    meta.setAttribute("content", color);
+  }
+};
+
+const clearRouteChromeClasses = () => {
+  clearTimeout(chromeThemeTimer);
+  chromeThemeTimer = null;
+  document.documentElement.classList.remove("transition-chrome-dark", "transition-chrome-light", "nav-chrome-dark");
+};
+
+const syncRouteSurfaceChrome = (isContact = document.body.classList.contains("contact-route")) => {
+  document.documentElement.classList.toggle("contact-route", isContact);
+  document.body.classList.toggle("contact-route", isContact);
+  if (document.documentElement.classList.contains("transition-chrome-dark")) {
+    setThemeColor("#141517");
+  } else if (document.documentElement.classList.contains("transition-chrome-light")) {
+    setThemeColor("#ffffff");
+  } else if (document.documentElement.classList.contains("nav-chrome-dark")) {
+    setThemeColor("#141517");
+  } else {
+    setThemeColor(isContact ? "#141517" : "#ffffff");
+  }
+};
+
 const getPathLabel = (path = window.location.pathname) => {
   const normalizedPath = path.replace(/\/$/, "") || "/";
   if (normalizedPath === "/") return "Home";
@@ -382,6 +411,7 @@ const renderCasePage = (project) => {
   const nextProject = getNextProject(project);
 
   document.body.classList.add("case-route");
+  syncRouteSurfaceChrome(false);
   document.title = `${project.title} — Sagar Luitel | UI/UX Designer & Front End Developer Norway`;
   setMetaContent('meta[name="description"]', `${project.title} — ${project.service}. ${project.overview}`);
   setMetaContent('meta[property="og:title"]', `${project.title} — Sagar Luitel | UI/UX Designer & Front End Developer Norway`);
@@ -574,6 +604,7 @@ const renderStandardFooter = () => `
 
 const renderWorkPage = () => {
   document.body.classList.add("work-route");
+  syncRouteSurfaceChrome(false);
   document.title = "Work — Sagar Luitel | UI/UX Designer & Front End Developer Norway";
   setMetaContent('meta[name="description"]', "Portfolio of Sagar Luitel — UI/UX designer and front end developer in Molde, Norway. Projects spanning from logo design and interactive front-end builds to full-stack web applications.");
 
@@ -663,6 +694,7 @@ const renderWorkPage = () => {
 
 const renderAboutPage = () => {
   document.body.classList.add("about-route");
+  syncRouteSurfaceChrome(false);
   document.title = "About — Sagar Luitel | UI/UX Designer & Front End Developer in Molde, Norway";
   setMetaContent('meta[name="description"]', "About Sagar Luitel — freelance UI/UX designer and front end developer in Molde, Norway, working from logo design to front-end development and full-stack web systems.");
 
@@ -750,6 +782,7 @@ const renderAboutPage = () => {
 
 const renderContactPage = () => {
   document.body.classList.add("contact-route");
+  syncRouteSurfaceChrome(true);
   document.title = "Contact — Hire Sagar Luitel | UI/UX Designer & Front End Developer in Molde, Norway";
   setMetaContent('meta[name="description"]', "Hire Sagar Luitel — freelance UI/UX designer and front end developer in Molde, Norway. Available for logo design, front-end interfaces, and full-stack web development.");
 
@@ -1185,7 +1218,7 @@ const runRouteTransition = (label, isLight = false) => {
   const scrollTop = window.scrollY ?? window.pageYOffset ?? document.documentElement.scrollTop ?? 0;
   labelNode.textContent = label;
   overlay.style.position = "absolute";
-  overlay.style.top = `${scrollTop}px`;
+  overlay.style.top = `${Math.round(scrollTop)}px`;
   overlay.classList.toggle("page-transition--light", isLight);
   overlay.classList.add("is-active");
 
@@ -1217,10 +1250,15 @@ const runRouteTransition = (label, isLight = false) => {
     });
     activeRouteTimeline = tl;
 
-    // Mixed slow -> fast -> slow sweep (power4.inOut) with balanced liquid top arch
-    tl.to(transitionVal, { y: -4, duration: 0.92, ease: "power4.inOut" }, 0)
+    // Mixed slow -> fast -> slow sweep (power4.inOut) with balanced liquid top arch and -18% iOS notch bleed
+    tl.to(transitionVal, { y: -18, duration: 0.92, ease: "power4.inOut" }, 0)
       .to(transitionVal, { curve: maxCurve, duration: 0.44, ease: "power2.inOut" }, 0.02)
       .to(transitionVal, { curve: 0, duration: 0.46, ease: "power2.inOut" }, 0.46)
+      .call(() => {
+        document.documentElement.classList.remove("nav-chrome-dark", "transition-chrome-dark", "transition-chrome-light");
+        document.documentElement.classList.add(isLight ? "transition-chrome-light" : "transition-chrome-dark");
+        syncRouteSurfaceChrome();
+      }, [], 0.56)
       .to(labelNode, { yPercent: 0, autoAlpha: 1, duration: 0.4, ease: "power3.out" }, 0.5);
   });
 };
@@ -1230,6 +1268,8 @@ const playRouteTransitionExit = (isLight = false) => {
   if (!overlay || prefersReducedMotion) {
     document.documentElement.classList.remove("route-transitioning-exit", "route-transitioning-exit--light");
     document.body.classList.remove("route-transitioning", "route-transitioning--light");
+    clearRouteChromeClasses();
+    syncRouteSurfaceChrome();
     overlay?.classList.remove("is-active", "page-transition--light");
     if (overlay) {
       overlay.style.position = "";
@@ -1245,6 +1285,8 @@ const playRouteTransitionExit = (isLight = false) => {
   if (!pathNode || !labelNode) {
     document.documentElement.classList.remove("route-transitioning-exit", "route-transitioning-exit--light");
     document.body.classList.remove("route-transitioning", "route-transitioning--light");
+    clearRouteChromeClasses();
+    syncRouteSurfaceChrome();
     overlay.classList.remove("page-transition--light");
     overlay.style.position = "";
     overlay.style.top = "";
@@ -1256,11 +1298,13 @@ const playRouteTransitionExit = (isLight = false) => {
   activeRouteTimeline = null;
 
   document.documentElement.classList.remove("route-transitioning-exit", "route-transitioning-exit--light");
+  document.documentElement.classList.add(isLight ? "transition-chrome-light" : "transition-chrome-dark");
   overlay.style.position = "absolute";
   overlay.style.top = "0px";
   overlay.classList.toggle("page-transition--light", isLight);
   document.body.classList.toggle("route-transitioning--light", isLight);
   overlay.classList.add("is-active");
+  syncRouteSurfaceChrome();
 
   gsap.killTweensOf([labelNode]);
   labelNode.textContent = getPathLabel(window.location.pathname);
@@ -1272,7 +1316,7 @@ const playRouteTransitionExit = (isLight = false) => {
   const updateExitPath = () => {
     const ySides = transitionVal.y;
     const yCenter = ySides - transitionVal.curve;
-    const d = `M -2 -8 L 102 -8 L 102 ${ySides.toFixed(3)} Q 50 ${yCenter.toFixed(3)} -2 ${ySides.toFixed(3)} Z`;
+    const d = `M -2 -30 L 102 -30 L 102 ${ySides.toFixed(3)} Q 50 ${yCenter.toFixed(3)} -2 ${ySides.toFixed(3)} Z`;
     pathNode.setAttribute("d", d);
   };
 
@@ -1287,6 +1331,8 @@ const playRouteTransitionExit = (isLight = false) => {
         overlay.style.position = "";
         overlay.style.top = "";
         document.body.classList.remove("route-transitioning", "route-transitioning--light");
+        clearRouteChromeClasses();
+        syncRouteSurfaceChrome();
         isRouteTransitioning = false;
         pathNode.setAttribute("d", "M -2 104 L -2 104 Q 50 104 102 104 L 102 104 Z");
         lenis?.resize();
@@ -1296,9 +1342,13 @@ const playRouteTransitionExit = (isLight = false) => {
     activeRouteTimeline = tl;
 
     tl.to(labelNode, { yPercent: -60, autoAlpha: 0, duration: 0.36, ease: "power3.in" }, 0)
-      .to(transitionVal, { y: -4, duration: 0.96, ease: "power4.inOut" }, 0.08)
+      .to(transitionVal, { y: -20, duration: 0.96, ease: "power4.inOut" }, 0.08)
       .to(transitionVal, { curve: maxCurve, duration: 0.44, ease: "power2.inOut" }, 0.08)
       .to(transitionVal, { curve: 0, duration: 0.52, ease: "power2.inOut" }, 0.52)
+      .call(() => {
+        document.documentElement.classList.remove("transition-chrome-dark", "transition-chrome-light");
+        syncRouteSurfaceChrome();
+      }, [], 0.72)
       .call(() => {
         isRouteTransitioning = false;
       }, [], 0.84);
@@ -1317,7 +1367,9 @@ const saveHomePageHTML = () => {
 };
 
 const renderHomePage = () => {
+  document.documentElement.classList.remove("contact-route");
   document.body.classList.remove("case-route", "work-route", "about-route", "contact-route");
+  syncRouteSurfaceChrome(false);
   document.title = "Sagar Luitel — UI/UX Designer & Front End Developer in Molde, Norway";
   setMetaContent('meta[name="description"]', "Sagar Luitel is a freelance UI/UX designer and front end developer in Molde, Norway. Working from logo design to front-end engineering and full-stack web development with React, Next.js, Three.js, and GSAP.");
 
@@ -1434,6 +1486,7 @@ const destroySite = () => {
     ScrollTrigger.clearScrollMemory();
     ScrollTrigger.getAll().forEach((trigger) => trigger.kill(true));
   }
+  document.documentElement.classList.remove("contact-route", "nav-chrome-dark");
   document.body.classList.remove("case-route", "work-route", "about-route", "contact-route", "is-scrolled");
   closeNavigation(false, true);
 };
@@ -1521,6 +1574,7 @@ const navigateToPage = (href, isPopState = false) => {
     } else if (pathName === "/contact") {
       renderContactPage();
     } else {
+      document.documentElement.classList.remove("contact-route");
       document.body.classList.remove("case-route", "work-route", "about-route", "contact-route");
       document.title = "Sagar Luitel — UI/UX Designer & Front End Developer in Molde, Norway";
       setMetaContent('meta[name="description"]', "Sagar Luitel is a freelance UI/UX designer and front end developer in Molde, Norway. Working from logo design to front-end engineering and full-stack web development with React, Next.js, Three.js, and GSAP.");
@@ -1528,6 +1582,7 @@ const navigateToPage = (href, isPopState = false) => {
       if (homePageHTML) {
         document.body.insertAdjacentHTML("beforeend", homePageHTML);
       }
+      syncRouteSurfaceChrome(false);
     }
 
     const canonicalNode = document.querySelector('link[rel="canonical"]');
@@ -1613,7 +1668,7 @@ const openNavigation = (moveFocus = false) => {
 
   if (drawerLayer) {
     drawerLayer.style.position = "absolute";
-    drawerLayer.style.top = `${scrollTop}px`;
+    drawerLayer.style.top = `${Math.round(scrollTop)}px`;
     drawerLayer.classList.add("is-mounted");
   }
   if (drawer) {
@@ -1634,6 +1689,16 @@ const openNavigation = (moveFocus = false) => {
   navOpenRaf = requestAnimationFrame(() => {
     navOpenRaf = null;
     document.body.classList.add("nav-open");
+    if (window.innerWidth <= 780) {
+      clearTimeout(chromeThemeTimer);
+      chromeThemeTimer = setTimeout(() => {
+        chromeThemeTimer = null;
+        if (document.body.classList.contains("nav-open") && !isRouteTransitioning) {
+          document.documentElement.classList.add("nav-chrome-dark");
+          syncRouteSurfaceChrome();
+        }
+      }, 240);
+    }
     if (moveFocus && drawer) {
       drawerFocusTimer = setTimeout(() => {
         if (document.body.classList.contains("nav-open")) {
@@ -1654,6 +1719,12 @@ const closeNavigation = (restoreFocus = false, immediate = false) => {
   drawerCloseResetTimer = null;
 
   document.body.classList.remove("nav-open");
+  clearTimeout(chromeThemeTimer);
+  chromeThemeTimer = null;
+  document.documentElement.classList.remove("nav-chrome-dark");
+  if (!isRouteTransitioning) {
+    syncRouteSurfaceChrome();
+  }
   const hamburger = document.querySelector(".hamburger");
   hamburger?.setAttribute("aria-expanded", "false");
   hamburger?.setAttribute("aria-label", "Open navigation");
@@ -2439,27 +2510,36 @@ const initScrollAnimations = () => {
   }
 
   if (document.querySelector(".media-marquee")) {
-    gsap.to(".media-row--one", {
-      xPercent: -8,
-      ease: "none",
-      scrollTrigger: {
-        trigger: ".media-marquee",
-        start: "top bottom",
-        end: "bottom top",
-        scrub: 0.5,
-      },
-    });
+    const marqueeShift = window.innerWidth <= 780 ? 4.5 : 5;
+    gsap.fromTo(
+      ".media-row--one",
+      { xPercent: marqueeShift },
+      {
+        xPercent: -marqueeShift,
+        ease: "none",
+        scrollTrigger: {
+          trigger: ".media-marquee",
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 0.5,
+        },
+      }
+    );
 
-    gsap.to(".media-row--two", {
-      xPercent: 8,
-      ease: "none",
-      scrollTrigger: {
-        trigger: ".media-marquee",
-        start: "top bottom",
-        end: "bottom top",
-        scrub: 0.5,
-      },
-    });
+    gsap.fromTo(
+      ".media-row--two",
+      { xPercent: -marqueeShift },
+      {
+        xPercent: marqueeShift,
+        ease: "none",
+        scrollTrigger: {
+          trigger: ".media-marquee",
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 0.5,
+        },
+      }
+    );
   }
 
   animateFromIfPresent(".footer__headline", {
@@ -2562,6 +2642,7 @@ const initGlobalListeners = () => {
 
 const initSite = () => {
   document.documentElement.classList.add("app-ready");
+  syncRouteSurfaceChrome();
 
   const isSafari = navigator.userAgent.indexOf("Safari") !== -1 &&
                    navigator.userAgent.indexOf("Chrome") === -1 &&

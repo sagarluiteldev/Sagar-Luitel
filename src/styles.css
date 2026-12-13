@@ -52,7 +52,7 @@
 }
 
 html {
-  background: var(--color-dark);
+  background: var(--color-light);
   scroll-behavior: auto;
   scrollbar-gutter: stable;
   overflow-x: clip;
@@ -61,7 +61,7 @@ html {
 body {
   margin: 0;
   min-width: 320px;
-  background: var(--color-dark);
+  background: var(--color-light);
   color: var(--color-dark);
   font-family: var(--font-primary);
   font-size: 16px;
@@ -69,8 +69,12 @@ body {
   letter-spacing: 0;
   -webkit-font-smoothing: antialiased;
   text-rendering: geometricPrecision;
-  padding-bottom: env(safe-area-inset-bottom, 0px);
   overflow-x: clip;
+}
+
+html.contact-route,
+body.contact-route {
+  background: var(--color-dark);
 }
 
 body.nav-open {
@@ -169,10 +173,11 @@ html.is-ios .page-transition {
 
 .page-transition__svg {
   position: absolute;
-  top: -8px;
+  top: 0;
   left: 0;
   width: 100%;
-  height: calc(100% + 16px);
+  height: 100%;
+  overflow: visible;
   pointer-events: none;
   display: block;
 }
@@ -228,14 +233,20 @@ html.route-transitioning-exit .page-transition {
   pointer-events: auto !important;
 }
 
-/* Match html background to transition fill so any viewport gap (e.g. iOS Safari toolbar area) is invisible */
-body.route-transitioning,
-html.route-transitioning-exit {
+/* Match html/body chrome to top-edge surface across transitions, mobile drawer & iOS Safari safe area */
+html.transition-chrome-dark,
+html.transition-chrome-dark body,
+html.route-transitioning-exit:not(.route-transitioning-exit--light),
+html.route-transitioning-exit:not(.route-transitioning-exit--light) body,
+html.nav-chrome-dark,
+html.nav-chrome-dark body {
   background: var(--color-darker, #141517);
 }
 
-body.route-transitioning.route-transitioning--light,
-html.route-transitioning-exit.route-transitioning-exit--light {
+html.transition-chrome-light,
+html.transition-chrome-light body,
+html.route-transitioning-exit.route-transitioning-exit--light,
+html.route-transitioning-exit.route-transitioning-exit--light body {
   background: var(--color-light, #ffffff);
 }
 
@@ -252,14 +263,39 @@ html.route-transitioning-exit.route-transitioning-exit--light {
   pointer-events: none;
 }
 
+@media (max-width: 780px), (hover: none) and (pointer: coarse) {
+  .preloader {
+    height: 125vh;
+    height: calc(var(--vh, 1vh) * 125);
+    height: 125lvh;
+  }
+}
+
+html.is-safari .preloader,
+html.is-ios .preloader {
+  height: 125vh;
+  height: 125lvh;
+}
+
 .preloader__screen {
   position: absolute;
-  top: -2px;
+  top: 0;
   left: 0;
   width: 100%;
-  height: calc(100% + 4px);
+  height: 100%;
   background: var(--color-light);
   will-change: transform;
+}
+
+.preloader__screen::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -120px;
+  height: 120px;
+  background: var(--color-light);
+  pointer-events: none;
 }
 
 .preloader__curve {
@@ -300,7 +336,12 @@ html.route-transitioning-exit.route-transitioning-exit--light {
 
 .preloader__content {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -924,6 +965,17 @@ body.nav-open .nav-backdrop {
   will-change: transform;
 }
 
+.drawer::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -120px;
+  height: 120px;
+  background: var(--color-darker);
+  pointer-events: none;
+}
+
 @media (max-width: 780px), (hover: none) and (pointer: coarse) {
   .drawer-layer {
     height: 125vh;
@@ -962,9 +1014,9 @@ body.nav-open .drawer {
 .drawer__curve {
   position: absolute;
   right: calc(100% - 1px);
-  top: 0;
+  top: -120px;
   width: 6vw;
-  height: 100%;
+  height: calc(100% + 120px);
   overflow: hidden;
   transform-origin: right center;
   transform: scale3d(1, 1, 1);
@@ -3502,7 +3554,7 @@ html:not(.app-ready) .hero__location {
 
 .contact-header-page {
   min-height: 100vh;
-  padding: 12rem 0 3rem;
+  padding: 12rem 0 calc(3rem + env(safe-area-inset-bottom, 0px));
   color: var(--color-light);
 }
 
@@ -3955,6 +4007,7 @@ html:not(.app-ready) .hero__location {
   grid-template-columns: minmax(0, 1fr) auto;
   gap: var(--gap);
   margin-top: 8rem;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
   color: var(--color-light);
 }
 
@@ -4140,7 +4193,7 @@ html:not(.app-ready) .hero__location {
   body.is-scrolled .hamburger,
   body.nav-open .hamburger {
     right: 1rem;
-    top: 1rem;
+    top: calc(1rem + env(safe-area-inset-top, 0px));
     width: 3.3rem;
     height: 3.3rem;
     scale: 1;
@@ -4395,7 +4448,20 @@ html:not(.app-ready) .hero__location {
   }
 
   .media-marquee {
-    display: none;
+    display: block;
+    padding: 2.25rem 0 3.75rem;
+  }
+
+  .media-marquee__inner {
+    width: 145vw;
+    margin-left: -22.5vw;
+  }
+
+  .media-row {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3vw;
+    width: 145vw;
+    padding: 1.5vw 0;
   }
 
   .case-header {
@@ -4746,7 +4812,7 @@ html:not(.app-ready) .hero__location {
   }
 
   .top-nav {
-    padding-top: 1.15rem;
+    padding-top: calc(1.15rem + env(safe-area-inset-top, 0px));
   }
 
   .credit__code {
